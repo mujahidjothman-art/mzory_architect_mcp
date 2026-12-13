@@ -51,8 +51,6 @@ module MzoryArchitect
     HOST = '127.0.0.1'
     # Sent in every reply: lets the MCP server spot a different program on the port.
     SERVER_ID = 'mzory_architect'
-    # Sent in every reply: lets the MCP server spot a different program on the port.
-    SERVER_ID = 'mzory_architect'
     MAX_LINE = 20 * 1024 * 1024
 
     attr_reader :port, :log
