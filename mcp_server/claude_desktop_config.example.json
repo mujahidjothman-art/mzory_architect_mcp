@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "sketchup-architect": {
+      "command": "python",
+      "args": ["C:\\Users\\YOUR_NAME\\sketchup-architect-mcp\\mcp_server\\sketchup_mcp_server.py"],
+      "env": {
+        "SKETCHUP_MCP_PORT": "9877"
+      }
+    }
+  }
+}
