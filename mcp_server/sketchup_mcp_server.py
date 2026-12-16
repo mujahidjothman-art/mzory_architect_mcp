@@ -27,7 +27,7 @@ import sys
 import traceback
 
 SERVER_NAME = "sketchup-architect"
-SERVER_VERSION = "1.0.0"
+SERVER_VERSION = "1.1.0"
 SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 
 HOST = os.environ.get("SKETCHUP_MCP_HOST", "127.0.0.1")

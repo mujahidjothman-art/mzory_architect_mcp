@@ -14,7 +14,7 @@ require 'extensions.rb'
 module MzoryArchitect
   PLUGIN_ID   = 'mzory_architect_mcp'
   PLUGIN_NAME = 'Architect MCP (Claude)'
-  VERSION     = '1.0.0'
+  VERSION     = '1.1.0'
 
   unless file_loaded?(__FILE__)
     ext = SketchupExtension.new(PLUGIN_NAME, File.join(PLUGIN_ID, 'main'))
