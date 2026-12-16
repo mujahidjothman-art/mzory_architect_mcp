@@ -161,6 +161,8 @@ Related: `window_pediment`, `door_casing` (mouldings-and-trim skill), `cornice_b
 - Balustrade checks all `ok` (height and sphere); pediment pitch ≈ 12.5° unless the user chose otherwise.
 - Elevation capture: columns centred under the entablature, door on the central bay axis.
 
+Carved ornament (keystones, garlands, rosettes, wings, cartouches) and swept frames: `facade-ornaments-and-sweeps`.
+
 ## Common mistakes
 - Squeezing a column between floor and slab without its entablature – it then looks like a pipe.
 - Same diameter for all orders at the same height (the Corinthian should be slimmer).
@@ -169,6 +171,8 @@ Related: `window_pediment`, `door_casing` (mouldings-and-trim skill), `cornice_b
 - Pediment pitch of 30–45° (that is a roof, not a classical pediment).
 - Balusters spaced by eye; posts missing at corners; balustrade height below 914/1067 mm.
 - Quoins on a plastered modern box, or on both faces of every small wall.
+
+For a complete classical villa (exterior and interior, Palladian rooms, fireplace) use the `classical-villa` skill.
 
 ## Sources
 - Vitruvius, *De architectura* III.3 (intercolumniations) – https://lexundria.com/vitr/3.3/cf

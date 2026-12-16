@@ -43,7 +43,9 @@ class TestInteriors < Minitest::Test
     b = mm_bounds(top)
     assert_in_delta 900.0, b[:max][2], 0.1, 'worktop at 900 mm'
     assert_in_delta 870.0, b[:min][2], 0.1, 'plinth + carcass = 870 mm under a 30 mm top'
-    assert_in_delta 625.0, b[:max][1], 0.1, '600 deep units + 25 mm overhang'
+    edge = mm_bounds(find_all(run.entities, 'Countertop eased front edge').first)
+    assert_in_delta 625.0, edge[:max][1], 0.1, '600 deep units + 25 mm overhang (eased nosing is the front 10 mm)'
+    assert_in_delta 615.0, b[:max][1], 0.1
     assert_in_delta 3800.0, b[:max][0] - b[:min][0], 0.1
 
     carc = find_all(run.entities, 'Carcass drawer').first

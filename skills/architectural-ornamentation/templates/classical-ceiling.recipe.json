@@ -1,0 +1,117 @@
+{
+  "recipe_id": "AO-CLASSICAL-CEILING",
+  "title": "Classical salon ceiling",
+  "style": "classical",
+  "units": "mm",
+  "description": "Perimeter cornice, centre medallion (acanthus-style rosette in a laurel wreath) aligned to the chandelier, corner paterae.",
+  "inputs": {
+    "room": {
+      "value": [
+        6000,
+        5000
+      ],
+      "status": "assumed"
+    },
+    "ceiling_height": {
+      "value": 3600,
+      "status": "assumed"
+    },
+    "chandelier_centre": {
+      "value": [
+        3000,
+        2500
+      ],
+      "status": "assumed"
+    }
+  },
+  "steps": [
+    {
+      "tool": "ornament_profile",
+      "preset": "neoclassical_stepped_cornice",
+      "scale": 0.9,
+      "dxf": true,
+      "why": "cornice section for the plasterer"
+    },
+    {
+      "tool": "build",
+      "builder": "ceiling_cornice",
+      "params": {},
+      "why": "perimeter cornice (or sweep the profile above clockwise round the room)"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "rosette",
+      "component_id": "AO-SALON-ROSE-01",
+      "params": {
+        "width": 700,
+        "petals": 12,
+        "layers": 3
+      },
+      "placement": {
+        "surface": "ceiling",
+        "origin": [
+          3000,
+          2500,
+          3600
+        ],
+        "tag": "ceiling"
+      },
+      "fabrication": {
+        "material": "gypsum"
+      },
+      "why": "chandelier rose",
+      "approval_gate": true
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "laurel_wreath",
+      "component_id": "AO-SALON-WREATH-01",
+      "params": {
+        "width": 1400
+      },
+      "placement": {
+        "surface": "ceiling",
+        "origin": [
+          3000,
+          2500,
+          3600
+        ],
+        "tag": "ceiling"
+      },
+      "fabrication": {
+        "material": "gypsum",
+        "max_piece": [
+          1200,
+          1200
+        ]
+      },
+      "why": "ring around the rose"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "patera",
+      "component_id": "AO-SALON-PATERA-01",
+      "params": {
+        "width": 350
+      },
+      "placement": {
+        "surface": "ceiling",
+        "origin": [
+          800,
+          800,
+          3600
+        ],
+        "tag": "ceiling"
+      },
+      "why": "corner accents"
+    }
+  ],
+  "quality_gate": [
+    "medallion on the chandelier axis, not the geometric centre if they differ",
+    "weight checked against the ceiling support"
+  ],
+  "unresolved_checks": [
+    "ceiling build-up and support for cast plaster",
+    "sprinklers, detectors, diffusers, access panels"
+  ]
+}

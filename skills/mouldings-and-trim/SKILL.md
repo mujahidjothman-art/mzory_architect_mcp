@@ -97,6 +97,8 @@ Use `openings` (door positions along the perimeter) so the skirting stops at doo
 Related: `wall_panelling` boiserie (interior-design), `ceiling_cornice` and `coffered_ceiling`
 (gypsum-ceilings), `cornice_band` and `window_surround` for the exterior (facades-exterior).
 
+Exterior sweeps around arched / round openings, column rings and carved reliefs (rosette, bird, wings, garland, keystone) are in `facade-ornaments-and-sweeps` (`sweep_moulding`, `relief_ornament`, `eps_moulding_check`).
+
 ## Procedure
 1. Room walls, doors and windows exist; read the clear ceiling height (under any gypsum ceiling).
 2. `interior_trim_proportions` with that height and the main door width; tell the user the sizes.

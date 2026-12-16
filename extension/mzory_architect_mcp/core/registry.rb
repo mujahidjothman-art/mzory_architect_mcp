@@ -165,8 +165,16 @@ module MzoryArchitect
     # Runs the entry. For builders, the caller wraps this in an undo operation.
     def invoke(name, params, ctx = nil)
       e = fetch(name)
-      p = normalize(e, params)
-      ctx ? e.block.call(p, ctx) : e.block.call(p)
+      given = (params || {}).dup
+      unique = given.delete('unique') || given.delete(:unique)
+      p = normalize(e, given)
+      return e.block.call(p) unless ctx
+      # Repeats of the same furniture / fixture become copies of one component (same detail, stored once).
+      if @kind == 'builder' && !unique && defined?(InstanceCache) && InstanceCache.eligible?(name, p)
+        return InstanceCache.build(name, p, ctx) { e.block.call(p, ctx) }
+      end
+
+      e.block.call(p, ctx)
     end
   end
 

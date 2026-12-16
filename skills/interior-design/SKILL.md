@@ -42,6 +42,8 @@ Local rule: Iraqi / Kurdistan Region codes govern egress widths, fire safety of 
 - **Layers of light**: ambient (cove/downlights from the gypsum-ceilings skill), task (reading lamps, nightstand lamps), accent (TV-wall LED, shelf lights). Warm white 2700–3000 K in living and bedrooms.
 - **Materials rule 60/30/10**: 60 % base (walls, floor), 30 % secondary (large furniture, curtains), 10 % accent (pillows, brass, green velvet).
 - **Repeat** each material at least twice in a room (e.g. walnut in the TV unit and the coffee-table legs).
+- **Soft furniture**: cushions, ottomans, headboard pads and mattresses as `rounded_box` (radius 30–60 mm, a small `bulge`), never sharp boxes.
+- **Keep doors and windows working**: about 1 m clear in front of every door and out of each door's swing; nothing tall (wardrobe, bookcase, tall plant) in front of a window; the bed head on a wall without a door where one fits (layout rules adapted from 2ez4gcx/sketchup-mcp `furnish_room`, MIT).
 - **Curtains high and wide**: rod close to the ceiling makes rooms look taller; floor-length, never ending mid-wall.
 
 ### Room layouts by size (rule of thumb)
@@ -51,7 +53,7 @@ Local rule: Iraqi / Kurdistan Region codes govern egress widths, fire safety of 
 | Family living | 4.5 × 6.0 | `sofa` l_left + `armchair` ×2, `coffee_table` round 900, `tv_unit` 2400 with slats, `rug` 3000 × 2000 |
 | Majlis | 5 × 7 | seating along 3 walls (several `sofa` 3_seat without arms gaps), `rug` 4000 × 3000, `coffee_table` ×2, `curtains` |
 | Dining | 3.0 × 4.0 | `dining_set` 1800 × 900, 6 chairs (8 chairs needs 2400 × 1000 and ≥ 3.4 × 4.6 m) |
-| Master bedroom | 4.0 × 4.5 | `bed` king, nightstands, `wardrobe` 2400–3000 on the side wall, `rug` under the lower 2/3 of the bed |
+| Master bedroom | 4.0 × 4.5 | `bedroom_room` (whole room, see `bedroom-design`) or `bed` king, nightstands, `wardrobe` 2400–3000 on the side wall, `rug` under the lower 2/3 of the bed |
 | Child bedroom | 3.0 × 3.5 | `bed` single, `wardrobe` 1200, `bookshelf` 800 |
 
 ### Palettes (material keys)

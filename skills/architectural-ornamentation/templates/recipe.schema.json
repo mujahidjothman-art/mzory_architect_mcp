@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ornament recipe (sequence of MCP tool calls)",
+  "type": "object",
+  "required": [
+    "recipe_id",
+    "style",
+    "units",
+    "inputs",
+    "steps"
+  ],
+  "properties": {
+    "recipe_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "style": {
+      "enum": [
+        "classical",
+        "neoclassical",
+        "modern",
+        "hybrid"
+      ]
+    },
+    "units": {
+      "const": "mm"
+    },
+    "description": {
+      "type": "string"
+    },
+    "inputs": {
+      "type": "object",
+      "description": "host dimensions; status of each: measured / assumed / missing",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "value",
+          "status"
+        ],
+        "properties": {
+          "value": {},
+          "status": {
+            "enum": [
+              "measured",
+              "assumed",
+              "missing"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tool",
+          "why"
+        ],
+        "properties": {
+          "tool": {
+            "enum": [
+              "calculate",
+              "build",
+              "ornament_generate",
+              "ornament_profile",
+              "ornament_catalog",
+              "capture_view",
+              "create_scene"
+            ]
+          },
+          "why": {
+            "type": "string"
+          },
+          "approval_gate": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "quality_gate": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

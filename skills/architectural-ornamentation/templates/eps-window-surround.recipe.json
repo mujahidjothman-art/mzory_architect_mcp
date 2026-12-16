@@ -1,0 +1,105 @@
+{
+  "recipe_id": "AO-EPS-WINDOW-SURROUND",
+  "title": "Coated EPS window surround (jambs, head, sill, keystone)",
+  "style": "neoclassical",
+  "units": "mm",
+  "description": "Typical Kurdistan-region villa EPS surround: architrave frame, drip sill, keystone, each checked for weight, fixing class, coat loss and fire limit.",
+  "inputs": {
+    "window": {
+      "value": [
+        1200,
+        1800
+      ],
+      "status": "assumed"
+    },
+    "building_height_m": {
+      "value": 9,
+      "status": "assumed"
+    }
+  },
+  "steps": [
+    {
+      "tool": "build",
+      "builder": "sweep_moulding",
+      "params": {
+        "shape": "rect",
+        "opening": [
+          1200,
+          1800
+        ],
+        "profile": "window_architrave",
+        "scale": 1.25,
+        "origin": [
+          0,
+          0,
+          900
+        ]
+      },
+      "why": "200 mm architrave"
+    },
+    {
+      "tool": "calculate",
+      "calculator": "eps_moulding_check",
+      "params": {
+        "profile": "window_architrave",
+        "scale": 1.25,
+        "length": 6.6,
+        "building_height": 9,
+        "viewing_distance": 10
+      },
+      "why": "weight, fixing, fire, legibility"
+    },
+    {
+      "tool": "ornament_profile",
+      "preset": "drip_sill",
+      "scale": 1.2,
+      "sweep": {
+        "shape": "path",
+        "path": [
+          [
+            -700,
+            0
+          ],
+          [
+            700,
+            0
+          ]
+        ],
+        "z": 820,
+        "name": "Sill"
+      },
+      "why": "drip and weathering"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "keystone",
+      "component_id": "AO-WINDOW-KEYSTONE-01",
+      "params": {
+        "width": 160,
+        "carving": "rosette"
+      },
+      "placement": {
+        "origin": [
+          0,
+          0,
+          2800
+        ]
+      },
+      "fabrication": {
+        "material": "eps",
+        "coat_mm": 3
+      },
+      "why": "keystone with a coat-safe carving"
+    }
+  ],
+  "quality_gate": [
+    "no groove narrower than 2.5 x coat",
+    "joints <= 1200 mm, staggered",
+    "sill slopes outward with a drip"
+  ],
+  "unresolved_checks": [
+    "tested EPS system (mesh, base coat, finish)",
+    "anchors per manufacturer / engineer",
+    "fire documentation"
+  ]
+}

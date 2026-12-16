@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ornament_profile arguments",
+  "type": "object",
+  "properties": {
+    "preset": {
+      "enum": [
+        "tuscan_cornice",
+        "doric_cornice",
+        "ionic_cornice",
+        "corinthian_cornice",
+        "three_fascia_architrave",
+        "attic_base",
+        "neoclassical_stepped_cornice",
+        "modern_shadow_band",
+        "drip_sill",
+        "parapet_coping"
+      ]
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "enum": [
+              "fillet",
+              "step",
+              "ovolo",
+              "cavetto",
+              "cyma_recta",
+              "cyma_reversa",
+              "torus",
+              "astragal",
+              "scotia",
+              "chamfer",
+              "corona",
+              "wash",
+              "reveal"
+            ]
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "number"
+          }
+        ]
+      }
+    },
+    "in_modules": {
+      "type": "boolean"
+    },
+    "module_mm": {
+      "type": "number"
+    },
+    "scale": {
+      "type": "number"
+    },
+    "name": {
+      "type": "string"
+    },
+    "dxf": {
+      "type": "boolean"
+    },
+    "out_dir": {
+      "type": "string"
+    },
+    "sweep": {
+      "type": "object"
+    }
+  }
+}

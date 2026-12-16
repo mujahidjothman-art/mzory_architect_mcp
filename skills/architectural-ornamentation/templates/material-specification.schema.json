@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decorative Material Specification",
+  "type": "object",
+  "required": [
+    "material_id",
+    "material_family",
+    "application",
+    "finish"
+  ],
+  "properties": {
+    "material_id": {
+      "type": "string"
+    },
+    "material_family": {
+      "enum": [
+        "EPS_system",
+        "XPS_system",
+        "GRC_GFRC",
+        "plaster",
+        "natural_stone",
+        "reconstituted_stone",
+        "metal",
+        "timber",
+        "polymer",
+        "other"
+      ]
+    },
+    "application": {
+      "enum": [
+        "interior",
+        "exterior_sheltered",
+        "exterior_exposed"
+      ]
+    },
+    "finish": {
+      "type": "string"
+    },
+    "color_reference": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "manufacturer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "product_system": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "substrate": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fixing_system": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reinforcement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fire_documentation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "weathering_documentation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "approval_status": {
+      "enum": [
+        "not_reviewed",
+        "manufacturer_confirmed",
+        "designer_reviewed",
+        "engineer_reviewed"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,217 @@
+{
+  "recipe_id": "AO-CLASSICAL-VILLA-FACADE",
+  "title": "Classical villa facade ornament set",
+  "style": "classical",
+  "units": "mm",
+  "description": "Main cornice, string course, arched and square window surrounds, keystones, festoons over the piano-nobile windows and one entrance crest. Ionic order, module 250 mm (lower diameter 500).",
+  "inputs": {
+    "facade_length": {
+      "value": 12000,
+      "status": "assumed"
+    },
+    "storey_height": {
+      "value": 3400,
+      "status": "assumed"
+    },
+    "window": {
+      "value": [
+        1200,
+        2200
+      ],
+      "status": "assumed"
+    },
+    "column_lower_diameter": {
+      "value": 500,
+      "status": "assumed"
+    },
+    "viewing_distance_m": {
+      "value": 15,
+      "status": "assumed"
+    },
+    "material": {
+      "value": "coated EPS + GRC crest",
+      "status": "assumed"
+    }
+  },
+  "steps": [
+    {
+      "tool": "calculate",
+      "calculator": "ornament_proportions",
+      "params": {
+        "order": "ionic",
+        "lower_diameter": 500,
+        "opening": [
+          1200,
+          2200
+        ],
+        "viewing_distance": 15
+      },
+      "why": "every size below comes from here"
+    },
+    {
+      "tool": "ornament_profile",
+      "preset": "ionic_cornice",
+      "module_mm": 250,
+      "sweep": {
+        "shape": "path",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ]
+        ],
+        "z": 6800,
+        "name": "Main cornice"
+      },
+      "why": "crowning cornice, Vignola Ionic totals",
+      "approval_gate": true
+    },
+    {
+      "tool": "ornament_profile",
+      "preset": "neoclassical_stepped_cornice",
+      "scale": 0.6,
+      "sweep": {
+        "shape": "path",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            12000,
+            0
+          ]
+        ],
+        "z": 3350,
+        "name": "String course"
+      },
+      "why": "floor line"
+    },
+    {
+      "tool": "build",
+      "builder": "sweep_moulding",
+      "params": {
+        "shape": "arch",
+        "opening": [
+          1200,
+          2200
+        ],
+        "profile": "window_architrave",
+        "scale": 1.25,
+        "origin": [
+          3000,
+          0,
+          900
+        ]
+      },
+      "why": "architrave = opening / 6 = 200 mm"
+    },
+    {
+      "tool": "ornament_profile",
+      "preset": "drip_sill",
+      "sweep": {
+        "shape": "path",
+        "path": [
+          [
+            2300,
+            0
+          ],
+          [
+            3700,
+            0
+          ]
+        ],
+        "z": 830,
+        "name": "Sill"
+      },
+      "why": "water shedding"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "keystone",
+      "component_id": "AO-FACADE-KEYSTONE-01",
+      "params": {
+        "width": 150,
+        "carving": "acanthus"
+      },
+      "placement": {
+        "origin": [
+          3000,
+          0,
+          3110
+        ]
+      },
+      "fabrication": {
+        "material": "eps"
+      },
+      "why": "keystone = span / 8"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "festoon",
+      "component_id": "AO-FACADE-FESTOON-01",
+      "params": {
+        "width": 1600
+      },
+      "placement": {
+        "origin": [
+          9000,
+          0,
+          3800
+        ],
+        "repeat": [
+          1,
+          0
+        ]
+      },
+      "fabrication": {
+        "material": "eps",
+        "max_piece": [
+          1200,
+          1000
+        ]
+      },
+      "why": "secondary ornament over the square window",
+      "approval_gate": true
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "cartouche",
+      "component_id": "AO-ENTRANCE-CREST-01",
+      "params": {
+        "width": 840
+      },
+      "placement": {
+        "origin": [
+          6000,
+          0,
+          4300
+        ]
+      },
+      "fabrication": {
+        "material": "grc"
+      },
+      "why": "primary ornament, once only"
+    },
+    {
+      "tool": "capture_view",
+      "why": "check hierarchy and shadows"
+    }
+  ],
+  "quality_gate": [
+    "cornice and string course continuous at corners (returns / corner blocks)",
+    "keystones on arch axes",
+    "festoon depth <= 2/3 of the crest",
+    "fabrication warnings resolved"
+  ],
+  "unresolved_checks": [
+    "measured facade and opening dimensions",
+    "fixing design by the engineer",
+    "EPS system approval and fire documentation",
+    "drip and water shedding at every projection"
+  ]
+}

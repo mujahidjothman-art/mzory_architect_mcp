@@ -197,7 +197,9 @@ TOOLS = [
          "kitchen, bathroom, interior, ceilings, classical, lighting, electrical, site.",
          {"category": {"type": "string"}}, read_only=True),
     tool("build", "Run a named builder to create realistic, standards-based geometry (one undo step). "
-         "All lengths in mm. Returns created entity ids, sizes, engineering notes and warnings.",
+         "All lengths in mm. Returns created entity ids, sizes, engineering notes and warnings. "
+         "Furniture and fixtures built again with identical params become copies of one shared component "
+         "(full detail, stored once); add \"unique\": true to params for an independent piece.",
          {"builder": {"type": "string", "description": "builder name from list_builders"},
           "params": {"type": "object", "description": "builder parameters (see list_builders / the skill)"}},
          ["builder"]),
@@ -251,6 +253,63 @@ TOOLS = [
          {"path": {"type": "string"}, "copy": {"type": "boolean"}}),
     tool("export_model", "Export to .dae .obj .fbx .3ds .dwg .dxf .stl .ifc .kmz .png .jpg .pdf "
          "(some formats need SketchUp Pro).", {"path": {"type": "string"}}, ["path"]),
+    tool("export_blender", "Export the model for rendering in Blender as ONE .glb (glTF 2.0): exact geometry in "
+         "metres, components as shared meshes, real-size textures, PBR materials, lamps from light fittings, "
+         "SketchUp scenes as cameras, the SketchUp sun, and each object's tag/proxy name as custom properties. "
+         "Then run blender/mzory_blender_import.py in Blender. Read skill sketchup-to-blender first.",
+         {"path": {"type": "string", "description": "output .glb path on this computer"},
+          "tags": {"type": "array", "items": {"type": "string"}, "description": "only these tags (default: all visible)"},
+          "include_hidden": {"type": "boolean"}, "selection_only": {"type": "boolean"},
+          "lights": {"type": "boolean"}, "cameras": {"type": "boolean"}}, ["path"]),
+    tool("make_texture", "Paint a seamless, realistic texture image (wood, marble, travertine, terrazzo, concrete, "
+         "plaster, fabric, boucle, leather) from one or two colours on this computer, then (by default) define it "
+         "as a SketchUp material at its real-world size (e.g. wood 1200x600 mm with 150 mm boards, marble slab "
+         "1200 mm, fabric 150 mm). Use it for anything that must look real before rendering.",
+         {"kind": {"type": "string", "enum": ["wood", "marble", "travertine", "terrazzo", "concrete", "plaster",
+                                              "fabric", "boucle", "leather"]},
+          "name": {"type": "string", "description": "material name, e.g. WOOD_WALNUT_NATURAL_MATTE"},
+          "base": {"type": "string", "description": "main colour #RRGGBB (optional)"},
+          "second": {"type": "string", "description": "grain / vein / weave colour #RRGGBB (optional)"},
+          "tile_mm": {"type": "array", "items": {"type": "number"}, "description": "[w, h] mm the image covers"},
+          "size": {"type": "integer", "description": "pixels, 256-2048, default 512"},
+          "seed": {"type": "integer"}, "define": {"type": "boolean", "description": "default true"}},
+         ["kind"]),
+    tool("ornament_catalog", "Architectural Ornamentation Engine catalogue: every relief motif (classical, "
+         "neoclassical, bird / wing, modern) with its parameters, defaults and ranges; moulding profile presets and "
+         "elements; fabrication materials; detail levels. Read it before ornament_generate.", read_only=True),
+    tool("ornament_generate", "Sculpt a professional relief ornament (acanthus, rosette, egg-and-dart, bead-and-reel, "
+         "guilloche, Greek key, festoon, laurel wreath, rinceau, shell, cartouche, keystone, anthemion, patera, husk "
+         "drop, eagle wings, dove, rococo / Louis XV onlays - scroll centre onlays in 8 variants x 7 centres, "
+         "scroll pairs, corners, plume corners, crests, drops, medallions, ribbon bows, flower swags, rocaille "
+         "cartouches - flutes, wave panel, diamond facets, geometric star, fin screen) at real size, place "
+         "it in SketchUp as one smooth component (wall / ceiling / column, optional frieze repeat) and write the "
+         "fabrication package: raking-light preview PNG, 16-bit CNC heightmap + JSON, closed STL, DXF outline with "
+         "joint lines, parameter manifest, manufacturability review (tool reach, coat loss, steep walls, weight, "
+         "piece split, machining time). Returns the preview image.",
+         {"motif": {"type": "string"}, "params": {"type": "object", "description": "motif parameters (mm or \"1.5M\")"},
+          "component_id": {"type": "string", "description": "stable ID, e.g. AO-ENTRANCE-CREST-01"},
+          "style": {"type": "string", "enum": ["classical", "neoclassical", "modern", "hybrid"]},
+          "module_mm": {"type": "number", "description": "order module M for \"nM\" lengths"},
+          "detail": {"type": "string", "enum": ["draft", "standard", "high"]},
+          "place": {"type": "boolean", "description": "build it in SketchUp (default true)"},
+          "placement": {"type": "object", "description": "surface (wall|ceiling|column), origin [x,y,z] mm, rotation, "
+                        "repeat [count, spacing], column_diameter, tag (facade|ceiling|interior|column)"},
+          "material": {"type": "string", "description": "SketchUp material, default stucco_ornament"},
+          "fabrication": {"type": "object", "description": "material (eps|pu_foam|grc|gypsum|stone|mdf|wood), "
+                          "process, tool_diameter, max_piece [w,h], coat_mm, feed, stepover_ratio"},
+          "backing_mm": {"type": "number"}, "outputs": {"type": "array", "items": {"type": "string"}},
+          "out_dir": {"type": "string"}, "resolution_mm": {"type": "number"},
+          "return_preview": {"type": "boolean"}},
+         ["motif"]),
+    tool("ornament_profile", "Compose a moulding section from classical elements (fillet, ovolo, cavetto, cyma recta / "
+         "reversa, torus, astragal, scotia, corona with drip, chamfer, wash, reveal) or a preset (Vignola-proportioned "
+         "Tuscan / Doric / Ionic / Corinthian cornices by module, three-fascia architrave, attic base, neoclassical "
+         "stepped cornice, modern shadow band, drip sill, parapet coping). Returns closed points, area / perimeter, a "
+         "1:1 DXF for hot-wire cutting and, with `sweep`, sweeps it in SketchUp via sweep_moulding.",
+         {"preset": {"type": "string"}, "elements": {"type": "array", "description": "[[type, height, projection], ...]"},
+          "in_modules": {"type": "boolean"}, "module_mm": {"type": "number"}, "scale": {"type": "number"},
+          "name": {"type": "string"}, "dxf": {"type": "boolean"}, "out_dir": {"type": "string"},
+          "sweep": {"type": "object", "description": "sweep_moulding params (shape, path, opening, origin, z, ...)"}}),
     tool("run_ruby", "Run a short Ruby snippet in SketchUp (one undo step). Helpers: model, ents, mm(v), "
          "pt(x,y,z) in mm, mat(key), tag(key), build(name, params). File/system/network calls are blocked. "
          "Prefer builders; use this only for what no builder covers.",
@@ -267,6 +326,7 @@ TOOL_TO_COMMAND = {
     "view_preset": "view_preset", "set_camera": "set_camera", "create_scene": "create_scene",
     "set_shadows": "set_shadows", "capture_view": "capture_view", "quantities": "quantities",
     "select": "select", "undo": "undo", "save_model": "save_model", "export_model": "export_model",
+    "export_blender": "export_blender",
     "run_ruby": "run_ruby",
 }
 
@@ -277,6 +337,26 @@ def text_content(obj) -> list[dict]:
     return [{"type": "text", "text": json.dumps(obj, ensure_ascii=False, indent=1)}]
 
 
+def make_texture_tool(args: dict) -> dict:
+    """Paint a texture PNG locally, then define it as a SketchUp material at real-world size."""
+    sys.path.insert(0, HERE)
+    import textures  # standard-library only
+
+    kind = args.get("kind", "wood")
+    name = args.get("name") or ("TEX_%s_%s" % (kind.upper(), (args.get("base") or "default").lstrip("#").upper()))
+    safe = re.sub(r"[^A-Za-z0-9_-]+", "_", name)
+    path = os.path.join(textures.default_dir(), safe + ".png")
+    info = textures.make_texture(kind, path, args.get("base"), args.get("second"),
+                                 int(args.get("size") or 512), int(args.get("seed") or 7))
+    tile = args.get("tile_mm") or info["tile_mm"]
+    info["tile_mm"] = tile
+    info["material"] = None
+    if args.get("define", True):
+        res = call_sketchup("define_material", {"name": name, "texture_path": info["path"], "tile_mm": tile})
+        info["material"] = res.get("material") if isinstance(res, dict) else name
+    return {"content": text_content(info), "isError": False}
+
+
 def call_tool(name: str, args: dict) -> dict:
     args = args or {}
     try:
@@ -285,6 +365,17 @@ def call_tool(name: str, args: dict) -> dict:
                                              "hint": "read_skill('architect-workflow') first"}), "isError": False}
         if name == "read_skill":
             return {"content": text_content(read_skill(args.get("name", ""))), "isError": False}
+        if name == "make_texture":
+            return make_texture_tool(args)
+        if name in ("ornament_catalog", "ornament_generate", "ornament_profile"):
+            sys.path.insert(0, HERE)
+            from ornament import mcp_tools  # standard-library only
+            if name == "ornament_catalog":
+                return {"content": text_content(mcp_tools.catalog(args)), "isError": False}
+            if name == "ornament_profile":
+                return {"content": text_content(mcp_tools.profile(args, call_sketchup)), "isError": False}
+            res, images = mcp_tools.generate(args, call_sketchup)
+            return {"content": images + text_content(res), "isError": False}
         if name not in TOOL_TO_COMMAND:
             return {"content": text_content("Unknown tool: %s" % name), "isError": True}
         command = TOOL_TO_COMMAND[name]

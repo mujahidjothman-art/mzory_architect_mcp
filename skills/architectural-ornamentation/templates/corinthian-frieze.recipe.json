@@ -1,0 +1,110 @@
+{
+  "recipe_id": "AO-CORINTHIAN-PORTICO",
+  "title": "Corinthian portico entablature enrichment",
+  "style": "classical",
+  "units": "mm",
+  "description": "Rinceau frieze, egg-and-dart and bead-and-reel on the cornice mouldings, soffit rosettes - all sized from module 250.",
+  "inputs": {
+    "lower_diameter": {
+      "value": 500,
+      "status": "assumed"
+    },
+    "portico_length": {
+      "value": 6000,
+      "status": "assumed"
+    }
+  },
+  "steps": [
+    {
+      "tool": "calculate",
+      "calculator": "ornament_proportions",
+      "params": {
+        "order": "corinthian",
+        "lower_diameter": 500,
+        "viewing_distance": 12
+      },
+      "why": "module 250: frieze 375, egg band 55, rosettes 167"
+    },
+    {
+      "tool": "build",
+      "builder": "colonnade",
+      "params": {
+        "order": "corinthian",
+        "count": 4,
+        "diameter": 500
+      },
+      "why": "the order itself"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "rinceau",
+      "component_id": "AO-PORTICO-FRIEZE-01",
+      "module_mm": 250,
+      "params": {
+        "length": 2400,
+        "height": "1.2M"
+      },
+      "placement": {
+        "origin": [
+          0,
+          0,
+          6000
+        ]
+      },
+      "why": "frieze band 0.8 x 1.5 M"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "egg_and_dart",
+      "component_id": "AO-PORTICO-EGG-01",
+      "params": {
+        "length": 2400,
+        "height": 55
+      },
+      "place": false,
+      "why": "cornice ovolo enrichment (place on the moulding face)"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "bead_and_reel",
+      "component_id": "AO-PORTICO-BEAD-01",
+      "params": {
+        "length": 2400,
+        "height": 19
+      },
+      "place": false,
+      "why": "astragal"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "rosette",
+      "component_id": "AO-PORTICO-SOFFIT-01",
+      "module_mm": 250,
+      "params": {
+        "width": "0.67M",
+        "petals": 8
+      },
+      "placement": {
+        "surface": "ceiling",
+        "origin": [
+          0,
+          300,
+          6900
+        ],
+        "repeat": [
+          6,
+          500
+        ]
+      },
+      "why": "between modillions"
+    }
+  ],
+  "quality_gate": [
+    "modillions and rosettes on column axes",
+    "egg pitch divides the run (adjust length)"
+  ],
+  "unresolved_checks": [
+    "stone / GRC weight and support",
+    "access for maintenance"
+  ]
+}

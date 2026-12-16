@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sweep Profile",
+  "type": "object",
+  "required": [
+    "profile_id",
+    "units",
+    "coordinate_system",
+    "section",
+    "path",
+    "material"
+  ],
+  "properties": {
+    "profile_id": {
+      "type": "string"
+    },
+    "units": {
+      "const": "mm"
+    },
+    "coordinate_system": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "const": "lower_left_of_section"
+        },
+        "section_plane": {
+          "const": "XZ"
+        },
+        "path_tangent_axis": {
+          "const": "Y"
+        }
+      },
+      "required": [
+        "origin",
+        "section_plane",
+        "path_tangent_axis"
+      ]
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "width_mm",
+        "height_mm",
+        "points"
+      ],
+      "properties": {
+        "width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "x_mm",
+              "z_mm"
+            ],
+            "properties": {
+              "x_mm": {
+                "type": "number"
+              },
+              "z_mm": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "closed": {
+          "const": true
+        },
+        "self_intersection_check": {
+          "const": true
+        }
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": [
+        "path_type",
+        "corner_strategy"
+      ],
+      "properties": {
+        "path_type": {
+          "enum": [
+            "line",
+            "polyline",
+            "arc",
+            "closed_loop",
+            "3d_curve"
+          ]
+        },
+        "corner_strategy": {
+          "enum": [
+            "mitre",
+            "corner_block",
+            "radius",
+            "segmented",
+            "manual_detail"
+          ]
+        },
+        "path_radius_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "material": {
+      "type": "string"
+    },
+    "fabrication": {
+      "type": "object",
+      "properties": {
+        "segment_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "joint_type": {
+          "type": "string"
+        },
+        "end_condition": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,44 @@
+{
+  "component_id": "FACADE-CORNICE-001",
+  "component_name": "Neoclassical Main Façade Cornice - Concept",
+  "category": "cornice",
+  "style": "neoclassical",
+  "units": "mm",
+  "overall": {
+    "width_mm": 180,
+    "height_mm": 160,
+    "depth_mm": 180
+  },
+  "parameters": {
+    "profile_family": "stepped_ogee",
+    "dentil": false,
+    "drip_groove": true,
+    "path_type": "closed_loop",
+    "corner_strategy": "corner_block",
+    "nominal_segment_length_mm": 1200
+  },
+  "material": {
+    "primary_material": "manufacturer-approved reinforced exterior EPS decorative system",
+    "finish": "reinforced base coat and compatible exterior finish coat",
+    "manufacturer_system": null,
+    "exposure": "exterior_exposed"
+  },
+  "fabrication": {
+    "method": "hot_wire",
+    "max_piece_length_mm": 1200,
+    "tolerance_source": "To be confirmed by selected manufacturer/fabricator",
+    "joint_strategy": "staggered joints; corner blocks at external corners"
+  },
+  "status": "concept",
+  "assumptions": [
+    "Illustrative dimensions only; not measured from a real façade.",
+    "Final profile and projection must be coordinated with roof edge, drainage, substrate, wind exposure, and manufacturer system."
+  ],
+  "unresolved_checks": [
+    "Confirm façade dimensions and cornice datum.",
+    "Confirm substrate and approved attachment system.",
+    "Confirm wind action and fixing design with responsible professional.",
+    "Confirm water-shedding and drip detail.",
+    "Confirm fire and weather performance documentation."
+  ]
+}

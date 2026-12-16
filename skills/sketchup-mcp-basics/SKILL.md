@@ -46,6 +46,8 @@ description: How to drive SketchUp 2022 well through this Architect MCP - every 
 | `quantities` | volumes (m3) of solid groups by tag / material | see `quantity-takeoff` |
 | `select` | highlight entities for the user | good when explaining |
 | `undo` | undo N steps | each build is one step |
+| `make_texture` | paint a seamless wood / marble / travertine / terrazzo / concrete / plaster / fabric / boucle / leather texture and define it as a material at real size | runs in the Python server on this computer (`photoreal-modeling`) |
+| `ornament_catalog` / `ornament_generate` / `ornament_profile` | professional ornament engine: list motifs; sculpt a relief, place it in SketchUp and write STL / 16-bit heightmap / DXF / manifest; compose and sweep moulding profiles | run in the Python server on this computer (`architectural-ornamentation`) |
 | `save_model` / `export_model` | .skp, or .dae .obj .fbx .dwg .pdf .png ... | some formats need SketchUp Pro |
 | `run_ruby` | last resort for what no builder covers | guarded, see below |
 
@@ -136,6 +138,7 @@ nothing coplanar (z-fighting), small bevels on visible edges.
 | `Port 9877 ... answers, but not as Architect MCP` | Another program (often another SketchUp MCP extension) uses the port | Extensions > Architect MCP (Claude) > Change port..., and set the same `SKETCHUP_MCP_PORT` for the MCP server |
 | still unreachable | port changed / used by another program | menu > change port; set `SKETCHUP_MCP_PORT` in the Claude config to the same number |
 | `did not answer within 180 s` | a long build or a modal dialog is open in SketchUp | close dialogs; call `model_info`; split the build; raise `SKETCHUP_MCP_TIMEOUT` |
+| a build timed out — retry? | SketchUp may still finish the edit after the client gave up | **never retry blindly**: `list_entities` / `model_info` first, then build only what is missing (a blind retry builds it twice); read-only calls are safe to repeat (zinin/sketchup-mcp2 troubleshooting, MIT) |
 | `Unknown builder` | typo / different version | `list_builders` |
 | build gives no volume in `quantities` | open (non-solid) geometry | rebuild with builders; do not draw loose faces |
 | things merged together | geometry drawn in the same context | always use separate groups |
@@ -149,6 +152,7 @@ nothing coplanar (z-fighting), small bevels on visible edges.
 - Not telling the user the warnings a builder returned.
 
 ## Sources
+- zinin/sketchup-mcp2 (MIT) – troubleshooting: timeouts and safe retries – https://github.com/zinin/sketchup-mcp2/blob/main/docs/troubleshooting.md
 - SketchUp Ruby API reference – https://ruby.sketchup.com/ (Entities, Pages, ShadowInfo, Camera)
 - SketchUp Help Center – Creating Scenes – https://help.sketchup.com/en/sketchup/creating-scenes
 - SketchUp Help Center – Materials, Textures, and Environments – https://help.sketchup.com/en/sketchup/adding-colors-and-textures-materials

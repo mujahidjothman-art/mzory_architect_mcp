@@ -134,10 +134,14 @@ Crop the photo square, straight-on, evenly lit, and make it seamless (offset + c
    between wall and ceiling, skirting 80–120 mm, door architraves 60–90 mm, window sills projecting 30–50 mm.
 6. **No z-fighting:** two faces in the same plane flicker. Offset finishes by ≥ 2–5 mm (rug 10 mm above floor,
    cladding as a separate layer 20–30 mm off the block wall), or delete the face underneath.
-7. **Soften curved geometry** (smooth edges on cylinders, mouldings) and hide construction edges in presentation
+7. **Textures, not flat colours**: `make_texture` paints seamless wood, stone, plaster and fabric textures at
+   real scale and defines the material (`photoreal-modeling`).
+8. **Round the soft things**: cushions, mattresses, ottomans and table tops get real rounded edges with
+   `rounded_box` (one smoothed mesh), not a box with lines.
+9. **Soften curved geometry** (smooth edges on cylinders, mouldings) and hide construction edges in presentation
    styles.
-8. **Weathering** outside: plinth slightly darker (`plaster_cement`), limestone copings, darker grout on pavers.
-9. **Restraint:** 3 main materials + 1 accent per space reads as designed; 8 materials read as a showroom.
+10. **Weathering** outside: plinth slightly darker (`plaster_cement`), limestone copings, darker grout on pavers.
+11. **Restraint:** 3 main materials + 1 accent per space reads as designed; 8 materials read as a showroom.
 
 ## Palettes (starting points – adjust with the client)
 | Style | Walls | Floors | Joinery / accents | Exterior |

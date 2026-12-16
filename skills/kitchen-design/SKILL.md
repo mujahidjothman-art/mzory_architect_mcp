@@ -146,6 +146,8 @@ island (room width needs ≈ 625 + island + 2 × 1067 mm).
 - `kitchen_work_triangle` total and each leg; aisles with `furniture_clearances` (`kitchen_island_aisle`).
 - `quantities` by tag `I01-Kitchen` for worktop area (m²) and running metres of base/wall units.
 
+Finish the kitchen for the render with `styling_props` set `kitchen_counter` (board, fruit bowl, kettle, canisters, plant) and `chair` style `bar_stool` at the island (`photoreal-modeling`).
+
 ## Common mistakes
 - Forgetting the 25 mm worktop overhang and the toe-kick → kitchen looks like boxes.
 - Corner doors clashing (no filler) or two runs both entering the corner.
@@ -153,6 +155,8 @@ island (room width needs ≈ 625 + island + 2 × 1067 mm).
 - Fridge door opening against a wall without a 50 mm filler.
 - Island too close: < 1067 mm aisle; stools with < 381 mm knee overhang.
 - Hob next to a tall unit or a window with curtains.
+
+For a detailed modern kitchen (handleless, tall bank, island hood, back kitchen) use `modern-kitchen`; for colours use `interior-color-design`.
 
 ## Sources
 - NKBA Kitchen Planning Guidelines (2022) – https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf

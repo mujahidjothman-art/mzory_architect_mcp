@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ornament_generate arguments",
+  "type": "object",
+  "required": [
+    "motif"
+  ],
+  "properties": {
+    "motif": {
+      "enum": [
+        "acanthus_leaf",
+        "anthemion",
+        "bead_and_reel",
+        "cartouche",
+        "corner_onlay",
+        "diamond_facets",
+        "dove",
+        "eagle_wings",
+        "egg_and_dart",
+        "festoon",
+        "fins_gradient",
+        "floral_swag",
+        "flutes",
+        "geometric_star",
+        "greek_key",
+        "guilloche",
+        "husk_drop",
+        "keystone",
+        "laurel_wreath",
+        "patera",
+        "plume_corner",
+        "ribbon_bow",
+        "rinceau",
+        "rocaille_cartouche",
+        "rosette",
+        "scroll_crest",
+        "scroll_drop",
+        "scroll_medallion",
+        "scroll_onlay",
+        "scroll_pair",
+        "shell",
+        "wave_panel"
+      ]
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "string",
+            "pattern": "^[0-9.]+(M|mm)?$|^[a-z_]+$"
+          }
+        ]
+      }
+    },
+    "component_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "style": {
+      "enum": [
+        "classical",
+        "neoclassical",
+        "modern",
+        "hybrid"
+      ]
+    },
+    "module_mm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "detail": {
+      "enum": [
+        "draft",
+        "standard",
+        "high"
+      ]
+    },
+    "place": {
+      "type": "boolean"
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "enum": [
+            "wall",
+            "ceiling",
+            "column"
+          ]
+        },
+        "origin": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation": {
+          "type": "number"
+        },
+        "repeat": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "column_diameter": {
+          "type": "number"
+        },
+        "tag": {
+          "enum": [
+            "facade",
+            "ceiling",
+            "interior",
+            "column"
+          ]
+        }
+      }
+    },
+    "material": {
+      "type": "string"
+    },
+    "fabrication": {
+      "type": "object",
+      "properties": {
+        "material": {
+          "enum": [
+            "eps",
+            "pu_foam",
+            "grc",
+            "gypsum",
+            "stone",
+            "mdf",
+            "wood"
+          ]
+        },
+        "process": {
+          "enum": [
+            "cnc_3axis",
+            "hot_wire",
+            "casting",
+            "3d_print",
+            "carving"
+          ]
+        },
+        "tool_diameter": {
+          "type": "number"
+        },
+        "max_piece": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "coat_mm": {
+          "type": "number"
+        },
+        "feed": {
+          "type": "number"
+        },
+        "stepover_ratio": {
+          "type": "number"
+        }
+      }
+    },
+    "backing_mm": {
+      "type": "number"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "preview",
+          "heightmap",
+          "stl",
+          "dxf",
+          "manifest"
+        ]
+      }
+    },
+    "out_dir": {
+      "type": "string"
+    },
+    "resolution_mm": {
+      "type": "number"
+    },
+    "return_preview": {
+      "type": "boolean"
+    }
+  }
+}

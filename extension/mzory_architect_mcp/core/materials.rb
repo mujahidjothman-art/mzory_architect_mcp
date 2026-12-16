@@ -77,6 +77,8 @@ module MzoryArchitect
       'steel_black'        => { color: [28, 28, 30], cat: 'metal' },
       'stainless'          => { color: [196, 198, 200], cat: 'metal' },
       'brass_brushed'      => { color: [182, 150, 92], cat: 'metal' },
+      'bronze_antique'     => { color: [118, 96, 60], cat: 'metal' },
+      'gilt_antique'       => { color: [176, 140, 74], cat: 'finish' },
       'chrome'             => { color: [214, 216, 220], cat: 'metal' },
       'wrought_iron'       => { color: [40, 38, 36], cat: 'metal' },
       # --- glass ---------------------------------------------------------

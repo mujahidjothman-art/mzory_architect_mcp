@@ -16,7 +16,7 @@ module MzoryArchitect
       set_material set_tag list_tags set_tag_visibility list_materials define_material
       list_builders build list_calculators calc
       create_scene set_camera view_preset zoom_extents set_shadows capture_view
-      save_model export_model undo select quantities run_ruby
+      save_model export_model export_blender undo select quantities run_ruby
     ].freeze
 
     def handle(request)
@@ -274,7 +274,12 @@ module MzoryArchitect
       view = model.active_view
       cam = view.camera
       if p['eye'] && p['target']
-        cam.set(Units.pt(*p['eye']), Units.pt(*p['target']), Geo::Z_AXIS)
+        eye = Units.pt(*p['eye'])
+        target = Units.pt(*p['target'])
+        dir = target - eye
+        # straight up/down views need another up vector (Z would be parallel to the view direction)
+        up = dir.valid? && dir.normalize.z.abs > 0.999 ? Geo::Y_AXIS : Geo::Z_AXIS
+        cam.set(eye, target, up)
       end
       cam.perspective = p['perspective'] unless p['perspective'].nil?
       cam.fov = p['fov'].to_f if p['fov'] && cam.perspective?
@@ -383,6 +388,21 @@ module MzoryArchitect
       raise "export to #{ext} failed (some formats need SketchUp Pro)" unless ok
 
       { exported: path }
+    end
+
+    # One .glb for Blender (exact geometry, instancing, PBR, lamps, cameras,
+    # sun, tags and proxy names). See exporters/blender_export.rb.
+    def cmd_export_blender(p)
+      path = p['path'].to_s
+      raise ArgumentError, 'path must end with .glb' unless File.extname(path).downcase == '.glb'
+
+      dir = File.dirname(path)
+      raise ArgumentError, "folder does not exist: #{dir}" unless File.directory?(dir)
+
+      opts = { include_hidden: p['include_hidden'] == true, selection_only: p['selection_only'] == true,
+               tags: p['tags'].is_a?(Array) ? p['tags'].map(&:to_s) : nil,
+               lights: p['lights'] != false, cameras: p['cameras'] != false }
+      BlenderExport.export(model, path, opts)
     end
 
     def cmd_undo(p)

@@ -1,0 +1,149 @@
+{
+  "recipe_id": "AO-NEOCLASSICAL-ENTRANCE",
+  "title": "Neoclassical (Adam / Greek Revival) entrance",
+  "style": "neoclassical",
+  "units": "mm",
+  "description": "Restrained door case: three-fascia architrave, anthemion frieze, paterae at the ends, husk drops on the pilasters, laurel medallion above.",
+  "inputs": {
+    "door": {
+      "value": [
+        1400,
+        2600
+      ],
+      "status": "assumed"
+    },
+    "module_mm": {
+      "value": 160,
+      "status": "assumed"
+    },
+    "viewing_distance_m": {
+      "value": 8,
+      "status": "assumed"
+    }
+  },
+  "steps": [
+    {
+      "tool": "calculate",
+      "calculator": "ornament_proportions",
+      "params": {
+        "order": "ionic",
+        "lower_diameter": 320,
+        "opening": [
+          1400,
+          2600
+        ],
+        "viewing_distance": 8
+      },
+      "why": "door case sizes"
+    },
+    {
+      "tool": "build",
+      "builder": "sweep_moulding",
+      "params": {
+        "shape": "rect",
+        "opening": [
+          1400,
+          2600
+        ],
+        "profile": "window_architrave",
+        "scale": 1.45,
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "why": "architrave = 1400 / 6 = 233 mm"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "anthemion",
+      "component_id": "AO-ENTRANCE-FRIEZE-01",
+      "style": "neoclassical",
+      "module_mm": 160,
+      "params": {
+        "length": 1800,
+        "height": "1.5M"
+      },
+      "placement": {
+        "origin": [
+          0,
+          0,
+          2950
+        ]
+      },
+      "fabrication": {
+        "material": "gypsum"
+      },
+      "why": "frieze 1.5 M"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "patera",
+      "component_id": "AO-ENTRANCE-PATERA-01",
+      "params": {
+        "width": 220
+      },
+      "placement": {
+        "origin": [
+          -1050,
+          0,
+          2950
+        ],
+        "repeat": [
+          2,
+          2100
+        ]
+      },
+      "why": "frieze end blocks"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "husk_drop",
+      "component_id": "AO-ENTRANCE-HUSK-01",
+      "params": {
+        "width": 120,
+        "husks": 7
+      },
+      "placement": {
+        "origin": [
+          -950,
+          0,
+          1900
+        ],
+        "repeat": [
+          2,
+          1900
+        ]
+      },
+      "why": "pilaster faces"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "laurel_wreath",
+      "component_id": "AO-ENTRANCE-MEDALLION-01",
+      "params": {
+        "width": 700,
+        "plate": 1
+      },
+      "placement": {
+        "origin": [
+          0,
+          0,
+          3700
+        ]
+      },
+      "why": "single crowning motif",
+      "approval_gate": true
+    }
+  ],
+  "quality_gate": [
+    "one primary motif only",
+    "relief depth about 2/3 of a classical equivalent",
+    "symmetry about the door axis"
+  ],
+  "unresolved_checks": [
+    "door frame and lintel structure",
+    "interior / exterior exposure of gypsum"
+  ]
+}

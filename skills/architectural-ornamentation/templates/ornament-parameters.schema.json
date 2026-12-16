@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Architectural Ornament Parameters",
+  "type": "object",
+  "required": [
+    "component_id",
+    "category",
+    "style",
+    "units",
+    "overall",
+    "material",
+    "fabrication"
+  ],
+  "properties": {
+    "component_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "component_name": {
+      "type": "string"
+    },
+    "category": {
+      "enum": [
+        "cornice",
+        "molding",
+        "window_surround",
+        "door_surround",
+        "column",
+        "capital",
+        "pilaster",
+        "floral_relief",
+        "bird_wing_relief",
+        "geometric_panel",
+        "balustrade",
+        "ceiling_ornament",
+        "eps_trim",
+        "other",
+        "molding_enrichment",
+        "keystone"
+      ]
+    },
+    "style": {
+      "enum": [
+        "classical",
+        "neoclassical",
+        "modern",
+        "hybrid"
+      ]
+    },
+    "units": {
+      "const": "mm"
+    },
+    "overall": {
+      "type": "object",
+      "required": [
+        "width_mm",
+        "height_mm",
+        "depth_mm"
+      ],
+      "properties": {
+        "width_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height_mm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth_mm": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "number",
+          "integer",
+          "string",
+          "boolean",
+          "array",
+          "object",
+          "null"
+        ]
+      }
+    },
+    "material": {
+      "type": "object",
+      "required": [
+        "primary_material",
+        "finish"
+      ],
+      "properties": {
+        "primary_material": {
+          "type": "string"
+        },
+        "finish": {
+          "type": "string"
+        },
+        "manufacturer_system": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "exposure": {
+          "enum": [
+            "interior",
+            "exterior_sheltered",
+            "exterior_exposed"
+          ]
+        }
+      }
+    },
+    "fabrication": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "cnc",
+            "hot_wire",
+            "3d_print",
+            "casting",
+            "stone_carving",
+            "metal_fabrication",
+            "artisan",
+            "unspecified"
+          ]
+        },
+        "max_piece_length_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "tolerance_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "joint_strategy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "concept",
+        "prototype",
+        "approved_for_coordination",
+        "fabrication_review",
+        "released_by_responsible_professional"
+      ]
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unresolved_checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engine": {
+      "type": "object",
+      "description": "Written by ornament_generate: motif, grid, output files, warnings, notes (optional)",
+      "properties": {
+        "motif": {
+          "type": "string"
+        },
+        "grid": {
+          "type": "object"
+        },
+        "files": {
+          "type": "object"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -7,11 +7,12 @@ module MzoryArchitect
 
   # Load order matters: core first, then pure standards, then builders.
   def self.load_all
-    %w[units materials tags geo registry dispatcher server].each do |f|
+    %w[units materials tags geo registry instance_cache dispatcher server].each do |f|
       require File.join(ROOT, 'core', f)
     end
     Dir[File.join(ROOT, 'standards', '*.rb')].sort.each { |f| require f }
     Dir[File.join(ROOT, 'builders', '*.rb')].sort.each { |f| require f }
+    Dir[File.join(ROOT, 'exporters', '*.rb')].sort.each { |f| require f }
   end
 
   load_all

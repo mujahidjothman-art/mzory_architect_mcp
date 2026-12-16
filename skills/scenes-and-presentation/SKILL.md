@@ -104,6 +104,9 @@ tags – hide them in rendered scenes).
 - Shadows at noon in June (nearly none) or with the north not set (shadows on the wrong side).
 - Leaving grids, levels and massing blocks visible in renders.
 
+For exact camera positions, lenses and the sun hour for any single room or facade, use the
+`architectural-photography` skill (`camera_shots` calculator).
+
 ## Sources
 - SketchUp Help Center – Creating Scenes – https://help.sketchup.com/en/sketchup/creating-scenes
 - SketchUp Help Center – Casting Real-World Shadows – https://help.sketchup.com/en/sketchup/casting-real-world-shadows

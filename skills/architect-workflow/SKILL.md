@@ -42,10 +42,12 @@ description: The master workflow of an expert architect working in SketchUp 2022
 | 6 | Doors and windows | `doors-windows` | `daylight_ventilation_check`, `window`, `door` |
 | 7 | Stairs | `stairs` | `stair_design`, `staircase` |
 | 8 | Roof, parapets | `roofs` | `roof_falls`, `flat_roof`, `pitched_roof`, `parapet_wall` |
+| 8a | Roof services: water tanks, solar PV, solar water heater | `roof-services-solar-water` | `water_tank_size`, `solar_pv_size`, `pv_row_spacing`, `water_tank`, `solar_panel_array`, `solar_water_heater` |
 | 9 | Facade and exterior details | `facades-exterior`, `classical-architecture` | `stone_cladding`, `window_surround`, `cornice_band`, `colonnade`, `balcony` |
 | 10 | Kitchen | `kitchen-design` | `kitchen_work_triangle`, `kitchen_layout` |
 | 11 | Bathrooms | `bathroom-design` | `bathroom_clearance_check`, `bathroom_room` |
 | 12 | Floors and wall finishes | `floors-and-finishes` | `tile_quantities`, `floor_finish`, `skirting` |
+| 12a | Air conditioning (split units, before ceilings and curtains) | `hvac-air-conditioning` | `ac_cooling_load`, `ac_room`, `split_ac_indoor`, `ac_outdoor_unit` |
 | 13 | Gypsum ceilings | `gypsum-ceilings` | `ceiling_drop_guide`, `gypsum_ceiling`, `coffered_ceiling` |
 | 14 | Mouldings and classical interior trim | `mouldings-and-trim` | `interior_trim_proportions`, `crown_moulding`, `door_casing` |
 | 15 | Furniture and decoration | `interior-design` | `furniture_clearances`, `sofa`, `bed`, `curtains`, `rug` |
@@ -55,6 +57,22 @@ description: The master workflow of an expert architect working in SketchUp 2022
 | 19 | Materials and realism pass | `materials-and-realism` | `list_materials`, `set_material`, `define_material` |
 | 20 | Scenes, shadows, images | `scenes-and-presentation` | `presentation_scenes`, `set_shadows`, `capture_view` |
 | 21 | Quantities and BOQ | `quantity-takeoff` | `quantities`, `qto_*`, `boq_rates` |
+
+Cross-cutting skills: `architectural-styles` (choose at stage 1, apply at 9, 14, 15), `modern-villa` and `classical-villa` (complete villas in each style, exterior and interior, stages 2-20), `project-phasing`
+(stages and deliverables), `thermal-energy-design` and `acoustic-design` (with 5–6 and 8),
+`waterproofing-and-drainage` (with 8, 11, 18), `basement-and-retaining-walls` (sloping plots, with 3),
+`mep-coordination` (after 12a and 17), `fire-safety-and-egress` and `commercial-and-office-design`
+(non-residential and multi-family), `furniture-joinery` (with 15), `modern-kitchen` and `interior-color-design` (with 14-15), `photoreal-modeling` (every visible object, before any render), `bedroom-design` (bedrooms), `facade-ornaments-and-sweeps` (cornices, frames, carved ornament, EPS), `architectural-ornamentation` (professional ornament engine + fabrication files), `finish-schedule-tags` (tag finishes as a schedule after 12-15), `architectural-photography` (camera shots of any room or facade, with 20), `construction-documentation` (after 21),
+`fast-modeling-workflow` once per computer and per file (GPU setting, clean imports, origin), `model-performance` before furniture and before every render of a big model (`work_mode work` while modelling, `work_mode present` before images; not needed for Blender), `sketchup-to-blender` for the final renders, and
+`model-quality-control` at the end of **every** stage.
+
+Classical villas use `classical-villa` with `classical-style-identities` (choose French / Italian / Royal /
+Modern Neoclassical, or a ruled Hybrid, before stage 2), `classical-floors-and-inlays`,
+`classical-furniture-and-fabrics`, `classical-accessories-styling` and `classical-landscape-and-lighting`.
+
+**Realism rule:** never rely on the render to hide modelling errors. Columns, capitals, cornices, furniture,
+doors and hardware are modelled as real shapes at real sizes, nothing clashes with walls or floors, door swings
+and passages are clear, and `model-quality-control` passes before any render or export.
 
 Interior-only jobs start at stage 5 (or 10) with the room's existing walls; facade-only jobs at stage 9.
 Skip stages the user does not need, but never skip the calculators of the stages you do.

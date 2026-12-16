@@ -82,6 +82,14 @@ module MzoryArchitect
       Geo.orient(ents.add_face(last[0].map { |p| pt(p[0], p[1], last[1]) }), Geo::Z_AXIS)
     end
 
+    # Joinery part with eased edges (r mm, 1.5-3 on lacquer fronts and stone) instead of a razor-sharp box.
+    def eased_box(ents, x, y, z, w, d, h, mat, name, r = 1.5)
+      return nil unless w > 0.5 && d > 0.5 && h > 0.5
+      return box(ents, x, y, z, w, d, h, mat, name) unless defined?(RealKit) && [w, d, h].min > 3 * r
+
+      RealKit.soft_block(ents, name, mat, [x + w / 2.0, y + d / 2.0, z + h / 2.0], [w, d, h], r, seg: 2)
+    end
+
     # Upholstered / soft solid (cushion, mattress, pillow): rounded plan,
     # rounded top and bottom edges. (x, y, z) = min corner.
     def soft_box(ents, x, y, z, w, d, h, mat, name, r: 60, bulge: nil)
@@ -296,7 +304,7 @@ module MzoryArchitect
         frame.transform!(Geom::Transformation.translation(Geom::Vector3d.new(K.mm(x), K.mm(y), K.mm(z))))
         K.box(g.entities, x + 55, y + 8, z + 55, w - 110, 4, h - 110, 'glass_frosted', 'Door glass')
       else
-        K.box(g.entities, x, y, z, w, o[:front_t], h, o[:front], 'Door leaf')
+        K.eased_box(g.entities, x, y, z, w, o[:front_t], h, o[:front], 'Door leaf')
       end
       if handle && %w[bar knob].include?(o[:handle_style])
         hx = hinge == :left ? x + w - 40 : x + 40
@@ -311,7 +319,7 @@ module MzoryArchitect
     def drawer(ents, x, z, w, h, o)
       y = o[:depth] - o[:front_t]
       g = K.sub(ents, 'Drawer front')
-      K.box(g.entities, x, y, z, w, o[:front_t], h, o[:front], 'Drawer leaf')
+      K.eased_box(g.entities, x, y, z, w, o[:front_t], h, o[:front], 'Drawer leaf')
       if %w[bar knob].include?(o[:handle_style])
         len = w > 550 ? 320 : 160
         K.handle(g.entities, o[:handle_style], x + w / 2.0, y + o[:front_t], z + h - [45, h / 2.0].min, len, :h,
@@ -613,7 +621,9 @@ module MzoryArchitect
           cx = md[:x0] + md[:width] / 2.0
           K.rrect(cx, dd / 2.0 + 10, [md[:width] - 160, 760].min, 420, 18, 3)
         end
-        K.plate(ents, Geo.rect(a, 0, b - a, dd), holes, zc, o[:top], o[:counter], "Countertop #{(b - a).round}")
+        # slab + a separate eased front nosing (3 mm radius) catching the light like a real stone edge
+        K.plate(ents, Geo.rect(a, 0, b - a, dd - 10), holes, zc, o[:top], o[:counter], "Countertop #{(b - a).round}")
+        K.eased_box(ents, a, dd - 10, zc, b - a, 10, o[:top], o[:counter], 'Countertop eased front edge', 3)
         sinks.each { |md| sink(ents, md[:x0] + md[:width] / 2.0, o, zc, md[:width]) }
         s[:mods].select { |md| md[:type] == 'cooktop' }.each do |md|
           cooktop(ents, md[:x0] + md[:width] / 2.0, o[:counter_height], o, md[:width])
@@ -784,7 +794,7 @@ module MzoryArchitect
         depth: p[:depth], counter_height: p[:counter_height], plinth: p[:plinth], top: p[:worktop_thickness],
         front: p[:front_material], carcass: p[:carcass_material], counter: p[:counter_material],
         handle_style: p[:handle], handle_mat: p[:handle_material],
-        appliance: p[:appliance_finish] == 'black' ? 'black' : 'stainless', cooktop_type: p[:cooktop_type],
+        appliance: p[:appliance_finish] == 'black' ? 'appliance_black' : 'stainless', cooktop_type: p[:cooktop_type],
         backsplash: p[:backsplash], backsplash_mat: p[:backsplash_material].to_s.empty? ? nil : p[:backsplash_material],
         wall_cabinets: p[:wall_cabinets], wall_height: p[:wall_height], wall_depth: p[:wall_depth],
         wall_gap: p[:wall_gap], wall_glass: p[:wall_glass], hood: p[:hood], hood_height: p[:hood_height],
@@ -1145,7 +1155,7 @@ module MzoryArchitect
             ceiling_height: { type: :number, default: 2800, desc: 'for the hood chimney (relative to origin z)' }
           }) do |p, ctx|
     w = p[:width].to_f.positive? ? p[:width].to_f : (p[:type] == 'fridge' ? 900 : 600)
-    o = KitchenKit.opts_defaults.merge(appliance: p[:finish] == 'black' ? 'black' : 'stainless',
+    o = KitchenKit.opts_defaults.merge(appliance: p[:finish] == 'black' ? 'appliance_black' : 'stainless',
                                        cooktop_type: p[:cooktop_type], hood: p[:hood_style],
                                        ceiling_height: p[:ceiling_height], counter_height: 0, hood_height: 0)
     g = Geo.group(ctx.entities, name: "#{p[:type].capitalize} #{w.round}", tag: :kitchen)

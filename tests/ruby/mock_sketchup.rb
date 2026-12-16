@@ -55,6 +55,37 @@ class Numeric
 end
 
 module Geom
+  class PolygonMesh
+    attr_reader :polygons
+
+    def initialize(_np = 0, _npoly = 0)
+      @pts = []
+      @index = {}
+      @polygons = []
+    end
+
+    def add_point(pt)
+      key = pt.to_a.map { |v| v.round(6) }
+      @index[key] ||= begin
+        @pts << Geom::Point3d.new(*pt.to_a)
+        @pts.size
+      end
+    end
+
+    def add_polygon(*idx)
+      @polygons << idx.flatten
+      @polygons.size
+    end
+
+    def point_at(i)
+      @pts[i - 1]
+    end
+
+    def count_points
+      @pts.size
+    end
+  end
+
   class Vector3d
     attr_accessor :x, :y, :z
 
@@ -828,6 +859,14 @@ module Sketchup
       @sweeps << [face, path]
     end
 
+    def add_faces_from_mesh(mesh, _flags = 0, front = nil, _back = nil)
+      mesh.polygons.each do |poly|
+        f = add_face(poly.map { |i| mesh.point_at(i) })
+        f.material = front if front && f.respond_to?(:material=)
+      end
+      mesh.polygons.size
+    end
+
     def add_face(*pts)
       pts = pts.flatten
       if pts.first.is_a?(Edge)
@@ -939,7 +978,21 @@ module Sketchup
     end
 
     def active_section_plane
-      nil
+      @active_section_plane
+    end
+
+    def active_section_plane=(sp)
+      @active_section_plane = sp
+    end
+
+    def add_section_plane(plane)
+      sp = SectionPlane.new(plane)
+      (@section_planes ||= []) << sp
+      sp
+    end
+
+    def section_planes
+      @section_planes || []
     end
 
     # volume of closed solids created by push/pull (approximation used by tests)
@@ -1089,8 +1142,17 @@ module Sketchup
       g
     end
 
+    # Real API: the group becomes a ComponentInstance in the same place, its
+    # entities move into a new definition in model.definitions.
     def to_component
-      ComponentInstance.new(@definition, @transformation)
+      d = Sketchup.active_model.definitions.add(@name.to_s.empty? ? 'Component' : @name)
+      d.instance_variable_set(:@entities, @entities)
+      inst = parent_entities.add_instance(d, @transformation)
+      inst.name = @name
+      inst.layer = layer
+      inst.material = @material if @material
+      erase!
+      inst
     end
 
     def glued_to
@@ -1105,6 +1167,13 @@ module Sketchup
   class ComponentInstance < Drawingelement
     attr_accessor :name, :transformation
     attr_reader :definition
+
+    # Real API: swaps the definition used by this instance.
+    def definition=(d)
+      @definition.instances.delete(self)
+      @definition = d
+      d.instances << self
+    end
 
     def initialize(definition, t)
       super()
@@ -1165,6 +1234,15 @@ module Sketchup
 
   class Texture
     attr_accessor :size, :filename
+    attr_writer :image_width, :image_height
+
+    def image_width
+      @image_width || 512
+    end
+
+    def image_height
+      @image_height || 512
+    end
 
     def initialize(file)
       @filename = file
@@ -1375,6 +1453,16 @@ module Sketchup
     end
   end
 
+  class SectionPlane < Entity
+    attr_accessor :name, :layer
+    attr_reader :plane
+
+    def initialize(plane)
+      super()
+      @plane = plane
+    end
+  end
+
   class Page < Entity
     attr_accessor :name, :description, :camera, :use_camera, :use_shadow_info, :transition_time, :delay_time
 
@@ -1382,7 +1470,11 @@ module Sketchup
       super()
       @name = name
       @camera = Sketchup.active_model.active_view.camera.dup
+      @section = Sketchup.active_model.entities.active_section_plane
     end
+
+    attr_reader :section
+    attr_accessor :use_section_planes
 
     def update(_flags = 127)
       true
@@ -1512,6 +1604,15 @@ module Sketchup
     attr_reader :entities, :materials, :layers, :pages, :definitions, :active_view,
                 :shadow_info, :rendering_options, :options, :selection, :operations
     attr_accessor :undo_count, :path, :title
+
+    # Real API: Model#set_attribute / #get_attribute (attribute dictionaries).
+    def set_attribute(dict, key, value)
+      ((@mz_attrs ||= {})[dict] ||= {})[key] = value
+    end
+
+    def get_attribute(dict, key, default = nil)
+      (@mz_attrs || {}).fetch(dict, {}).fetch(key, default)
+    end
 
     def initialize
       @entities = Entities.new(self)

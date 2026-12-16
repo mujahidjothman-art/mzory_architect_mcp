@@ -1,0 +1,123 @@
+{
+  "recipe_id": "AO-MODERN-FACADE",
+  "title": "Modern facade relief and trims",
+  "style": "modern",
+  "units": "mm",
+  "description": "Shadow-band floor lines, flat window frames, a parametric fin screen at the stair and a fluted entrance wall - no classical motifs.",
+  "inputs": {
+    "facade_length": {
+      "value": 14000,
+      "status": "assumed"
+    },
+    "window": {
+      "value": [
+        1800,
+        1600
+      ],
+      "status": "assumed"
+    },
+    "module_grid": {
+      "value": 600,
+      "status": "assumed"
+    }
+  },
+  "steps": [
+    {
+      "tool": "ornament_profile",
+      "preset": "modern_shadow_band",
+      "sweep": {
+        "shape": "path",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            14000,
+            0
+          ]
+        ],
+        "z": 3200,
+        "name": "Floor band"
+      },
+      "why": "crisp floor line with shadow gap"
+    },
+    {
+      "tool": "build",
+      "builder": "sweep_moulding",
+      "params": {
+        "shape": "rect",
+        "opening": [
+          1800,
+          1600
+        ],
+        "profile": "flat_frame",
+        "origin": [
+          3000,
+          0,
+          900
+        ]
+      },
+      "why": "flat frame, 120 mm"
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "fins_gradient",
+      "component_id": "AO-STAIR-FINS-01",
+      "style": "modern",
+      "params": {
+        "width": 3600,
+        "height": 6000,
+        "curve": "wave",
+        "fins": 30
+      },
+      "placement": {
+        "origin": [
+          11000,
+          0,
+          3000
+        ]
+      },
+      "fabrication": {
+        "material": "grc",
+        "max_piece": [
+          1200,
+          3000
+        ]
+      },
+      "why": "rhythm aligned to the 600 mm grid",
+      "approval_gate": true
+    },
+    {
+      "tool": "ornament_generate",
+      "motif": "flutes",
+      "component_id": "AO-ENTRANCE-FLUTES-01",
+      "params": {
+        "width": 2400,
+        "height": 3000,
+        "profile": "concave",
+        "gradient": 0.4
+      },
+      "placement": {
+        "origin": [
+          6000,
+          0,
+          1500
+        ]
+      },
+      "fabrication": {
+        "material": "grc"
+      },
+      "why": "entrance feature wall"
+    }
+  ],
+  "quality_gate": [
+    "joints on the cladding grid",
+    "no classical motifs",
+    "fins do not block windows or drainage"
+  ],
+  "unresolved_checks": [
+    "cladding system and fixing",
+    "fire class of each material"
+  ]
+}
