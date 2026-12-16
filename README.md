@@ -2,6 +2,28 @@
 
 # Architect MCP لسكتش أب 2022
 
+<p align="center">
+  <img src="docs/images/hero-classical-facade.jpg" alt="واجهة فيلا كلاسيكية بأعمدة أيونية بُنيت بالكامل بأوامر Claude داخل سكتش أب" width="100%">
+</p>
+
+<p align="center"><b>صِف المبنى بكلماتك، و Claude يحسبه هندسياً ويبنيه داخل سكتش أب.</b><br>
+<sub>Describe it in words — Claude sizes it to code and models it in SketchUp.</sub></p>
+
+<table>
+  <tr>
+    <td width="33%"><img src="docs/images/bedroom-modern-luxury.jpg" alt="غرفة نوم مودرن فاخرة"></td>
+    <td width="33%"><img src="docs/images/bedroom-corner.jpg" alt="غرفة نوم من زاوية الباب"></td>
+    <td width="33%"><img src="docs/images/kitchen-modern-island.jpg" alt="مطبخ مودرن بجزيرة"></td>
+  </tr>
+  <tr>
+    <td align="center">غرفة نوم كاملة بأمر واحد</td>
+    <td align="center">أثاث منجّد واقعي وستائر</td>
+    <td align="center">مطبخ L بجزيرة حسب NKBA</td>
+  </tr>
+</table>
+
+<p align="center"><sub>كل ما في الصور بُني داخل سكتش أب 2022 بأدوات هذا المشروع وحدها — بدون أي موديلات جاهزة أو ملفات خارجية.</sub></p>
+
 مستودع يربط **Claude** (Claude Code أو Claude Desktop) مع **SketchUp 2022** عبر بروتوكول MCP، ومعه مكتبة
 **62 مهارة معمارية** تجعل Claude يعمل كمهندس معماري خبير: يحسب أولاً حسب المواصفات الهندسية، ثم يبني
 عناصر واقعية مفصّلة داخل سكتش أب، ثم يتحقق بصورة من النموذج.
