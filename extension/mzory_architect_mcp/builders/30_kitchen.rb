@@ -92,7 +92,17 @@ module MzoryArchitect
 
     # Upholstered / soft solid (cushion, mattress, pillow): rounded plan,
     # rounded top and bottom edges. (x, y, z) = min corner.
+    # Uses RealKit's smoothed rounded mesh (puffed top and bottom, soft edges, no visible facets) when
+    # it is loaded; the older ring loft below showed every facet line and read as stacked rings.
     def soft_box(ents, x, y, z, w, d, h, mat, name, r: 60, bulge: nil)
+      if defined?(RealKit) && [w, d, h].min > 8
+        b = bulge || [[h * 0.22, 25.0].min, w / 6.0, d / 6.0].min
+        rr = [[r.to_f, 4.0].max, w / 2.0 - 1, d / 2.0 - 1, h / 2.0 - 1].min
+        frac = [b.to_f / (h / 2.0), 0.45].min * 0.6
+        return RealKit.soft_block(ents, name, mat, [x + w / 2.0, y + d / 2.0, z + h / 2.0], [w, d, h], rr,
+                                  bulge: frac, seg: 4)
+      end
+
       b = bulge || [[h * 0.22, 25.0].min, w / 6.0, d / 6.0].min
       r = [r.to_f, b + 3, 4.0].max
       r = [r, w / 2.0 - 1, d / 2.0 - 1].min

@@ -32,7 +32,15 @@ module MzoryArchitect
     def key(name, p)
       o = p[:origin] || [0, 0, 0]
       rest = p.reject { |k, _| %i[origin rotation].include?(k) }.sort_by { |k, _| k.to_s }
-      "#{name}|z#{(o[2] || 0).to_f.round(1)}|#{rest.inspect}"
+      "#{name}|z#{(o[2] || 0).to_f.round(1)}|#{rest.inspect}|code#{code_stamp}"
+    end
+
+    # Changes whenever a builder file changes (update, fix, reload), so a model never keeps reusing a
+    # component made by older builder code: the next call builds the new geometry.
+    def code_stamp
+      Dir[File.join(__dir__, '..', 'builders', '*.rb')].map { |f| File.mtime(f).to_i }.max.to_i
+    rescue StandardError
+      0
     end
 
     def placement(p)

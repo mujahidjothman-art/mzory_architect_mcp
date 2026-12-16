@@ -77,7 +77,7 @@ module MzoryArchitect
       model.entities.grep(Sketchup::Group).each do |g|
         next if g.get_attribute(DICT, 'vault')
 
-        b = g.entities.bounds
+        b = g.definition.bounds # Entities has no #bounds in SketchUp 2022
         size = b.valid? ? [r(b.max.x - b.min.x), r(b.max.y - b.min.y), r(b.max.z - b.min.z)] : []
         buckets[[faces_in(g.entities, {}), edges_in(g.entities), size]] << g
       end

@@ -958,7 +958,9 @@ module Sketchup
       blk ? r.each(&blk) : r
     end
 
-    def bounds
+    # Real SketchUp 2022 has no Entities#bounds: kept under another name so
+    # extension code that calls entities.bounds fails here as it does in SketchUp.
+    def mock_bounds
       bb = Geom::BoundingBox.new
       @items.each do |e|
         bb.add(e.bounds) if e.respond_to?(:bounds)
@@ -1015,7 +1017,7 @@ module Sketchup
     end
 
     def bounds
-      @entities.bounds
+      @entities.mock_bounds
     end
 
     def group?
@@ -1105,7 +1107,7 @@ module Sketchup
     end
 
     def bounds
-      local = @entities.bounds
+      local = @entities.mock_bounds
       bb = Geom::BoundingBox.new
       return bb unless local.valid?
 
@@ -1114,7 +1116,7 @@ module Sketchup
     end
 
     def local_bounds
-      @entities.bounds
+      @entities.mock_bounds
     end
 
     def make_unique
@@ -1662,7 +1664,7 @@ module Sketchup
     end
 
     def bounds
-      @entities.bounds
+      @entities.mock_bounds
     end
 
     def find_entity_by_persistent_id(*ids)

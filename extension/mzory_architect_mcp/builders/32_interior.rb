@@ -64,22 +64,31 @@ module MzoryArchitect
       end
       o[:pillows].to_i.times do |i|
         px = i.even? ? x0 + arm + 40 + (i / 2) * 420 : x0 + wtot - arm - 490 - (i / 2) * 420
-        pg = K.soft_box(ents, px, 230, sh + 10, 450, 140, 440, o[:pillow_fabric], 'Throw pillow', r: 60, bulge: 32)
-        pg.transform!(Geom::Transformation.rotation(K.pt(0, 370, sh + 10), Geo::X_AXIS, Units.deg(14)))
+        pg = K.soft_box(ents, px, 400, sh + 5, 450, 140, 440, o[:pillow_fabric], 'Throw pillow', r: 60, bulge: 32)
+        pg.transform!(Geom::Transformation.rotation(K.pt(0, 540, sh + 5), Geo::X_AXIS, Units.deg(14)))
       end
       wtot
     end
 
     def chair_definition(model, fabric, wood)
-      K.definition(model, "Dining chair #{fabric}/#{wood}") do |e|
-        K.soft_box(e, -225, -230, 410, 450, 460, 60, fabric, 'Upholstered seat', r: 40, bulge: 16)
-        K.box(e, -215, -215, 385, 430, 430, 25, wood, 'Seat frame')
-        [[-195, -195], [195, -195], [195, 195], [-195, 195]].each do |x, y|
-          K.leg(e, x, y, 0, 385, 15, 20, wood, 'Chair leg')
+      # Upholstered dining chair made like the real piece (RealKit: smoothed, puffed, tapered splayed legs).
+      # Local frame: seat centre at the origin, the sitter faces +Y (the table), the back is at -Y.
+      K.definition(model, "Dining chair #{fabric}/#{wood} v4") do |e|
+        k = RealKit
+        sh = 470
+        k.soft_block(e, 'Seat cushion', fabric, [0, 10, sh - 45], [470, 470, 90], 35, bulge: 0.14)
+        k.soft_block(e, 'Seat frame', wood, [0, 10, sh - 105], [440, 430, 40], 6, seg: 2)
+        [[-1, 1], [1, 1]].each_with_index do |(sx, _), i|
+          k.leg(e, "Front leg #{i + 1}", wood, sx * 190, 190, 0, sh - 125, 26, 36, [sx * 8, 10])
         end
-        [-195, 195].each { |x| K.rod(e, [x, -195, 400], [x, -215, 860], 15, wood, 'Back post') }
-        bk = K.soft_box(e, -210, -250, 600, 420, 55, 260, fabric, 'Upholstered back', r: 25, bulge: 12)
-        bk.transform!(Geom::Transformation.rotation(K.pt(0, -230, 600), Geo::X_AXIS, Units.deg(8)))
+        top = 900
+        lean = (top - sh) * Math.tan(10 * Math::PI / 180)
+        [-1, 1].each_with_index do |sx, i|
+          k.leg(e, "Rear leg and post #{i + 1}", wood, sx * 190, -190, 0, top - 90, 30, 28, [sx * 8, -18], [0, -lean * (top - 90) / (top - 30.0)])
+        end
+        bh = top - sh - 60
+        k.soft_block(e, 'Upholstered back', fabric, [0, -205 - lean * 0.55, sh + 40 + bh / 2.0], [460, 60, bh], 28,
+                     tilt: 10, bulge: 0.0)
       end
     end
 
@@ -266,17 +275,21 @@ module MzoryArchitect
       InteriorKit.turned(e, [[0, 0], [r * 0.45, 0], [r * 0.45, 20], [90, 90], [70, h - 120], [r * 0.35, h - 40], [0, h - 40]],
                          0, 0, p[:leg_material], 'Pedestal', seg: 32)
     else
-      InteriorKit.loft(InteriorKit.sub(e, 'Table top 40 mm', p[:top_material]).entities,
-                       [[InteriorKit.rrect(0, 0, l - 16, w - 16, 12, 3), h - 40],
-                        [InteriorKit.rrect(0, 0, l, w, 20, 3), h - 28],
-                        [InteriorKit.rrect(0, 0, l, w, 20, 3), h - 4],
-                        [InteriorKit.rrect(0, 0, l - 6, w - 6, 17, 3), h]])
-      ins = 100
-      [[-1, -1], [1, -1], [1, 1], [-1, 1]].each do |sx, sy|
-        InteriorKit.box(e, sx * (l / 2.0 - ins) - 35, sy * (w / 2.0 - ins) - 35, 0, 70, 70, h - 40, p[:leg_material], 'Table leg 70x70')
+      # Solid top with an eased 4 mm edge, tapered legs and a recessed apron on all four sides.
+      k = RealKit
+      k.soft_block(e, 'Table top 40 mm (eased edge)', p[:top_material], [0, 0, h - 20], [l, w, 40], 4, seg: 3)
+      ins = 110
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].each_with_index do |(sx, sy), i|
+        k.leg(e, "Table leg #{i + 1}", p[:leg_material], sx * (l / 2.0 - ins), sy * (w / 2.0 - ins), 0, h - 40, 45, 70)
       end
-      InteriorKit.box(e, -l / 2.0 + ins, -w / 2.0 + ins - 11, h - 120, l - 2 * ins, 22, 80, p[:leg_material], 'Apron')
-      InteriorKit.box(e, -l / 2.0 + ins, w / 2.0 - ins - 11, h - 120, l - 2 * ins, 22, 80, p[:leg_material], 'Apron')
+      ax = l - 2 * ins
+      ay = w - 2 * ins
+      [[0, -(w / 2.0 - ins), ax, 22], [0, w / 2.0 - ins, ax, 22]].each do |cx, cy, sx, sy|
+        k.soft_block(e, 'Apron', p[:leg_material], [cx, cy, h - 40 - 45], [sx, sy, 90], 3, seg: 1)
+      end
+      [[-(l / 2.0 - ins), 0], [l / 2.0 - ins, 0]].each do |cx, cy|
+        k.soft_block(e, 'Apron', p[:leg_material], [cx, cy, h - 40 - 45], [22, ay, 90], 3, seg: 1)
+      end
     end
     n = p[:chairs]
     if n.positive?
@@ -331,57 +344,63 @@ module MzoryArchitect
             nightstands: { type: :boolean, default: true },
             metal_material: { type: :string, default: 'brass_brushed' }
           }) do |p, ctx|
+    # Every soft part is a smoothed RealKit mesh (no visible facets), the parts never share a plane
+    # (no z-fighting), channels bulge forward like real piped tufting, and pillows lean on the headboard.
     bw = BED_SIZES[p[:size]].to_f
     bl = p[:length]
+    hh = p[:headboard_height].to_f
     hb = 90.0
     g = Geo.group(ctx.entities, name: "Bed #{p[:size]} #{bw.round}x#{bl.round}", tag: :furniture)
     e = g.entities
     hw = bw + 160
+    soft = ->(name, mat, c, size, r, tilt: 0, bulge: 0.0) { RealKit.soft_block(e, name, mat, c, size, r, tilt: tilt, bulge: bulge, seg: 4) }
     case p[:headboard]
     when 'channel'
-      n = [(hw / 160.0).round, 3].max
+      # Back panel, then vertical channels sewn side by side that puff forward; tops flush, no gaps.
+      soft.call('Headboard back', p[:fabric], [0, 25, (250 + hh) / 2.0], [hw, 50, hh - 250], 12)
+      n = [(hw / 170.0).round, 5].max
       cw = hw / n
       n.times do |i|
-        InteriorKit.soft_box(e, -hw / 2.0 + i * cw, 0, 250, cw, hb, p[:headboard_height] - 250, p[:fabric],
-                             'Headboard channel', r: [cw / 2.0 - 2, 40].min, bulge: 18)
+        soft.call('Headboard channel', p[:fabric], [-hw / 2.0 + cw * (i + 0.5), 70, (270 + hh - 10) / 2.0],
+                  [cw + 1, hh - 270 - 10, 50], [cw / 2.0 - 3, 22].min, tilt: -90, bulge: 0.35)
       end
     when 'panel'
-      InteriorKit.soft_box(e, -hw / 2.0, 0, 250, hw, hb, p[:headboard_height] - 250, p[:fabric], 'Headboard panel', r: 40, bulge: 25)
+      soft.call('Headboard panel', p[:fabric], [0, hb / 2.0, (250 + hh) / 2.0], [hw, hh - 250, hb], 35, tilt: -90, bulge: 0.25)
     else
-      InteriorKit.box(e, -hw / 2.0, 0, 0, hw, 40, p[:headboard_height], p[:wood_material], 'Wooden headboard')
+      InteriorKit.box(e, -hw / 2.0, 0, 0, hw, 40, hh, p[:wood_material], 'Wooden headboard')
       hb = 40.0
     end
     y0 = hb + 5
-    InteriorKit.soft_box(e, -bw / 2.0 - 30, y0, 90, bw + 60, bl + 60, 290, p[:fabric], 'Upholstered base', r: 30, bulge: 12)
+    soft.call('Upholstered base', p[:fabric], [0, y0 + (bl + 60) / 2.0, 90 + 145], [bw + 60, bl + 60, 290], 28, bulge: 0.04)
     [[-1, 0.06], [1, 0.06], [1, 0.97], [-1, 0.97]].each do |sx, fy|
       InteriorKit.leg(e, sx * (bw / 2.0 - 30), y0 + (bl + 60) * fy, 0, 90, 14, 18, p[:wood_material], 'Bed leg')
     end
-    mz = 380.0
-    InteriorKit.soft_box(e, -bw / 2.0, y0 + 30, mz, bw, bl, 250, p[:bedding_material], 'Mattress 250 (fitted sheet)', r: 50, bulge: 30)
+    mz = 385.0
+    soft.call('Mattress 250 (fitted sheet)', p[:bedding_material], [0, y0 + 30 + bl / 2.0, mz + 125], [bw, bl, 250], 45, bulge: 0.06)
     top = mz + 250
-    dy = y0 + 30 + 520
-    dl = bl - 520 + 40
-    InteriorKit.soft_box(e, -bw / 2.0 - 40, dy, top - 10, bw + 80, dl, 70, p[:bedding_material], 'Duvet', r: 60, bulge: 25)
-    [-1, 1].each do |sx|
-      InteriorKit.box(e, sx.positive? ? bw / 2.0 + 25 : -bw / 2.0 - 40, dy + 20, top - 250, 15, dl - 40, 250,
-                      p[:bedding_material], 'Duvet side drop')
-    end
-    InteriorKit.box(e, -bw / 2.0 - 25, y0 + 30 + bl + 25, top - 240, bw + 50, 15, 240, p[:bedding_material], 'Duvet foot drop')
-    InteriorKit.soft_box(e, -bw / 2.0 - 40, dy - 30, top + 30, bw + 80, 260, 60, p[:bedding_material], 'Duvet fold', r: 40, bulge: 22)
+    # Sleeping pillows propped on the headboard (60 deg), decorative cushions in front of them.
     np = bw >= 1400 ? 2 : 1
-    pw = np == 2 ? [bw / 2.0 - 60, 700].min : 650.0
-    Geo.distribute(bw, np, bw / (2.0 * np)).each do |x|
-      InteriorKit.soft_box(e, x - bw / 2.0 - pw / 2.0, y0 + 60, top, pw, 450, 150, p[:bedding_material], 'Pillow', r: 80, bulge: 50)
-      next unless np == 2
-
-      eu = InteriorKit.soft_box(e, x - bw / 2.0 - pw / 2.0 + 30, y0 + 40, top + 60, pw - 60, 160, 520, p[:throw_material],
-                                'Euro cushion', r: 70, bulge: 40)
-      eu.transform!(Geom::Transformation.rotation(InteriorKit.pt(0, y0 + 200, top + 60), Geo::X_AXIS, Units.deg(12)))
+    pw = np == 2 ? [bw / 2.0 - 50, 720].min : 680.0
+    xs = Geo.distribute(bw, np, bw / (2.0 * np)).map { |x| x - bw / 2.0 }
+    xs.each do |x|
+      soft.call('Pillow', p[:bedding_material], [x, y0 + 30 + 200, top + 215], [pw, 480, 170], 70, tilt: -60, bulge: 0.35)
+      soft.call('Decorative cushion', p[:throw_material], [x, y0 + 30 + 400, top + 190], [[pw - 200, 480].min, 450, 150], 60,
+                tilt: -72, bulge: 0.4)
     end
-    ty = y0 + 30 + bl - 600
-    InteriorKit.soft_box(e, -bw / 2.0 - 60, ty, top + 55, bw + 120, 450, 22, p[:throw_material], 'Throw', r: 20, bulge: 6)
+    # Duvet: a soft slab over the top that drapes down both sides and the foot, folded back at the head.
+    dy = y0 + 30 + 560
+    dl = bl - 560 + 35
+    soft.call('Duvet', p[:bedding_material], [0, dy + dl / 2.0, top + 36], [bw + 70, dl, 60], 30, bulge: 0.25)
     [-1, 1].each do |sx|
-      InteriorKit.box(e, sx.positive? ? bw / 2.0 + 45 : -bw / 2.0 - 60, ty + 10, top - 200, 15, 430, 270, p[:throw_material], 'Throw drop')
+      soft.call('Duvet side drop', p[:bedding_material], [sx * (bw / 2.0 + 28), dy + dl / 2.0, top - 95], [22, dl - 10, 230], 10)
+    end
+    soft.call('Duvet foot drop', p[:bedding_material], [0, y0 + 30 + bl + 28, top - 95], [bw + 60, 22, 230], 10)
+    soft.call('Duvet fold', p[:bedding_material], [0, dy + 120, top + 78], [bw + 72, 300, 55], 25, bulge: 0.3)
+    # Throw across the foot with short drops.
+    ty = y0 + 30 + bl - 330
+    soft.call('Throw', p[:throw_material], [0, ty, top + 80], [bw + 120, 460, 18], 8, bulge: 0.1)
+    [-1, 1].each do |sx|
+      soft.call('Throw drop', p[:throw_material], [sx * (bw / 2.0 + 52), ty, top - 60], [16, 440, 250], 6)
     end
     if p[:nightstands]
       [-1, 1].each { |sx| FurnKit.nightstand(e, sx * (hw / 2.0 + 300), 0, p[:wood_material], p[:metal_material]) }
