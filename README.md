@@ -3,7 +3,7 @@
 # Architect MCP لسكتش أب 2022
 
 <p align="center">
-  <img src="docs/images/hero-classical-facade.jpg" alt="واجهة فيلا كلاسيكية بأعمدة أيونية بُنيت بالكامل بأوامر Claude داخل سكتش أب" width="100%">
+  <img src="docs/images/hero-classical-villa.jpg" alt="فيلا كلاسيكية من طابقين برواق أيوني وزخارف منحوتة وحديقة، بُنيت بالكامل بأوامر Claude داخل سكتش أب" width="100%">
 </p>
 
 <p align="center"><b>صِف المبنى بكلماتك، و Claude يحسبه هندسياً ويبنيه داخل سكتش أب.</b><br>
@@ -11,14 +11,20 @@
 
 <table>
   <tr>
-    <td width="33%"><img src="docs/images/bedroom-modern-luxury.jpg" alt="غرفة نوم مودرن فاخرة"></td>
-    <td width="33%"><img src="docs/images/bedroom-corner.jpg" alt="غرفة نوم من زاوية الباب"></td>
-    <td width="33%"><img src="docs/images/kitchen-modern-island.jpg" alt="مطبخ مودرن بجزيرة"></td>
+    <td width="50%"><img src="docs/images/modern-villa.jpg" alt="فيلا مودرن بطابق أرضي زجاجي وكتلة علوية بارزة وزعانف خشبية"></td>
+    <td width="50%"><img src="docs/images/kitchen-modern-island.jpg" alt="مطبخ مودرن بجزيرة رخامية وكراسي جلد"></td>
   </tr>
   <tr>
+    <td align="center">فيلا مودرن: كتلة معلّقة، إطار أسود بارز، زعانف خشبية</td>
+    <td align="center">مطبخ مودرن: جزيرة رخام بشلال، خزائن بدون مقابض</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/images/classical-ornament-detail.jpg" alt="زخارف الواجهة الكلاسيكية: أكاليل منحوتة وإطارات شبابيك وتاج أيوني"></td>
+    <td width="50%"><img src="docs/images/bedroom-modern-luxury.jpg" alt="غرفة نوم مودرن فاخرة"></td>
+  </tr>
+  <tr>
+    <td align="center">زخارف الواجهة: أكاليل، إطارات حجرية، تاج أيوني منحوت</td>
     <td align="center">غرفة نوم كاملة بأمر واحد</td>
-    <td align="center">أثاث منجّد واقعي وستائر</td>
-    <td align="center">مطبخ L بجزيرة حسب NKBA</td>
   </tr>
 </table>
 

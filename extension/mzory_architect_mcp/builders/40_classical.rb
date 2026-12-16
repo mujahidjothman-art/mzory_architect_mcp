@@ -429,32 +429,63 @@ module MzoryArchitect
 
     # Ionic volute: back disc + raised spiral fillet + eye, facing local -Y,
     # origin at the eye centre. r0 = outer radius (mm).
+    # Carved as ONE smooth relief surface, the way a stone carver cuts it: a raised rounded fillet that
+    # winds 2.75 turns inward (its width shrinks with the turn), a concave channel (canalis) between the
+    # turns, a domed eye, and a rim that rolls into the face - no flat disc, no ribbon, no cut at the start.
     def volute_def(model, r0, material)
-      name = format('MZ Ionic volute r%d', r0.round)
+      name = format('MZ Ionic volute v4 r%d', r0.round)
       definition(model, name) do |e|
-        t = [r0 * 0.18, 6].max
-        hb = [r0 * 0.12, 4].max
-        sub(e, 'Volute disc', material) { |g| Geo.rod(g, [0, 0, 0], [0, t, 0], r0 * 0.98, segments: 24) }
-        turns = 2.75
-        th_end = turns * 2 * Math::PI
+        t = [r0 * 0.18, 6].max       # depth of the stone behind the face (+Y)
+        hb = [r0 * 0.14, 3].max      # fillet projection (-Y)
+        hc = r0 * 0.13               # channel depth (+Y)
+        th_end = 2.75 * 2 * Math::PI
         r_eye = r0 * 0.16
         k = Math.log(r0 / r_eye) / th_end
-        n = 72
-        outer = (0..n).map do |i|
-          th = th_end * i / n
-          r = r0 * Math.exp(-k * th)
-          a = Math::PI / 2 - th
-          [r * Math.cos(a), r * Math.sin(a)]
+        w = 0.2                      # fillet share of each turn
+        two_pi = 2 * Math::PI
+        height = lambda do |r, phi|
+          if r <= r_eye
+            -hb * 1.25 * Math.sqrt([1 - (r / r_eye)**2, 0].max)
+          else
+            th0 = (Math::PI / 2 - phi) % two_pi
+            x = (Math.log(r0 / r) / k - th0) / two_pi
+            f = x - x.floor
+            y = if f < w
+                  -hb * [Math.sin(Math::PI * f / w) * 1.8, 1].min # flat-topped fillet, crisp sides
+                else
+                  hc * Math.sin(Math::PI * (f - w) / (1 - w))
+                end
+            y *= [(r - r_eye) / (r_eye * 0.6), 1].min # ease into the eye
+            y *= [(r0 - r) / (r0 * 0.08), 1].min      # roll into the rim
+            y
+          end
         end
-        inner = (0..n).map do |i|
-          th = th_end * i / n
-          r = r0 * Math.exp(-k * th) * 0.8
-          a = Math::PI / 2 - th
-          [r * Math.cos(a), r * Math.sin(a)]
+        # Rings: a few across the eye, then logarithmic so every turn of the spiral gets the same
+        # number of rings (inner turns are much narrower than the outer one).
+        ne = 6
+        nl = 96
+        radii = (1..ne).map { |i| r_eye * i / ne.to_f } +
+                (1..nl).map { |m| r_eye * Math.exp(Math.log(r0 / r_eye) * m / nl.to_f) }
+        nr = radii.size
+        na = 160
+        verts = [[0, height.call(0, 0), 0]]
+        radii.each do |r|
+          na.times do |j|
+            phi = two_pi * j / na
+            verts << [r * Math.cos(phi), height.call(r, phi), r * Math.sin(phi)]
+          end
         end
-        poly = ClassicKit.dedupe(outer + inner.reverse)
-        sub(e, 'Volute spiral fillet', material) { |g| Geo.xz_extrude(g, poly, hb, -hb) }
-        sub(e, 'Volute eye', material) { |g| Geo.rod(g, [0, -hb * 1.4, 0], [0, t, 0], r_eye * 0.9, segments: 16) }
+        idx = ->(i, j) { 1 + (i - 1) * na + (j % na) }
+        quads = []
+        na.times { |j| quads << [0, idx.call(1, j), idx.call(1, j + 1)] }
+        (1...nr).each { |i| na.times { |j| quads << [idx.call(i, j), idx.call(i + 1, j), idx.call(i + 1, j + 1), idx.call(i, j + 1)] } }
+        b0 = verts.size
+        na.times { |j| phi = two_pi * j / na; verts << [r0 * Math.cos(phi), t, r0 * Math.sin(phi)] }
+        bc = verts.size
+        verts << [0, t, 0]
+        na.times { |j| quads << [idx.call(nr, j), b0 + j, b0 + (j + 1) % na, idx.call(nr, j + 1)] }
+        na.times { |j| quads << [bc, b0 + (j + 1) % na, b0 + j] }
+        RealKit.mesh(e, 'Volute (carved relief)', material, verts, quads)
       end
     end
 
