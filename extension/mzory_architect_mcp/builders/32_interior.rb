@@ -123,6 +123,8 @@ module MzoryArchitect
       poly = top + top.reverse.map { |x, y| [x, y + thick] }
       g = K.sub(ents, name, mat)
       Geo.extrude_up(g.entities, poly, z1 - z0, z0)
+      # Smooth the folds: without it every vertical facet edge draws as a black line (a "barcode").
+      RealKit.smooth(g.entities, 60) if defined?(RealKit)
       g
     end
   end

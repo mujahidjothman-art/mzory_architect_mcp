@@ -12,13 +12,14 @@ module MzoryArchitect
 
     # Unit blob (radius 1000) for crowns: revolved half-ellipse, 10 segments.
     def blob_def(model, color)
-      definition(model, format('MZ Crown blob %s', color)) do |e|
-        prof = [[0, -1000]] + (1..6).map do |i|
-          a = -90 + 180.0 * i / 7
+      # 18 x 10 facets, smoothed: reads as a soft rounded crown, not a faceted low-poly ball.
+      definition(model, format('MZ Crown blob v2 %s', color)) do |e|
+        prof = [[0, -1000]] + (1..9).map do |i|
+          a = -90 + 180.0 * i / 10
           [1000 * Math.cos(a * Math::PI / 180), 1000 * Math.sin(a * Math::PI / 180)]
         end + [[0, 1000]]
         sub(e, 'Foliage', color) do |g|
-          Geo.revolve(g, dedupe(prof.map { |r, z| [r.round(2), z.round(2)] }), 0, 0, segments: 10)
+          Geo.revolve(g, dedupe(prof.map { |r, z| [r.round(2), z.round(2)] }), 0, 0, segments: 18)
           soften(g, 50)
         end
       end
