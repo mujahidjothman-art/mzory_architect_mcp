@@ -1,5 +1,8 @@
 # Third-party notices
 
+This project itself is not open source: all rights reserved (c) 2026 mujahidjothman-art.
+Only the adapted parts listed below are covered by their own MIT licences.
+
 Parts of this project are adapted from the following MIT-licensed projects. Their copyright
 and permission notices are reproduced below, as the MIT licence requires.
 
