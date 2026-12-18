@@ -16,7 +16,7 @@ module MzoryArchitect
       set_material set_tag list_tags set_tag_visibility list_materials define_material
       list_builders build list_calculators calc
       create_scene set_camera view_preset zoom_extents set_shadows capture_view
-      save_model export_model export_blender undo select quantities run_ruby
+      save_model export_model export_blender undo select quantities run_ruby qc_scan
     ].freeze
 
     def handle(request)
@@ -124,6 +124,41 @@ module MzoryArchitect
         break if list.size >= limit
       end
       { count: list.size, entities: list }
+    end
+
+    # Read-only scan for model quality control: every architectural door (group / component named
+    # "Door <name> <W>x<H>" by the wall and door builders, at any depth, in world coordinates) and every
+    # top-level furniture item, with world bounds in mm. Furniture is not searched for doors (cabinet and
+    # wardrobe fronts are also called "Door").
+    # The geometry checks themselves run in the Python server (mcp_server/qc.py).
+    def cmd_qc_scan(p)
+      door_re = Regexp.new(p['door_pattern'] || '\ADoor\b.*\d+x\d+', Regexp::IGNORECASE)
+      furn_tags = Array(p['furniture_tags'] || %w[I03-Furniture I04-Interior-Decor])
+      limit = (p['limit'] || 2000).to_i
+      doors = []
+      walk = lambda do |ents, tr, depth|
+        ents.each do |e|
+          next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+          break if doors.size >= limit
+
+          etr = tr * e.transformation
+          if door_re.match?(e.name.to_s)
+            bb = Geom::BoundingBox.new
+            db = e.definition.bounds
+            8.times { |i| bb.add(db.corner(i).transform(etr)) }
+            doors << { id: e.persistent_id, name: e.name, bounds_mm: Units.bounds_to_mm(bb) }
+            next
+          end
+          next if e.layer && furn_tags.include?(e.layer.name)
+
+          walk.call(e.definition.entities, etr, depth + 1) if depth < 6
+        end
+      end
+      walk.call(model.active_entities, Geom::Transformation.new, 0)
+      furniture = model.active_entities.select do |e|
+        (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) && e.layer && furn_tags.include?(e.layer.name)
+      end.first(limit).map { |e| summarize(e) }
+      { doors: doors, furniture: furniture }
     end
 
     def find!(id)

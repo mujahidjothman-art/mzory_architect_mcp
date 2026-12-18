@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "2.7"   # the Ruby inside SketchUp 2022; also runs the end-to-end MCP test
+      - run: uv sync
+      - run: uv run pytest -v
+
+  ruby:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "2.7"
+      - name: Builder tests on the mock SketchUp API
+        run: |
+          gem install minitest --no-document
+          status=0
+          for t in tests/ruby/test_*.rb; do
+            echo "::group::$t"
+            ruby -Itests/ruby "$t" || status=1
+            echo "::endgroup::"
+          done
+          exit $status

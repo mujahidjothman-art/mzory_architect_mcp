@@ -40,6 +40,22 @@ description: Mandatory check after every building stage and before delivery - cl
   builders or `transform_entities`, then re-run the check.
 
 ## Tools and scripts
+### qc_check - furniture against doors and furniture (run before every interior image)
+Every piece on the furniture tags is tested against (1) the swing area of each door leaf and (2) a clear
+approach zone in front of each door on both sides of its wall, 600 mm by default (Neufert), and against
+the other furniture on the same level. Rugs and other flat items are ignored.
+```json
+{"tool": "qc_check"}
+{"tool": "qc_check", "plan_json": "C:/.../Villa_plan.json", "approach_mm": 600}
+```
+* Without `plan_json` the doors come from the model; their swing side is unknown, so both sides are
+  tested (conservative: a bed beside a balcony door that opens the other way is still reported).
+* With the plan JSON written by `import_dxf_plan`, the swing of every leaf comes from the door arcs of
+  the drawing: exact. Prefer it whenever the building came from a DWG/DXF.
+* `approach_mm` 1220-1525 for a wheelchair user (ADA 2010 404.2.4 maneuvering clearances).
+* Fix every issue (move the piece, narrower nightstands with `nightstand_width`, another wall) and run
+  `qc_check` again until it reports none. Never show the user an interior that fails it.
+
 Calculators that act as checks:
 ```json
 {"tool": "calculate", "calculator": "room_check",

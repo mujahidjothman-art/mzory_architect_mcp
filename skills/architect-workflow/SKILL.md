@@ -77,6 +77,15 @@ and passages are clear, and `model-quality-control` passes before any render or 
 Interior-only jobs start at stage 5 (or 10) with the room's existing walls; facade-only jobs at stage 9.
 Skip stages the user does not need, but never skip the calculators of the stages you do.
 
+## Starting from an AutoCAD plan (DWG / DXF)
+1. Save the DWG as DXF (AutoCAD SAVEAS, or the AutoCAD MCP `drawing_export_dxf`).
+2. `import_dxf_plan` with the wall / door / window / text layer names and, when both floors are in one
+   drawing, a `floors` window + offset per floor. Check the summary (walls, openings, door swings, room
+   names) against the drawing before building; then run it again with `build: true`, `origin`, `levels`
+   and `heights`. Opening heights and sills are assumptions (plans have none): say so to the user.
+3. Keep the plan JSON it writes: `qc_check` uses its door arcs for exact swing checks.
+4. Furnish room by room from the room names it read, then `qc_check` with `plan_json`.
+
 ## Procedure (a full villa)
 1. `sketchup_status` → `setup_project` (units mm, standard tags, site location Duhok unless told).
 2. Brief: confirm storeys, bedrooms, majlis/reception, kitchen type, style, plot size. `space_program`

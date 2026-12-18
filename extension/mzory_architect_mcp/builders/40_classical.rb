@@ -1176,6 +1176,9 @@ module MzoryArchitect
             count: { type: :integer, default: 4, min: 2, max: 16 },
             intercolumniation: { type: :enum, values: Classical::INTERCOLUMNIATION.keys, default: 'eustyle' },
             axis_spacing: { type: :number, default: 0, min: 0, desc: 'override axis-to-axis spacing, mm' },
+            axis_positions: { type: :array, default: [],
+                              desc: 'free column axes along the row, mm from the first column, e.g. [0, 600, 3200, ' \
+                                    '3800] for paired (2+2) columns; overrides count / intercolumniation / axis_spacing' },
             pedestal: { type: :boolean, default: false },
             rows: { type: :integer, default: 1, min: 1, max: 2, desc: '2 = portico with a back row' },
             portico_depth: { type: :number, default: 0, min: 0, desc: 'axis distance between rows, mm (0 = 3 axis spacings / 2)' },
@@ -1189,13 +1192,22 @@ module MzoryArchitect
     m = p[:height].positive? ? p[:height] / o[:col] : p[:diameter] / 2.0
     dia = 2 * m
     axis = p[:axis_spacing].positive? ? p[:axis_spacing] : (Classical::INTERCOLUMNIATION[p[:intercolumniation]] + 1) * dia
-    if p[:order] == 'doric'
+    xs = Array(p[:axis_positions]).map { |v| Float(v) }.sort
+    if xs.size >= 2
+      xs = xs.map { |v| v - xs.first }
+      min_gap = xs.each_cons(2).map { |a, b| b - a }.min
+      raise ArgumentError, format('colonnade: axis_positions closer than one diameter (%d < %d mm)', min_gap.round, dia.round) if min_gap < dia
+
+      axis = xs.last / (xs.size - 1)
+      ctx.note(format('Free column axes %s mm (mean spacing %d mm).', xs.map(&:round).inspect, axis.round))
+    elsif p[:order] == 'doric'
       snapped = [(axis / (2.5 * m)).round, 2].max * 2.5 * m
       ctx.note(format('Doric axis spacing snapped from %d to %d mm (multiple of the 2.5 M triglyph pitch).', axis.round, snapped.round)) if (snapped - axis).abs > 1
       axis = snapped
     end
-    n = p[:count]
-    span = (n - 1) * axis
+    xs = (0...p[:count]).map { |i| i * axis } if xs.size < 2
+    n = xs.size
+    span = xs.last
     rt = m * Classical::UPPER_DIAMETER_RATIO
     ped_h = p[:pedestal] ? Classical.pedestal_modules(o) * m : 0
     step_h = 160.0
@@ -1223,8 +1235,8 @@ module MzoryArchitect
                                                       entasis: true, material: p[:material])
       end
       yrows.each_with_index do |yy, ri|
-        n.times do |i|
-          ClassicKit.inst(e, cdef, ClassicKit.tr(i * axis, yy, st_h), format('Column %s%d', ri.zero? ? 'C' : 'B', i + 1))
+        xs.each_with_index do |x, i|
+          ClassicKit.inst(e, cdef, ClassicKit.tr(x, yy, st_h), format('Column %s%d', ri.zero? ? 'C' : 'B', i + 1))
         end
       end
       if p[:rows] == 2

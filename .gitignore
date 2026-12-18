@@ -5,3 +5,12 @@ Thumbs.db
 *.skb
 /tmp/
 dist/
+.venv/
+.pytest_cache/
+# Reference images and videos belong to their authors: kept on the designer's machine, never
+# published with the repository. Only the analysis (JSON / Markdown) and refs.json are committed.
+design_refs/**/*.jpg
+design_refs/**/*.jpeg
+design_refs/**/*.png
+design_refs/**/*.webp
+design_refs/**/*.mp4
