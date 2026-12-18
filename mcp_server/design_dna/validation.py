@@ -49,8 +49,13 @@ def _message(err):
         base += f": المسموح {ctx['expected']}"
     for k in ("ge", "gt", "le", "lt", "min_length", "max_length"):
         if k in ctx:
-            base += f" ({k} = {ctx[k]})"
+            base += f" ({ctx[k]:g})" if isinstance(ctx[k], (int, float)) else f" ({ctx[k]})"
     return base
+
+
+def arabic_errors(e):
+    """[{path, message, type}] of a pydantic ValidationError, messages in Arabic."""
+    return [{"path": _path(x["loc"]), "message": _message(x), "type": x.get("type")} for x in e.errors()]
 
 
 def validate(data, kind="analysis"):
@@ -60,8 +65,7 @@ def validate(data, kind="analysis"):
         model = model_cls.model_validate(data)
         return {"ok": True, "errors": [], "model": model}
     except ValidationError as e:
-        errs = [{"path": _path(x["loc"]), "message": _message(x), "type": x.get("type")} for x in e.errors()]
-        return {"ok": False, "errors": errs, "model": None}
+        return {"ok": False, "errors": arabic_errors(e), "model": None}
 
 
 def validate_file(path, kind=None):

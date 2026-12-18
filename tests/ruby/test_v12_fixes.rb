@@ -26,8 +26,8 @@ class TestV12Fixes < Minitest::Test
   end
 
   def test_colonnade_axis_positions_too_close_is_refused
-    r = build('colonnade', 'diameter' => 450, 'axis_positions' => [0, 300, 900])
-    refute r[:ok] == true && r[:error].nil?, 'columns closer than one diameter must be refused'
+    e = assert_raises(ArgumentError) { build('colonnade', 'diameter' => 450, 'axis_positions' => [0, 300, 900]) }
+    assert_includes e.message, 'closer than one diameter'
   end
 
   def test_kitchen_auto_fit_drops_plain_units_first
@@ -41,9 +41,11 @@ class TestV12Fixes < Minitest::Test
   end
 
   def test_kitchen_auto_fit_off_raises
-    r = build('kitchen_layout', 'shape' => 'l', 'room' => [2900, 4675], 'auto_fit' => false,
-                                'run_a' => ['drawer:600', 'sink:800', 'dishwasher:600'])
-    assert r[:error].to_s.include?('longer than the room'), r.inspect
+    e = assert_raises(ArgumentError) do
+      build('kitchen_layout', 'shape' => 'l', 'room' => [2900, 4675], 'auto_fit' => false,
+                              'run_a' => ['drawer:600', 'sink:800', 'dishwasher:600'])
+    end
+    assert_includes e.message, 'longer than the room'
   end
 
   def test_bed_nightstand_width
@@ -51,18 +53,18 @@ class TestV12Fixes < Minitest::Test
     g = top_groups.first
     stands = g.entities.grep(Sketchup::Group).select { |s| s.name == 'Nightstand' }
     assert_equal 2, stands.size
-    widths = stands.map { |s| (s.bounds.width * 25.4).round }
-    widths.each { |w| assert_in_delta 400, w, 2 }
-    # 1400 bed + 50 gap + 400 stand on each side
-    assert_in_delta 1400 + 2 * (50 + 400), (g.bounds.width * 25.4).round, 30
+    bodies = stands.map { |s| s.entities.grep(Sketchup::Group).find { |b| b.name == 'Nightstand body' }.bounds }
+    bodies.each { |b| assert_in_delta 400, b.width * 25.4, 2 }
+    # headboard 1400 + 160, then a 50 mm gap and a 400 mm stand on each side
+    span = (bodies.map { |b| b.max.x }.max - bodies.map { |b| b.min.x }.min) * 25.4
+    assert_in_delta 1560 + 2 * (50 + 400), span, 2
   end
 
   def test_qc_scan_finds_nested_doors_and_furniture
     build('wall', 'start' => [0, 0], 'end' => [5000, 0], 'height' => 3000, 'thickness' => 200,
                   'openings' => [{ 'type' => 'door', 'offset' => 1000, 'width' => 900, 'height' => 2100 }])
     build('sofa', 'origin' => [2500, 300, 0])
-    r = MzoryArchitect::Dispatcher.handle('command' => 'qc_scan', 'params' => {})
-    res = r[:result]
+    res = MzoryArchitect::Dispatcher.handle('command' => 'qc_scan', 'params' => {})
     assert res[:doors].size >= 1, 'the wall door must be found inside the wall group'
     d = res[:doors].first[:bounds_mm]
     assert_in_delta 900, d[:max][0] - d[:min][0], 200

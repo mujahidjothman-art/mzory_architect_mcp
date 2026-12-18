@@ -178,12 +178,11 @@ wall faces/groups; keep one material per paint so quantities and renders stay cl
 - k03: taupe `#CBBBA8` 55 %, Nero Marquina `#1C1C1E` 25 % - value contrast is the whole design.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `apply_palette` | phase 4 | `define_material` per colour (name, `hex_material`), `make_texture` for wood/stone |
-| `get_style_dna` | phase 4 | read `styles/<style_key>.json` → `palette_by_role` |
-| `save_analysis` | phase 4 | write the JSON and validate with `mcp_server/design_dna` |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `apply_palette` | from an `image`, a `style_key` or given colours; returns the material names to use in the other tools |
+| `get_style_dna` | `style_key`, `project` or `image`: palettes, furniture sizes, lighting, ceilings and profiles with their tags |
+| `save_analysis` | validates, writes JSON + report, rebuilds the project DNA and the style library |
 
 ## Sources
 - BSI – BS 8300-2:2018 *Design of an accessible and inclusive built environment – Buildings* (LRV contrast) – https://knowledge.bsigroup.com/

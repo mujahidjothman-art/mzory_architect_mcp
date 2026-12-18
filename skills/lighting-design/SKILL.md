@@ -189,12 +189,11 @@ and you must reproduce its lighting with real numbers. Read the project's `analy
 - b01 bedroom: cove + lantern pendants as bedside lights + backlight behind the stone wave; 2700 K.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `calculate_lighting` | phase 4 | `calculate` → `lighting_lumen_method` (+ `lighting_targets`) |
-| `get_style_dna` | phase 4 | read `styles/<style_key>.json` |
-| `build` | available | `lighting_layout` (downlight grid from the lumen method), `downlight`, `led_strip`, `chandelier` |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `calculate_lighting` | gives the count, the exact positions, the cove + linear alternative, and checks a `scheme`; works without SketchUp (same tables as `calculate` → `lighting_lumen_method`) |
+| `get_style_dna` | `style_key`, `project` or `image`: palettes, furniture sizes, lighting, ceilings and profiles with their tags |
+| `build` | `lighting_layout` (downlight grid from the lumen method), `downlight`, `led_strip`, `chandelier` |
 
 ## Sources
 - CIBSE / SLL Code for Lighting (2022) – https://cibse.org/knowledge-research/knowledge-portal/sll-code-for-lighting-2022

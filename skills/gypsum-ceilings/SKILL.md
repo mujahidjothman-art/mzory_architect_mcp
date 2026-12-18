@@ -167,12 +167,11 @@ Coffered ceiling and cornice:
 - band 1.0 m wide, 35 cm drop, recessed track at 28.5-33.5, cove lip at x 0-1.2.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `create_molding` | phase 4 | `build` → `sweep_moulding` with the points (`custom_profile`, mm), or `ornament_profile` |
-| `build` | available | gypsum ceiling builders of this skill (raft, cove, bulkhead) |
-| `calculate_lighting` | phase 4 | `lighting_lumen_method` (cove counted as indirect, UF ≈ 0.2) |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `create_molding` | `points_cm`, a `preset` + `module_mm`, or `from_image` + `profile_name`; `side` = inside for a room cornice, outside for a facade |
+| `build` | gypsum ceiling builders of this skill (raft, cove, bulkhead) |
+| `calculate_lighting` | gives the count, the exact positions, the cove + linear alternative, and checks a `scheme`; works without SketchUp (same tables as `calculate` → `lighting_lumen_method`) |
 
 ## Sources
 - IRC 2021 §R305.1 Minimum ceiling height – https://codes.iccsafe.org/content/IRC2021P2/chapter-3-building-planning

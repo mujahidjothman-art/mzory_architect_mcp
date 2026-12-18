@@ -205,6 +205,7 @@ module MzoryArchitect
       face_pts = profile.map do |u, v|
         p0.offset(right, mm(u)).offset(upv, mm(v))
       end
+      before = ents.to_a
       face = ents.add_face(face_pts)
       orient(face, dir)
       pts = path.map { |p| pt(*p) }
@@ -213,7 +214,30 @@ module MzoryArchitect
       face.followme(edges)
       # remove the guide edges that did not become part of the solid
       edges.each { |e| e.erase! if e.valid? && e.faces.empty? }
+      heal_seam(ents.to_a - before, p0, dir) if seam_inside_run?(pts, dir)
       face
+    end
+
+    # A loop that starts in the middle of a straight run (FacadeGeo.sweep_path): the sweep ends where it began.
+    def seam_inside_run?(pts, dir)
+      return false if pts.size < 4 || pts.first.distance(pts.last) > 0.001
+
+      (pts[-1] - pts[-2]).normalize.dot(dir) > 0.9999
+    end
+
+    # Follow Me leaves the start section standing inside such a loop: a hidden face that shows as a hairline
+    # and stops the moulding from being a solid. Erase it and its edges.
+    def heal_seam(made, origin, dir)
+      on_plane = ->(v) { (v.position - origin).dot(dir).abs < 0.001 }
+      faces = made.select { |e| e.is_a?(Sketchup::Face) && e.valid? && e.vertices.all?(&on_plane) }
+      seam = made.select { |e| e.is_a?(Sketchup::Edge) && e.valid? && e.vertices.all?(&on_plane) }
+      faces.each(&:erase!)
+      seam.each do |e|
+        next unless e.valid?
+
+        f = e.faces
+        e.erase! if f.empty? || (f.size == 2 && f[0].normal.parallel?(f[1].normal))
+      end
     end
 
     # Lathe: revolves a profile [[r, z], ...] (r >= 0, mm) around the vertical

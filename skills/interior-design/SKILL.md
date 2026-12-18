@@ -175,12 +175,11 @@ Floors and skirting for the room: see the floors-and-finishes skill (`floor_fini
   found it and 6 other clashes; after moving: 0 issues.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `check_layout` | phase 4 | `qc_check` (doors, overlaps) + `calculate` → `furniture_clearances` |
-| `place_furniture` | phase 4 | `build` with `sofa`, `armchair`, `coffee_table`, `bed`, `dining_set`, `tv_unit` ... |
-| `qc_check` | available | after every furniture change |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `check_layout` | before building (`items`) and after (`from_model: true`): doors, routes, distances, windows. `qc_check` stays the whole-building check with the plan's door arcs |
+| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); `lod` 1 = light, 3 = detailed builder for realistic images |
+| `qc_check` | after every furniture change |
 
 ## Sources
 - Neufert, *Architects' Data*, 4th ed., Wiley-Blackwell 2012 – furniture dimensions and space allowances (typical practice).

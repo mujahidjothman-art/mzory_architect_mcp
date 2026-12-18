@@ -193,12 +193,11 @@ materials of a facade image. Read the project's `analysis/<project>/design_dna.j
 - f06 / f10: modern neoclassical: double-height arch with archivolt, stepped cornices, black railings.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `create_column` | phase 4 | `build` → `column` / `colonnade` (`axis_positions` for paired columns) |
-| `create_molding` | phase 4 | `build` → `cornice_band`, `sweep_moulding`; `ornament_profile` presets |
-| `get_style_dna` | phase 4 | read `styles/<style_key>.json` |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `create_column` | diameter OR height, the other by Vignola. Entablature and pediment: `build` → `colonnade` (`axis_positions` for paired columns) |
+| `create_molding` | `points_cm`, a `preset` + `module_mm`, or `from_image` + `profile_name`; `side` = inside for a room cornice, outside for a facade |
+| `get_style_dna` | `style_key`, `project` or `image`: palettes, furniture sizes, lighting, ceilings and profiles with their tags |
 
 ## Sources
 - IRC 2021 Chapter 3 – R308.4 safety glazing, R312.1 guards (R312.1.1 height above grade, R312.1.2 36 in,

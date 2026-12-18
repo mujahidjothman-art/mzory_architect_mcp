@@ -31,7 +31,7 @@ class TestEnvelope < Minitest::Test
   end
 
   def local_size_mm(group)
-    b = group.entities.bounds
+    b = group.entities.mock_bounds
     [mm_of(b.width).round(1), mm_of(b.height).round(1), mm_of(b.depth).round(1)]
   end
 
@@ -279,7 +279,7 @@ class TestEnvelope < Minitest::Test
     build('window', 'origin' => [0, 0, 900], 'reveal_ext' => 100, 'sill_projection' => 40)
     w = top_groups.first
     sill = find_group('Sill exterior', w.entities)
-    b = sill.entities.bounds
+    b = sill.entities.mock_bounds
     assert_in_delta(-140.0, mm_of(b.min.y), 0.5, 'reveal 100 + projection 40')
     assert_in_delta 1200 + 2 * 50, mm_of(b.width), 0.5, 'ears 50 each side'
   end

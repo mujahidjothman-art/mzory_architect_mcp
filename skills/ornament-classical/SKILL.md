@@ -100,12 +100,11 @@ proportion. Read the project's `analysis/<project>/design_dna.json` (shared patt
 6. Every section is stored as a closed profile in cm and validated (no self-crossing, no spurs) before followme.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `create_column` | phase 4 | `build` → `column` / `colonnade` (order, diameter, `axis_positions`) |
-| `create_molding` | phase 4 | `ornament_profile` (preset + module_mm) then `sweep_moulding` |
-| `save_analysis` | phase 4 | store the order and the profiles in the analysis JSON |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `create_column` | diameter OR height, the other by Vignola. Entablature and pediment: `build` → `colonnade` (`axis_positions` for paired columns) |
+| `create_molding` | `points_cm`, a `preset` + `module_mm`, or `from_image` + `profile_name`; `side` = inside for a room cornice, outside for a facade |
+| `save_analysis` | validates, writes JSON + report, rebuilds the project DNA and the style library |
 
 ## Sources
 - Vignola, *Regola delli cinque ordini* (1562); W. R. Ware, *The American Vignola* (1903).

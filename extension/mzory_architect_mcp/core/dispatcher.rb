@@ -157,8 +157,28 @@ module MzoryArchitect
       walk.call(model.active_entities, Geom::Transformation.new, 0)
       furniture = model.active_entities.select do |e|
         (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) && e.layer && furn_tags.include?(e.layer.name)
-      end.first(limit).map { |e| summarize(e) }
+      end.first(limit).map { |e| summarize(e).merge(plan_box(e)) }
       { doors: doors, furniture: furniture }
+    end
+
+    # The piece in its own axes: centre of the footprint, rotation and unrotated size, plus the "mzory"
+    # attributes written by dna_furniture. Lets check_layout work on a rotated or moved piece.
+    def plan_box(e)
+      b = e.definition.bounds
+      t = e.transformation
+      c = b.center.transform(t)
+      x = t.xaxis
+      o = t.origin
+      h = { center_mm: [Units.to_mm(c.x).round(1), Units.to_mm(c.y).round(1)],
+            origin_mm: [Units.to_mm(o.x).round(1), Units.to_mm(o.y).round(1), Units.to_mm(o.z).round(1)],
+            rotation_deg: (Math.atan2(x.y, x.x) * 180 / Math::PI).round(2),
+            local_size_mm: [Units.to_mm(b.width).round(1), Units.to_mm(b.height).round(1), Units.to_mm(b.depth).round(1)] }
+      dict = e.attribute_dictionary('mzory')
+      if dict
+        h[:mzory] = {}
+        dict.each_pair { |k, v| h[:mzory][k] = v }
+      end
+      h
     end
 
     def find!(id)
@@ -404,12 +424,14 @@ module MzoryArchitect
       if path.empty?
         raise ArgumentError, 'model has never been saved; give a path ending in .skp' if model.path.to_s.empty?
 
-        model.save
+        done = model.save
       else
         raise ArgumentError, 'path must end with .skp' unless path.downcase.end_with?('.skp')
 
-        p['copy'] ? model.save_copy(path) : model.save(path)
+        done = p['copy'] ? model.save_copy(path) : model.save(path)
       end
+      raise ArgumentError, "SketchUp refused to save to #{path.empty? ? model.path : path} (folder missing, no permission, or file in use)" if done == false
+
       { saved: path.empty? ? model.path : path }
     end
 

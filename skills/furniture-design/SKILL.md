@@ -34,12 +34,11 @@ Strength / safety of seating: EN 12520 (domestic seating).
 6. Fabrics by use: bouclé and velvet for living / majlis, performance fabric for family rooms, leather accents.
 
 ## Builders and calculators
-| Tool | Status | Use today |
-|---|---|---|
-| `place_furniture` | phase 4 | `build` → `sofa`, `armchair`, `coffee_table`, `bed` (`nightstand_width`), `dining_set`, `tv_unit`, `wardrobe` |
-| `get_style_dna` | phase 4 | read `styles/<style_key>.json` → `furniture_types`, `palette_by_role` |
-| `check_layout` | phase 4 | `qc_check` + `calculate` → `furniture_clearances` |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); `lod` 1 = light, 3 = detailed builder for realistic images |
+| `get_style_dna` | `style_key`, `project` or `image`: palettes, furniture sizes, lighting, ceilings and profiles with their tags |
+| `check_layout` | before building (`items`) and after (`from_model: true`): doors, routes, distances, windows. `qc_check` stays the whole-building check with the plan's door arcs |
 
 ## Procedure
 1. Read the style and the image analysis (`furniture[]` with dims, details, materials and their tags).

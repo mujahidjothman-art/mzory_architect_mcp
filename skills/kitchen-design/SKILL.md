@@ -181,12 +181,11 @@ For a detailed modern kitchen (handleless, tall bank, island hood, back kitchen)
 - k04 open kitchen (6 × 5 m): hob on the island, triangle 6589 mm ✓.
 
 **Tools**
-| Tool | Status | Use today |
-|---|---|---|
-| `check_kitchen` | phase 4 | `calculate` → `kitchen_work_triangle` + the warnings of `kitchen_layout` |
-| `build` | available | `kitchen_layout` (shape, runs, island, `auto_fit`), `kitchen_island`, `kitchen_run` |
-| `calculate_lighting` | phase 4 | `calculate` → `lighting_lumen_method` with room_type kitchen |
-Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+| Tool | Use |
+|---|---|
+| `check_kitchen` | triangle, aisle and heights; works without SketchUp. The warnings of `kitchen_layout` cover the landing areas |
+| `build` | `kitchen_layout` (shape, runs, island, `auto_fit`), `kitchen_island`, `kitchen_run` |
+| `calculate_lighting` | gives the count, the exact positions, the cove + linear alternative, and checks a `scheme`; works without SketchUp (same tables as `calculate` → `lighting_lumen_method`) |
 
 ## Sources
 - NKBA Kitchen Planning Guidelines (2022) – https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf
