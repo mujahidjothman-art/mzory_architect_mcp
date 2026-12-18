@@ -1,6 +1,6 @@
 ---
 name: interior-color-design
-description: Interior colour coordination like an expert architect and colour consultant - colour harmonies (monochrome, analogous, complementary, split, triadic), the 60-30-10 proportion, light reflectance value (LRV) and why walls, ceilings and floors need different ones, undertones and warm/cool, how daylight orientation in Duhok and lamp colour temperature (2700-4000 K, CRI) change every colour, contrast between walls, floors, doors and stair nosings for safety (30 LRV points), flow across open-plan spaces, small and dark rooms, ceilings, paint sheens, palettes for modern, classical, Japandi and Mediterranean interiors mapped to material keys, and how to make custom paints in SketchUp. Uses color_scheme, color_contrast_check, define_material, set_material and lighting_lumen_method. Triggers - colour, color, palette, colour scheme, colour coordination, paint colours, wall colour, LRV, undertone, warm, cool, 60-30-10, accent colour, ألوان، تنسيق الألوان، لوحة ألوان، ألوان الجدران، صبغ، دهان، لون مميز، ألوان دافئة، ألوان باردة، درجة اللون.
+description: Interior colour coordination like an expert architect and colour consultant - colour harmonies (monochrome, analogous, complementary, split, triadic), the 60-30-10 proportion, light reflectance value (LRV) and why walls, ceilings and floors need different ones, undertones and warm/cool, how daylight orientation in Duhok and lamp colour temperature (2700-4000 K, CRI) change every colour, contrast between walls, floors, doors and stair nosings for safety (30 LRV points), flow across open-plan spaces, small and dark rooms, ceilings, paint sheens, palettes for modern, classical, Japandi and Mediterranean interiors mapped to material keys, and how to make custom paints in SketchUp. Uses color_scheme, color_contrast_check, define_material, set_material and lighting_lumen_method. Triggers - colour, color, palette, colour scheme, colour coordination, paint colours, wall colour, LRV, undertone, warm, cool, 60-30-10, accent colour, ألوان، تنسيق الألوان، لوحة ألوان، ألوان الجدران، صبغ، دهان، لون مميز، ألوان دافئة، ألوان باردة، درجة اللون. Also: Design DNA from reference images (colour & material / Design DNA).
 ---
 # Interior colour design (تنسيق الألوان في التصميم الداخلي)
 
@@ -154,9 +154,41 @@ wall faces/groups; keep one material per paint so quantities and renders stay cl
 - White doors on white walls in a house with elderly users.
 - An all-beige house with no dark anchor, no texture and no signature: safe, but forgettable.
 
+## Design DNA: palette and materials from reference images (color-material)
+**When:** extracting or reproducing the colours and materials of a reference image or style. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules**
+1. Two values per colour: `hex_sampled` = the measured average of real pixels (`scripts/sample_palette.py`,
+   **[visible]**), darkened and warmed by the render light; `hex_material` = the probable colour of the material in
+   daylight (**[inferred]**). Build SketchUp materials from `hex_material`, never from the sampled value.
+2. 60-30-10 by area: one primary (walls, ceiling, large upholstery), one secondary (wood, joinery, stone), one accent
+   ≤ 10 % (metal, a colour, art). The shares in an analysis must add up to ≈100 % (the data model rejects otherwise).
+3. Name the finish with the colour: matt / satin / gloss / polished / honed / velvet. Finish changes the read colour
+   more than a small hex change.
+4. Separate interior and exterior palettes; facades are lit by daylight, interiors by 2700-3000 K.
+5. Recurring palettes in the references (use them as starting points):
+   - warm greige shell + walnut + brass/bronze (living rooms, majlis);
+   - beige / taupe handleless + one material accent (walnut, Nero marble, sage or olive) + black or brass (kitchens);
+   - white / cream render + black slim metal (modern neoclassical facades); travertine + timber + black (modern).
+
+**Examples from the analyses**
+- l07: primary greige `#D8D0C6` (sampled `#B1A89F`) 60 %, walnut `#4A3527` 25 %, white relief 10 %, bronze 3 %, marble 2 %.
+- k03: taupe `#CBBBA8` 55 %, Nero Marquina `#1C1C1E` 25 % - value contrast is the whole design.
+
+**Tools**
+| Tool | Status | Use today |
+|---|---|---|
+| `apply_palette` | phase 4 | `define_material` per colour (name, `hex_material`), `make_texture` for wood/stone |
+| `get_style_dna` | phase 4 | read `styles/<style_key>.json` → `palette_by_role` |
+| `save_analysis` | phase 4 | write the JSON and validate with `mcp_server/design_dna` |
+Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+
 ## Sources
 - BSI – BS 8300-2:2018 *Design of an accessible and inclusive built environment – Buildings* (LRV contrast) – https://knowledge.bsigroup.com/
 - W3C – WCAG 2.1, relative luminance and contrast ratio – https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
 - EN 12464-1:2021 *Lighting of work places – Indoor work places* (colour rendering)
 - Johannes Itten, *The Art of Color* (harmonies, contrast), Wiley
 - User-supplied house standard: *Interior Color Design System v1.0* (palettes, room recipes, naming, approval workflow)
+- Design DNA analyses in `analysis/` of this repository (pixel-sampled palettes, 2026).

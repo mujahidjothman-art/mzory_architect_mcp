@@ -1,6 +1,6 @@
 ---
 name: lighting-design
-description: Lighting design by the room's size - lux targets per room, the lumen method (room index, utilisation and maintenance factors) to get the number and spacing of downlights, then real luminaires in SketchUp - recessed downlights, a full ceiling layout, pendants over islands and tables, chandeliers sized to the room, wall sconces, LED cove strips, floor lamps, garden bollards and lantern posts. Load it whenever the user asks how many lights a room needs, where to put them, or wants lighting modelled or rendered. Triggers - lighting, lights, lux, lumen, downlight, spot, pendant, chandelier, sconce, LED strip, cove light, lighting layout, إنارة، توزيع الإنارة، إضاءة، سبوت، لوكس، لومن، نجفة، ثريا، معلقة، إضاءة مخفية، شريط ليد، أبليك، إنارة الحديقة.
+description: Lighting design by the room's size - lux targets per room, the lumen method (room index, utilisation and maintenance factors) to get the number and spacing of downlights, then real luminaires in SketchUp - recessed downlights, a full ceiling layout, pendants over islands and tables, chandeliers sized to the room, wall sconces, LED cove strips, floor lamps, garden bollards and lantern posts. Load it whenever the user asks how many lights a room needs, where to put them, or wants lighting modelled or rendered. Triggers - lighting, lights, lux, lumen, downlight, spot, pendant, chandelier, sconce, LED strip, cove light, lighting layout, إنارة، توزيع الإنارة، إضاءة، سبوت، لوكس، لومن، نجفة، ثريا، معلقة، إضاءة مخفية، شريط ليد، أبليك، إنارة الحديقة. Also: Design DNA from reference images (lighting / Design DNA).
 ---
 # Lighting design (توزيع الإنارة حسب مساحة الغرفة)
 
@@ -158,9 +158,50 @@ Run the cove strip inside the pocket of a `gypsum_ceiling` (gypsum-ceilings skil
 - Chandelier too small for a 6 m majlis, or hung so low people hit it.
 - Cove LED visible from the room (lip too low) or 6500 K "cool daylight" strips in a living room.
 
+## Design DNA: lighting taken from reference images
+**When:** the user shows a reference image or names a style ("light it like this majlis", "صالة بطراز المشروع X")
+and you must reproduce its lighting with real numbers. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules**
+1. Read the four layers in the image and keep all four: general (cove, linear slots, downlights), task (lamps,
+   under-cabinet LED, pendants over worktops), accent (grazing on reliefs and slats, niche LED, backlit stone),
+   decorative (chandelier / pendant). In the 25 interior references: general + accent in 25/25, decorative in 21/25,
+   task lamps in living rooms only 3/14.
+2. Target illuminance from `lighting_targets`: 200 lx living / majlis (range 150-300), 300 lx kitchen general,
+   500 lx on the worktop. EN 12464-1:2021 is for workplaces: in homes these are design values, say so.
+3. Compute the general light with the lumen method N = E·A / (φ·UF·MF) (`lighting_lumen_method`) on the real room.
+   The result is a downlight count; convert it to the scheme of the image instead of filling the ceiling:
+   - linear slots / magnetic-track modules count like downlights (direct light, same UF);
+   - a cove is indirect: use UF ≈ 0.20 (representative; confirm with photometry) - it adds atmosphere, little lux.
+   Worked example (l07 majlis, 9 × 6 m, H 4.0 m): required 28,300 lm (K 1.11, UF 0.477, MF 0.8). Two tracks of
+   12 × 900 lm = 21,600 lm → 152 lx; cove 22 m × 800 lm/m × UF 0.20 → 52 lx; total ≈ 204 lx ✓.
+4. Colour temperature of the references: 2700-3000 K everywhere (3000 K in 10/14 living rooms, 2700 K in 5/10
+   kitchens). CRI ≥ 90 near marble, wood and skin.
+5. Accent on a relief or slats = grazing light from the edge (LED in a 15-20 mm channel at the side or top), never
+   frontal: grazing is what makes a wave wall or reeds read.
+6. Never put a downlight over a sofa back, a bed head or in front of a mirror (glare, shadows on faces).
+
+**Examples from the analyses**
+- l07 majlis: 2 tracks + cove + grazing on the wave wall + chandelier → 204 lx general, 2700-3000 K.
+- k08 kitchen: floating raft with cove + 3 brass pendants + under-cabinet + plinth LED; 300 lx → 20 downlight equivalents.
+- b01 bedroom: cove + lantern pendants as bedside lights + backlight behind the stone wave; 2700 K.
+
+**Tools**
+| Tool | Status | Use today |
+|---|---|---|
+| `calculate_lighting` | phase 4 | `calculate` → `lighting_lumen_method` (+ `lighting_targets`) |
+| `get_style_dna` | phase 4 | read `styles/<style_key>.json` |
+| `build` | available | `lighting_layout` (downlight grid from the lumen method), `downlight`, `led_strip`, `chandelier` |
+Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+
 ## Sources
 - CIBSE / SLL Code for Lighting (2022) – https://cibse.org/knowledge-research/knowledge-portal/sll-code-for-lighting-2022
 - EN 12464-1:2021 Lighting of indoor work places (workplaces only) – https://www.evs.ee/en/evs-en-12464-1-2021
 - ANSI/IES RP-11 Lighting for Interior and Exterior Residential Environments – https://webstore.ansi.org/standards/iesna/ansiiesalarp1126
 - IEC 60364-7-701 Locations containing a bath or shower (zones 0–2) – IEC webstore
 - UF table, SHR, colour temperatures, chandelier sizing: typical practice / designer rules of thumb.
+- CIBSE / SLL Code for Lighting 2022.
+- EN 12464-1:2021 (workplaces; used here as a reference only).
+- Design DNA analyses in `analysis/` of this repository (reference images, 2026).

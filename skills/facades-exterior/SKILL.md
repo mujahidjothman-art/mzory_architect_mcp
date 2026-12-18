@@ -1,6 +1,6 @@
 ---
 name: facades-exterior
-description: Facade design and exterior elements for realistic villas and buildings - composition (base/middle/top, rhythm, alignment, proportion), natural stone cladding with real panel joints and cut panels around openings, classical cornices with dentils, string courses and plinth bands, window surrounds (plain/eared/quoined, keystones, cornice or pediment heads, corbelled sills), balconies with code-height guards (glass, metal, classical balusters), entrance canopies, pergolas and curtain walls, plus window-to-wall ratio and shading. Load it when designing or detailing any elevation. Triggers - facade, elevation, exterior, cladding, cornice, balcony, canopy, pergola, واجهة، واجهات، حجر، حلان، تكسية حجر، كرنيش، كورنيش، بلكونة، شرفة، مظلة، برگولا، ترافرتين، مرمر، إطار الشباك.
+description: Facade design and exterior elements for realistic villas and buildings - composition (base/middle/top, rhythm, alignment, proportion), natural stone cladding with real panel joints and cut panels around openings, classical cornices with dentils, string courses and plinth bands, window surrounds (plain/eared/quoined, keystones, cornice or pediment heads, corbelled sills), balconies with code-height guards (glass, metal, classical balusters), entrance canopies, pergolas and curtain walls, plus window-to-wall ratio and shading. Load it when designing or detailing any elevation. Triggers - facade, elevation, exterior, cladding, cornice, balcony, canopy, pergola, واجهة، واجهات، حجر، حلان، تكسية حجر، كرنيش، كورنيش، بلكونة، شرفة، مظلة، برگولا، ترافرتين، مرمر، إطار الشباك. Also: Design DNA from reference images (facade / Design DNA).
 ---
 # Facades and exterior elements (الواجهات والعناصر الخارجية)
 
@@ -169,6 +169,37 @@ The path runs along the exterior face, drawn counter-clockwise (plan) so the pro
 - Canopy underside below 2400 mm or blocking the door swing.
 - Too many stones and colours; plaster and stone meeting without a band or reveal.
 
+## Design DNA: facades from reference images (facade-design)
+**When:** designing a facade from a reference or in a project style; reading composition, proportions and
+materials of a facade image. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules**
+1. Scale from a known element: door 2.1-2.4 m (main doors 2.4-3.0), riser 160-170 mm, car 1.45 m high / 4.5-4.9 m
+   long, garage door 2.2 m; say which one you used.
+2. Two families in the references:
+   - modern (f01-f04): stone or travertine panels + timber + black frames, flat roofs, deep soffits with downlights,
+     light slits;
+   - neoclassical (f05-f10): white or cream render / limestone, stepped cornices 24-36 cm, arches (one double-height
+     arched window as the signature), black slim metal in the modern variants, hipped tiles or flat parapets.
+3. Composition: symmetry on the entrance axis (portico or tall portal) for classical; asymmetric balance of
+   volumes for modern. Ornament is concentrated at the entrance and at the arch heads.
+4. Storey height ≈ 3.6 m (median of the references); 2 storeys in 7/10.
+5. Exterior light 2700-3000 K: up/down sconces, step lights, cove under cornices, soffit downlights, lanterns on piers.
+
+**Examples from the analyses**
+- f07: 5 bays, Tuscan portico D 450 mm (≈ 1:7.5), pediment with cartouche, slate hip roof, formal lawn parterres.
+- f06 / f10: modern neoclassical: double-height arch with archivolt, stepped cornices, black railings.
+
+**Tools**
+| Tool | Status | Use today |
+|---|---|---|
+| `create_column` | phase 4 | `build` → `column` / `colonnade` (`axis_positions` for paired columns) |
+| `create_molding` | phase 4 | `build` → `cornice_band`, `sweep_moulding`; `ornament_profile` presets |
+| `get_style_dna` | phase 4 | read `styles/<style_key>.json` |
+Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+
 ## Sources
 - IRC 2021 Chapter 3 – R308.4 safety glazing, R312.1 guards (R312.1.1 height above grade, R312.1.2 36 in,
   R312.1.3 4 in sphere) – https://codes.iccsafe.org/content/IRC2021P2/chapter-3-building-planning
@@ -178,3 +209,4 @@ The path runs along the exterior face, drawn counter-clockwise (plan) so the pro
 - Neufert, *Architects' Data*, 4th ed. (2012) – facade proportions, balconies, canopies
 - Stone thickness, anchoring threshold, joints, cornice/band proportions: typical practice (rule of thumb);
   confirm with the stone supplier and structural engineer.
+- Design DNA analyses in `analysis/villa_facades/` of this repository (2026).

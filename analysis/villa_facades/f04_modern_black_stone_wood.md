@@ -89,7 +89,7 @@ Origin: wall face at the bottom of the moulding; x = projection, y = height. Pat
 Points (cm, closed):
 
 ```
-(0,0) (18,0) (16.24,0) (16.24,0.48) (17.04,0.48) (17.04,0) (18,0) (18,10) (0,14)
+(0,0) (16.24,0) (16.24,0.48) (17.04,0.48) (17.04,0) (18,0) (18,10) (0,14)
 ```
 
 **Profile - parapet coping** (preset `parapet_coping`), 12.0 × 6.0 cm **[inferred 50 %]**  

@@ -9,9 +9,10 @@ dependencies = []  # the MCP server itself needs only the Python standard librar
 
 [project.optional-dependencies]
 dxf = ["ezdxf>=1.1"]
+dna = ["pydantic>=2.6"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ezdxf>=1.1"]
+dev = ["pytest>=8", "ezdxf>=1.1", "pydantic>=2.6", "pillow>=10"]
 
 [tool.uv]
 package = false

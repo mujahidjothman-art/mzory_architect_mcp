@@ -1,6 +1,6 @@
 ---
 name: kitchen-design
-description: Designs and builds realistic fitted kitchens in SketchUp to NKBA planning guidelines – straight, L, U, galley and island layouts with plinths, 19 mm carcasses and fronts, handles, quartz/granite/marble worktops, undermount sink and faucet, gas or induction hob, built-in oven and microwave towers, dishwasher, French-door fridge, wall units with LED strip and chimney/box/integrated hoods; checks work triangle, landing areas and aisles. Load it whenever the user asks for a kitchen, kitchen cabinets, island, worktop/countertop, appliances or a kitchen layout. Arabic triggers – مطبخ، كاونتر، خزائن، خزائن مطبخ، جزيرة مطبخ، رخامة المطبخ، مجلى، طباخ، شفاط، ثلاجة، فرن، ديكور مطبخ.
+description: Designs and builds realistic fitted kitchens in SketchUp to NKBA planning guidelines – straight, L, U, galley and island layouts with plinths, 19 mm carcasses and fronts, handles, quartz/granite/marble worktops, undermount sink and faucet, gas or induction hob, built-in oven and microwave towers, dishwasher, French-door fridge, wall units with LED strip and chimney/box/integrated hoods; checks work triangle, landing areas and aisles. Load it whenever the user asks for a kitchen, kitchen cabinets, island, worktop/countertop, appliances or a kitchen layout. Arabic triggers – مطبخ، كاونتر، خزائن، خزائن مطبخ، جزيرة مطبخ، رخامة المطبخ، مجلى، طباخ، شفاط، ثلاجة، فرن، ديكور مطبخ. Also: Design DNA from reference images (kitchen / Design DNA).
 ---
 # Kitchen design (تصميم المطبخ)
 
@@ -158,8 +158,40 @@ Finish the kitchen for the render with `styling_props` set `kitchen_counter` (bo
 
 For a detailed modern kitchen (handleless, tall bank, island hood, back kitchen) use `modern-kitchen`; for colours use `interior-color-design`.
 
+## Design DNA: kitchens from reference images
+**When:** designing a kitchen "like this image" or in the style of a kitchens project. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules**
+1. Dimensions not visible in an image are standards, tagged [assumed]: worktop 900 mm (NKBA 36 in; EN 1116
+   850-950), base depth 600, wall units 350 deep starting 380-460 mm above the worktop (NKBA), plinth 100-150,
+   counter stools seat 600-650 at a 900 counter with 610 mm (24 in) per seat.
+2. Work triangle (NKBA Guideline 3): each leg 1219-2743 mm, total ≤ 7925 mm, no island cutting a leg by > 305 mm;
+   aisle ≥ 1067 mm (one cook), ≥ 1219 mm (two cooks). Positions read from images are estimates (confidence 0.4):
+   8/10 references failed on estimated positions - always check on the real plan.
+3. Patterns of the 10 references: handleless fronts (8/10), wall units to the ceiling, tall tower for fridge and
+   ovens, lit glass or open walnut niches flanking the hood, textured island (fluting, waterfall, curved end),
+   polished 600×1200 floor, perimeter raft with cove, 2-3 pendants over the island.
+4. Narrow kitchens: `kitchen_layout` with `auto_fit` (default) drops plain units, widest first, before appliances
+   and warns for each; tell the user what was removed (NKBA landing areas usually suffer first).
+
+**Examples from the analyses**
+- k05 small U (2.4 × 3.6 m): legs 1221 / 943 / 1217 mm - two legs under 1219 → too tight for NKBA.
+- k04 open kitchen (6 × 5 m): hob on the island, triangle 6589 mm ✓.
+
+**Tools**
+| Tool | Status | Use today |
+|---|---|---|
+| `check_kitchen` | phase 4 | `calculate` → `kitchen_work_triangle` + the warnings of `kitchen_layout` |
+| `build` | available | `kitchen_layout` (shape, runs, island, `auto_fit`), `kitchen_island`, `kitchen_run` |
+| `calculate_lighting` | phase 4 | `calculate` → `lighting_lumen_method` with room_type kitchen |
+Tools marked *phase 4* are being added to this server (Design DNA tools); until they are listed by the server, use the tool in the right-hand column.
+
 ## Sources
 - NKBA Kitchen Planning Guidelines (2022) – https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf
 - Neufert, *Architects' Data*, 4th ed., Wiley-Blackwell 2012 – kitchens chapter (typical practice dimensions).
 - Hood heights: the appliance manufacturer's installation instructions govern (values above are typical practice).
 - Local rule: Iraqi / Kurdistan Region codes, the gas installer and the structural/MEP engineers take precedence.
+- NKBA Kitchen Planning Guidelines (2012 and later editions).
+- EN 1116:2004 Kitchen furniture - co-ordinating sizes.
