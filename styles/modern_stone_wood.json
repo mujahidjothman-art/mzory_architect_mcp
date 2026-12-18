@@ -1,0 +1,85 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_stone_wood",
+ "names": [
+  "contemporary luxury villa (stone + wood + black)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f01_modern_wood_cladding"
+  }
+ ],
+ "concepts": [
+  "two interlocking volumes: a wood-framed glass box on a white stone body, a carved roof terrace and a lit planter ledge"
+ ],
+ "why_it_works": [
+  "depth: the roof terrace cut-out and the canopy throw deep shadows",
+  "evening warm light from soffit downlights makes the wood glow",
+  "material contrast: warm wood frame vs. cool white stone vs. black glazing bars",
+  "vertical rhythm of tall windows and the wood fin strip balances the horizontal cornice and canopy"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "white limestone panels",
+    "hex_material": "#ECE6DE",
+    "hex_sampled": "#E2D8D7",
+    "share_pct": 55,
+    "material": "limestone / porcelain facade panels in a grid",
+    "finish": "honed / matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "warm wood cladding",
+    "hex_material": "#9A6B4A",
+    "hex_sampled": "#877975",
+    "share_pct": 25,
+    "material": "composite wood (WPC) or thermo-wood boards",
+    "finish": "satin"
+   },
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "black aluminium / glass",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#130E0A",
+    "share_pct": 15,
+    "material": "powder-coated aluminium, tinted double glazing",
+    "finish": "matt / gloss glass"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "greenery & warm light",
+    "hex_material": null,
+    "hex_sampled": "#3C2F26",
+    "share_pct": 5,
+    "material": "planters, topiary, 2700 K LED",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "parapet_coping": 1,
+  "modern_shadow_band": 1
+ },
+ "materials": [
+  "composite wood (WPC) or thermo-wood boards",
+  "limestone / porcelain facade panels in a grid",
+  "planters, topiary, 2700 K LED",
+  "powder-coated aluminium, tinted double glazing"
+ ]
+}

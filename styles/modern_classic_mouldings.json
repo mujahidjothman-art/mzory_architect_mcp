@@ -1,0 +1,107 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_classic_mouldings",
+ "names": [
+  "modern classic (panel mouldings + brass)"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l04_navy_chairs_glass_pendants"
+  }
+ ],
+ "concepts": [
+  "ivory walls with picture-frame mouldings around a backlit fabric centre; curved ivory sofas, navy velvet chairs, glass-disc cluster pendant"
+ ],
+ "why_it_works": [
+  "cluster pendant fills the tall volume",
+  "navy as the strong accent against ivory and brass",
+  "symmetry about the central wall"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "ivory walls & sofas",
+    "hex_material": "#EEEAE3",
+    "hex_sampled": "#C8C1B8",
+    "share_pct": 60,
+    "material": "paint, bouclé",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "taupe fabric panels / curtains",
+    "hex_material": "#9C8C78",
+    "hex_sampled": "#968876",
+    "share_pct": 20,
+    "material": "fabric wall panels, linen",
+    "finish": "matt"
+   },
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "white marble floor & rug",
+    "hex_material": "#ECE9E4",
+    "hex_sampled": "#B9B1A8",
+    "share_pct": 10,
+    "material": "polished marble, round rug",
+    "finish": "polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "navy velvet + brass",
+    "hex_material": "#1F2A44",
+    "hex_sampled": "#1D1D1B",
+    "share_pct": 10,
+    "material": "velvet, brushed brass",
+    "finish": "velvet / satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "3000": 1
+  },
+  "target_lux": {
+   "150.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 4.62,
+   "median": 4.62,
+   "max": 4.62,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.51,
+   "median": 0.51,
+   "max": 0.51,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "armchairs",
+  "cluster pendant of glass discs",
+  "curved sofas",
+  "round glass coffee table"
+ ],
+ "profiles": {
+  "recessed linear light slot": 1,
+  "picture-frame wall moulding": 1
+ },
+ "materials": [
+  "fabric wall panels, linen",
+  "paint, bouclé",
+  "polished marble, round rug",
+  "velvet, brushed brass"
+ ]
+}

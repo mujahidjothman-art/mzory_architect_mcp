@@ -1,0 +1,583 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "kitchens",
+  "id": "k05_small_u_olive_walnut",
+  "file": "design_refs/kitchens/k05_small_u_olive_walnut.jpg",
+  "size_px": [
+   1000,
+   1500
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "small kitchen (U)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "worktop height as reference",
+  "reference": {
+   "value": {
+    "element": "worktop height",
+    "assumed_mm": 900
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "front edge of the counter above the plinth"
+  },
+  "warning": "one-point perspective; depths ±20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 3600,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "narrow U, 3 base units across"
+  },
+  "width_mm": {
+   "value": 2400,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "narrow U, 3 base units across"
+  },
+  "ceiling_height_mm": {
+   "value": 2800,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "wall units run to the ceiling"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "warm modern / Japandi small kitchen",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "olive, walnut, terrazzo curve"
+  },
+  "style_key": "japandi_olive_walnut_kitchen",
+  "concept": {
+   "value": "olive base units, light taupe uppers and a walnut tall wall with an integrated black fridge; a curved terrazzo end with lit niches",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "three-tone vertical layering (olive / taupe / walnut)",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "curves soften a narrow room",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   },
+   {
+    "value": "lit open niches break the walnut wall",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "walnut",
+   "hex_sampled": "#6F4B2C",
+   "hex_material": "#6E4A2E",
+   "share_pct": 35,
+   "material": "walnut veneer",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "tall units"
+  },
+  {
+   "role": "secondary",
+   "name": "olive green",
+   "hex_sampled": "#3D3425",
+   "hex_material": "#4F5639",
+   "share_pct": 25,
+   "material": "matt lacquer",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "base units"
+  },
+  {
+   "role": "secondary",
+   "name": "taupe uppers / cream tiles",
+   "hex_sampled": "#BC9F7F",
+   "hex_material": "#C8BBA9",
+   "share_pct": 25,
+   "material": "matt lacquer, vertical zellige-type tiles",
+   "finish": "matt / gloss",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "uppers, splash"
+  },
+  {
+   "role": "accent",
+   "name": "terrazzo & black",
+   "hex_sampled": "#261B0D",
+   "hex_material": "#BDB2A3",
+   "share_pct": 15,
+   "material": "terrazzo worktop, black tap/fridge",
+   "finish": "honed",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "worktop"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1000,
+   1500
+  ],
+  "colours": [
+   {
+    "hex": "#A47F5E",
+    "share_pct": 18.8,
+    "luminance": 132
+   },
+   {
+    "hex": "#6F4B2C",
+    "share_pct": 14.4,
+    "luminance": 80
+   },
+   {
+    "hex": "#3D3425",
+    "share_pct": 13.7,
+    "luminance": 53
+   },
+   {
+    "hex": "#261B0D",
+    "share_pct": 11.8,
+    "luminance": 28
+   },
+   {
+    "hex": "#7B5D3F",
+    "share_pct": 11.2,
+    "luminance": 97
+   },
+   {
+    "hex": "#5D3A1C",
+    "share_pct": 10.8,
+    "luminance": 63
+   },
+   {
+    "hex": "#9A6E46",
+    "share_pct": 10.4,
+    "luminance": 116
+   },
+   {
+    "hex": "#BC9F7F",
+    "share_pct": 8.9,
+    "luminance": 163
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "floor",
+    "material": "large beige stone tiles 600×600"
+   },
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "grid"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "kitchen cabinets",
+    "carcass": {
+     "value": "18 mm moisture-resistant MDF/chipboard (V313), 8 mm back in a groove, 100-150 mm plinth on adjustable legs",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 14749 practice"
+    },
+    "fronts": {
+     "value": "lacquer + walnut veneer, handleless",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "front finish in the image"
+    },
+    "hardware": {
+     "value": "concealed soft-close hinges, full-extension drawer runners (e.g. Blum/Hettich), 2-3 mm front gaps",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "worktop": {
+     "value": "terrazzo 20 mm with bull-nose curve",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "edge thickness and veining in the image"
+    },
+    "sequence": [
+     "survey",
+     "shop drawings",
+     "carcasses",
+     "install & level",
+     "worktop template",
+     "worktop",
+     "fronts & adjust",
+     "appliances",
+     "LED"
+    ]
+   },
+   {
+    "piece": "gypsum ceiling",
+    "frame": {
+     "value": "12.5 mm gypsum board on galvanised C/U channels at 400-600 mm, hangers at ≤1200 mm; flat",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 13964 / manufacturer systems (Knauf, Gyproc)"
+    },
+    "sequence": [
+     "levels & setting out",
+     "hangers",
+     "main/cross channels",
+     "board",
+     "LED profiles",
+     "joint tape",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "downlights",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible"
+    }
+   ],
+   "task": [
+    {
+     "value": "under-cabinet LED",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "accent": [
+    {
+     "value": "LED in open niches",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "decorative": []
+  },
+  "cct_k": {
+   "value": "2700",
+   "tag": "inferred",
+   "confidence": 0.65,
+   "evidence": "warm"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 3600,
+    "W_mm": 2400,
+    "H_mm": 2800,
+    "room_type": "kitchen",
+    "work_plane_mm": 900,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 300.0,
+   "room_index_K": 0.758,
+   "UF": 0.401,
+   "required_lm": 8080,
+   "fixtures": 9,
+   "grid": "3 x 3",
+   "spacing_mm": [
+    1200,
+    800
+   ],
+   "achieved_lux": 300.5,
+   "power_density_w_m2": 9.38,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": {
+     "name": "perimeter dropped ceiling / raft",
+     "drop_mm": 0,
+     "finish": "gypsum board, matt white"
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "flat ceiling with downlights"
+   }
+  ],
+  "details": [
+   {
+    "value": "flat ceiling with downlights",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible glow"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "clean edges"
+  }
+ },
+ "kitchen": {
+  "layout": {
+   "value": "U-shape, aisle ≈1.1 m; sink under the window, hob on the back wall, fridge in the walnut wall",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "work_triangle": {
+   "calculator": "kitchen_work_triangle",
+   "inputs": {
+    "sink": [
+     600,
+     2000
+    ],
+    "cooktop": [
+     1300,
+     3000
+    ],
+    "fridge": [
+     1800,
+     2200
+    ],
+    "island_blocks_leg": false,
+    "aisle_width": 1100
+   },
+   "result": {
+    "legs_mm": {
+     "sink_cooktop": 1221,
+     "cooktop_fridge": 943,
+     "fridge_sink": 1217
+    },
+    "legs_ft": {
+     "sink_cooktop": 4.0,
+     "cooktop_fridge": 3.1,
+     "fridge_sink": 3.99
+    },
+    "total_mm": 3381,
+    "total_ft": 11.09,
+    "ok": false
+   },
+   "checks": [
+    {
+     "rule": "Triangle leg sink_cooktop",
+     "value": 1221,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg cooktop_fridge",
+     "value": 943,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": false
+    },
+    {
+     "rule": "Triangle leg fridge_sink",
+     "value": 1217,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": false
+    },
+    {
+     "rule": "Triangle total",
+     "value": 3381,
+     "limit": "<= 7925 mm (26 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Work aisle (one cook)",
+     "value": 1100,
+     "limit": ">= 1067 mm",
+     "ok": true
+    },
+    {
+     "rule": "Island/peninsula intersects a leg",
+     "value": "no",
+     "limit": "no leg cut by more than 12 in (305 mm)",
+     "ok": true
+    }
+   ],
+   "tag": "inferred",
+   "confidence": 0.4,
+   "note": "positions estimated from the image (plan not visible); NKBA Kitchen Planning Guidelines 2012+"
+  },
+  "dimensions": {
+   "worktop_height_mm": {
+    "value": 900,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "NKBA: 36 in (914 mm) standard; EN 1116: 850-950"
+   },
+   "base_depth_mm": {
+    "value": 600,
+    "tag": "assumed",
+    "confidence": 0.65,
+    "source": "EN 1116 / common practice"
+   },
+   "wall_unit_depth_mm": {
+    "value": 350,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "common practice"
+   },
+   "wall_unit_bottom_mm": {
+    "value": 1450,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: 15-18 in (380-460 mm) above the worktop"
+   },
+   "plinth_mm": {
+    "value": 100,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "100-150 mm"
+   },
+   "aisle_mm": {
+    "value": 1100,
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "NKBA Guideline 6: ≥1067 (one cook)"
+   }
+  },
+  "materials": [
+   {
+    "value": "olive matt bases, taupe uppers, walnut tall units, terrazzo worktop with curved end",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ],
+  "appliances": [
+   {
+    "value": "integrated black French-door fridge, gas hob, slim hood, black tap",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ],
+  "storage": [
+   {
+    "value": "walnut tall pantry, lit open niches, curved terrazzo end niches",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "facade": null,
+ "columns_ornament": null,
+ "profiles": [
+  {
+   "name": "gypsum cove (perimeter raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -15
+    ],
+    [
+     40,
+     -15
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     -8
+    ],
+    [
+     1.2,
+     -8
+    ],
+    [
+     1.2,
+     -4
+    ],
+    [
+     0,
+     -4
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "typical raft with cove; drop 15 cm, lip 4 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size and where the door is",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "the 4th wall (behind the camera) and the fridge position when not visible",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "out of frame"
+  },
+  {
+   "value": "appliance models and sizes",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  },
+  {
+   "value": "worktop and front materials (real product)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "services: sink drain, gas/electric hob, extraction route",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  }
+ ],
+ "to_raise_accuracy": [
+  "kitchen plan with dimensions, door and window",
+  "ceiling height and beams",
+  "chosen appliances (fridge, oven, hob, hood)",
+  "front / worktop samples"
+ ]
+}

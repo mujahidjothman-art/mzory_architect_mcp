@@ -1,0 +1,507 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "living_rooms",
+  "id": "l09_japandi_twin_living",
+  "file": "design_refs/living_rooms/l09_japandi_twin_living.jpg",
+  "size_px": [
+   1080,
+   1920
+  ],
+  "source": "Pinterest collage video by Cihad Jamal (user supplied); frame (two rooms)",
+  "space_type": "two Japandi living rooms (collage), video frame"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "sofa seat height as reference",
+  "reference": {
+   "value": {
+    "element": "sofa seat height",
+    "assumed_mm": 450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seat top above the floor line"
+  },
+  "warning": "one reference only: sizes ±15-20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 5500,
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "curved sofa ≈2.4 m"
+  },
+  "width_mm": {
+   "value": 4500,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "curved sofa ≈2.4 m"
+  },
+  "ceiling_height_mm": {
+   "value": 3000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to the sofa / wall panels"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "Japandi (wabi-sabi beige)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "overall character"
+  },
+  "style_key": "japandi_wabi_sabi",
+  "concept": {
+   "value": "beige panelled walls with arch reliefs and slatted inserts, curved bouclé sofas, rattan pendants, low wood tables",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "composition"
+  },
+  "why_it_works": [
+   {
+    "value": "tone-on-tone beige",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "soft arches and rounded furniture",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "natural materials: rattan, oak, bouclé",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "beige plaster panels",
+   "hex_sampled": "#BAAD9B",
+   "hex_material": "#E2D7C6",
+   "share_pct": 60,
+   "material": "lime plaster, painted MDF",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "walls"
+  },
+  {
+   "role": "secondary",
+   "name": "oak",
+   "hex_sampled": "#806E55",
+   "hex_material": "#A88660",
+   "share_pct": 20,
+   "material": "oak, rattan",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "tables, pendants"
+  },
+  {
+   "role": "secondary",
+   "name": "ivory bouclé",
+   "hex_sampled": "#D0C8BC",
+   "hex_material": "#EEE8DE",
+   "share_pct": 15,
+   "material": "bouclé",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "sofas"
+  },
+  {
+   "role": "accent",
+   "name": "dried grasses / dark wood",
+   "hex_sampled": "#4D3623",
+   "hex_material": "#4A3A2A",
+   "share_pct": 5,
+   "material": "pampas, dark wood beams",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.6,
+   "evidence": "decor"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1080,
+   1920
+  ],
+  "colours": [
+   {
+    "hex": "#BAAD9B",
+    "share_pct": 15.5,
+    "luminance": 174
+   },
+   {
+    "hex": "#806E55",
+    "share_pct": 13.4,
+    "luminance": 112
+   },
+   {
+    "hex": "#6E5940",
+    "share_pct": 12.9,
+    "luminance": 92
+   },
+   {
+    "hex": "#9C8F7C",
+    "share_pct": 12.8,
+    "luminance": 144
+   },
+   {
+    "hex": "#8F7E67",
+    "share_pct": 12.4,
+    "luminance": 128
+   },
+   {
+    "hex": "#AA9B88",
+    "share_pct": 12.1,
+    "luminance": 157
+   },
+   {
+    "hex": "#D0C8BC",
+    "share_pct": 10.6,
+    "luminance": 201
+   },
+   {
+    "hex": "#4D3623",
+    "share_pct": 10.3,
+    "luminance": 58
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [],
+ "furniture": [
+  {
+   "id": "sofas",
+   "type": "curved bouclé sofas",
+   "count": 2,
+   "style": "rounded",
+   "dims_mm": {
+    "value": {
+     "w": 2400,
+     "d": 950,
+     "h": 750
+    },
+    "tag": "assumed",
+    "confidence": 0.45,
+    "source": "relative"
+   },
+   "details": {
+    "value": "bolsters",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "bouclé",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "sofas / armchairs",
+    "frame": {
+     "value": "kiln-dried beech/pine 25-30 mm + 18 mm birch plywood; curves in laminated plywood",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard upholstery practice"
+    },
+    "suspension": {
+     "value": "elastic webbing or no-sag springs at 100-120 mm",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "padding": {
+     "value": "seat HR foam 35-40 kg/m3 120-150 mm, back 25-30 kg/m3 + polyester wadding",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "joints": {
+     "value": "dowels + glue + corner blocks; staples for webbing",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "sequence": [
+     "frame",
+     "suspension",
+     "foam",
+     "wadding",
+     "cut & sew cover",
+     "upholster",
+     "base/legs",
+     "cushions"
+    ]
+   },
+   {
+    "piece": "wall panelling",
+    "frame": {
+     "value": "arched relief panels in MDF/plaster; French cleats or battens; 8-10 mm shadow joints",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "joints visible"
+    },
+    "sequence": [
+     "battens",
+     "cleats",
+     "panels",
+     "LED channels",
+     "edging"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "sofa facing panel wall, armchairs at the sides",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "plan reading of the image"
+  },
+  "zones": [
+   {
+    "value": "lounge",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   }
+  ],
+  "circulation": {
+   "value": "around",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "free floor in the image"
+  },
+  "clearances_mm": {
+   "sofa_to_coffee_table": {
+    "value": 450,
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "visible gap"
+   },
+   "across_seating": {
+    "value": null,
+    "tag": "assumed",
+    "confidence": 0,
+    "source": "not applicable to this layout"
+   },
+   "neufert_check": "Neufert: sofa-to-coffee-table 400-450 mm (reach); walkways 600-900 mm; conversation distance ≤ 3.0-3.5 m; TV viewing distance ≈ 1.5-2.5 × screen diagonal"
+  },
+  "doors_windows": {
+   "value": "not visible",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "visible openings"
+  }
+ },
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "downlights / cove",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "task": [
+    {
+     "value": "-",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "accent": [
+    {
+     "value": "wall reliefs grazed",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "rattan pendants",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "2700",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm glow of the sources"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 5500,
+    "W_mm": 4500,
+    "H_mm": 3000,
+    "room_type": "living",
+    "work_plane_mm": 750,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 150.0,
+   "room_index_K": 1.1,
+   "UF": 0.475,
+   "required_lm": 9770,
+   "fixtures": 12,
+   "grid": "3 x 4",
+   "spacing_mm": [
+    1375,
+    1500
+   ],
+   "achieved_lux": 165.9,
+   "power_density_w_m2": 4.36,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": "flat or beamed",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "steps and glow lines"
+   }
+  ],
+  "details": [
+   {
+    "value": "dark beams (upper image)",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "edges"
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": []
+ },
+ "profiles": [
+  {
+   "name": "reed / flute (one module)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "back of the board",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1.8
+    ],
+    [
+     0.2,
+     2.55
+    ],
+    [
+     0.75,
+     3.1
+    ],
+    [
+     1.5,
+     3.3
+    ],
+    [
+     2.25,
+     3.1
+    ],
+    [
+     2.8,
+     2.55
+    ],
+    [
+     3.0,
+     1.8
+    ],
+    [
+     3.0,
+     0
+    ]
+   ],
+   "path": "vertical, floor to ceiling; repeat every 3.0 cm",
+   "evidence": "convex reeds ≈3 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size (all sizes from one furniture reference)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no door/tile visible"
+  },
+  {
+   "value": "entrance and window positions outside the frame",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "floor under the rug, HVAC grilles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "real fabrics, veneers and stone",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "light fittings' models, lumens and beam angles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  }
+ ],
+ "to_raise_accuracy": [
+  "room plan with dimensions, door and windows",
+  "clear ceiling height and beams",
+  "chosen furniture sizes/models",
+  "material samples"
+ ]
+}

@@ -1,0 +1,648 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "living_rooms",
+  "id": "l04_navy_chairs_glass_pendants",
+  "file": "design_refs/living_rooms/l04_navy_chairs_glass_pendants.jpg",
+  "size_px": [
+   1179,
+   1520
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "living room (classic-modern, tall)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "sofa seat height as reference",
+  "reference": {
+   "value": {
+    "element": "sofa seat height",
+    "assumed_mm": 450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seat top above the floor line"
+  },
+  "warning": "one reference only: sizes ±15-20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 6500,
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "tall windows ≈3.8 m"
+  },
+  "width_mm": {
+   "value": 6000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "tall windows ≈3.8 m"
+  },
+  "ceiling_height_mm": {
+   "value": 4000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to the sofa / wall panels"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "modern classic (panel mouldings + brass)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "overall character"
+  },
+  "style_key": "modern_classic_mouldings",
+  "concept": {
+   "value": "ivory walls with picture-frame mouldings around a backlit fabric centre; curved ivory sofas, navy velvet chairs, glass-disc cluster pendant",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "composition"
+  },
+  "why_it_works": [
+   {
+    "value": "symmetry about the central wall",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "navy as the strong accent against ivory and brass",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "cluster pendant fills the tall volume",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "ivory walls & sofas",
+   "hex_sampled": "#C8C1B8",
+   "hex_material": "#EEEAE3",
+   "share_pct": 60,
+   "material": "paint, bouclé",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "walls"
+  },
+  {
+   "role": "secondary",
+   "name": "taupe fabric panels / curtains",
+   "hex_sampled": "#968876",
+   "hex_material": "#9C8C78",
+   "share_pct": 20,
+   "material": "fabric wall panels, linen",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "centre"
+  },
+  {
+   "role": "secondary",
+   "name": "white marble floor & rug",
+   "hex_sampled": "#B9B1A8",
+   "hex_material": "#ECE9E4",
+   "share_pct": 10,
+   "material": "polished marble, round rug",
+   "finish": "polished",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "floor"
+  },
+  {
+   "role": "accent",
+   "name": "navy velvet + brass",
+   "hex_sampled": "#1D1D1B",
+   "hex_material": "#1F2A44",
+   "share_pct": 10,
+   "material": "velvet, brushed brass",
+   "finish": "velvet / satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "chairs, frames"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1179,
+   1520
+  ],
+  "colours": [
+   {
+    "hex": "#B9B1A8",
+    "share_pct": 17.0,
+    "luminance": 178
+   },
+   {
+    "hex": "#7B7061",
+    "share_pct": 14.7,
+    "luminance": 113
+   },
+   {
+    "hex": "#B2A799",
+    "share_pct": 12.8,
+    "luminance": 168
+   },
+   {
+    "hex": "#1D1D1B",
+    "share_pct": 11.9,
+    "luminance": 29
+   },
+   {
+    "hex": "#A89E91",
+    "share_pct": 11.2,
+    "luminance": 159
+   },
+   {
+    "hex": "#605443",
+    "share_pct": 11.1,
+    "luminance": 85
+   },
+   {
+    "hex": "#C8C1B8",
+    "share_pct": 10.8,
+    "luminance": 194
+   },
+   {
+    "hex": "#968876",
+    "share_pct": 10.5,
+    "luminance": 138
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "walls",
+    "material": "applied mouldings (picture frames) on painted plaster"
+   },
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "sofas",
+   "type": "curved sofas",
+   "count": 2,
+   "style": "curved back on brass base",
+   "dims_mm": {
+    "value": {
+     "w": 2400,
+     "d": 950,
+     "h": 780
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "navy and brown cushions",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "ivory fabric, brass",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "armchairs",
+   "type": "armchairs",
+   "count": 2,
+   "style": "brass frame, navy velvet",
+   "dims_mm": {
+    "value": {
+     "w": 800,
+     "d": 850,
+     "h": 800
+    },
+    "tag": "assumed",
+    "confidence": 0.45,
+    "source": "relative"
+   },
+   "details": {
+    "value": "visible frame",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "velvet, brass",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "coffee_table",
+   "type": "round glass coffee table",
+   "count": 1,
+   "style": "2-tier glass with brass ring",
+   "dims_mm": {
+    "value": {
+     "d": 1100,
+     "h": 420
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "visible",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "glass, brass",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "pendant",
+   "type": "cluster pendant of glass discs",
+   "count": 1,
+   "style": "12 glass discs on brass rods",
+   "dims_mm": {
+    "value": {
+     "d": 1600,
+     "h": 1800
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "visible",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "glass, brass",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "sofas / armchairs",
+    "frame": {
+     "value": "kiln-dried beech/pine 25-30 mm + 18 mm birch plywood; curves in laminated plywood",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard upholstery practice"
+    },
+    "suspension": {
+     "value": "elastic webbing or no-sag springs at 100-120 mm",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "padding": {
+     "value": "seat HR foam 35-40 kg/m3 120-150 mm, back 25-30 kg/m3 + polyester wadding",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "joints": {
+     "value": "dowels + glue + corner blocks; staples for webbing",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "sequence": [
+     "frame",
+     "suspension",
+     "foam",
+     "wadding",
+     "cut & sew cover",
+     "upholster",
+     "base/legs",
+     "cushions"
+    ]
+   },
+   {
+    "piece": "wall panelling",
+    "frame": {
+     "value": "applied PU/MDF mouldings on plaster; fabric panels backlit; French cleats or battens; 8-10 mm shadow joints",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "joints visible"
+    },
+    "sequence": [
+     "battens",
+     "cleats",
+     "panels",
+     "LED channels",
+     "edging"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "conversation circle on a round rug, two sofas + two chairs",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "plan reading of the image"
+  },
+  "zones": [
+   {
+    "value": "conversation group",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   }
+  ],
+  "circulation": {
+   "value": "walkway to the window",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "free floor in the image"
+  },
+  "clearances_mm": {
+   "sofa_to_coffee_table": {
+    "value": 500,
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "visible gap"
+   },
+   "across_seating": {
+    "value": 2800,
+    "tag": "inferred",
+    "confidence": 0.4,
+    "evidence": "front edge to front edge"
+   },
+   "neufert_check": "Neufert: sofa-to-coffee-table 400-450 mm (reach); walkways 600-900 mm; conversation distance ≤ 3.0-3.5 m; TV viewing distance ≈ 1.5-2.5 × screen diagonal"
+  },
+  "doors_windows": {
+   "value": "tall black-framed window on the left",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "visible openings"
+  }
+ },
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "coffered ceiling with linear black slots + downlights",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "task": [
+    {
+     "value": "-",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "accent": [
+    {
+     "value": "backlit fabric panels, wall sconce",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "glass disc cluster pendant",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "3000",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm glow of the sources"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 6500,
+    "W_mm": 6000,
+    "H_mm": 4000,
+    "room_type": "living",
+    "work_plane_mm": 750,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 150.0,
+   "room_index_K": 0.96,
+   "UF": 0.449,
+   "required_lm": 16286,
+   "fixtures": 20,
+   "grid": "4 x 5",
+   "spacing_mm": [
+    1300,
+    1500
+   ],
+   "achieved_lux": 165.7,
+   "power_density_w_m2": 4.62,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": "coffer (raised centre) with linear slots",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "steps and glow lines"
+   }
+  ],
+  "details": [
+   {
+    "value": "linear slots",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   },
+   {
+    "value": "cove",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "edges"
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "picture-frame mouldings, round decorative plates",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "recessed linear light slot",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "ceiling face; x across the slot, y up into the void",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1.25
+    ],
+    [
+     -1.5,
+     -1.25
+    ],
+    [
+     -1.5,
+     -8
+    ],
+    [
+     6.5,
+     -8
+    ],
+    [
+     6.5,
+     -1.25
+    ],
+    [
+     5,
+     -1.25
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "path": "straight runs in the ceiling",
+   "evidence": "black 50 mm slot, 80 mm deep (typical linear/magnetic profile)"
+  },
+  {
+   "name": "picture-frame wall moulding",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "wall face; x out, y across the moulding",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     4.5
+    ],
+    [
+     0.6,
+     4.5
+    ],
+    [
+     1.2,
+     3.9
+    ],
+    [
+     1.4,
+     2.6
+    ],
+    [
+     2.0,
+     2.0
+    ],
+    [
+     2.0,
+     0
+    ]
+   ],
+   "path": "rectangular frames on the wall",
+   "evidence": "≈45 mm ogee panel moulding"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size (all sizes from one furniture reference)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no door/tile visible"
+  },
+  {
+   "value": "entrance and window positions outside the frame",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "floor under the rug, HVAC grilles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "real fabrics, veneers and stone",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "light fittings' models, lumens and beam angles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  }
+ ],
+ "to_raise_accuracy": [
+  "room plan with dimensions, door and windows",
+  "clear ceiling height and beams",
+  "chosen furniture sizes/models",
+  "material samples"
+ ]
+}

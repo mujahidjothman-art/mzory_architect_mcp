@@ -1,0 +1,101 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_taupe_nero_kitchen",
+ "names": [
+  "luxury modern kitchen (taupe + Nero marble)"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k03_black_marble_island"
+  }
+ ],
+ "concepts": [
+  "taupe handleless box with a dramatic black marble splash and worktops; fluted island; lit glass display"
+ ],
+ "why_it_works": [
+  "fluted island panel adds texture",
+  "repetition of lit glass cabinets",
+  "strong value contrast: black marble vs. light taupe"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k03_black_marble_island",
+    "name": "taupe fronts",
+    "hex_material": "#CBBBA8",
+    "hex_sampled": "#B29C86",
+    "share_pct": 55,
+    "material": "matt lacquer",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k03_black_marble_island",
+    "name": "Nero Marquina marble",
+    "hex_material": "#1C1C1E",
+    "hex_sampled": "#1D140C",
+    "share_pct": 25,
+    "material": "black marble with white veins",
+    "finish": "polished"
+   },
+   {
+    "image": "k03_black_marble_island",
+    "name": "stainless & black glass",
+    "hex_material": "#8A8A8A",
+    "hex_sampled": "#5F4A35",
+    "share_pct": 10,
+    "material": "stainless fridge, black glass",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k03_black_marble_island",
+    "name": "warm LED",
+    "hex_material": null,
+    "hex_sampled": "#D2BFAA",
+    "share_pct": 10,
+    "material": "2700 K",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1
+  },
+  "cct_k": {
+   "3000": 1
+  },
+  "target_lux": {
+   "300.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 8.0,
+   "median": 8.0,
+   "max": 8.0,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.89,
+   "median": 0.89,
+   "max": 0.89,
+   "n": 1
+  }
+ },
+ "furniture_types": [],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 1
+ },
+ "materials": [
+  "2700 K",
+  "black marble with white veins",
+  "matt lacquer",
+  "stainless fridge, black glass"
+ ]
+}

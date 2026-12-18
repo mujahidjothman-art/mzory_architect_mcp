@@ -1,0 +1,385 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f03_modern_travertine_light_slits",
+  "file": "design_refs/villa_facades/f03_modern_travertine_light_slits.jpg",
+  "size_px": [
+   1200,
+   1200
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "villa facade (2 storeys, double-height entrance)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "entrance steps",
+  "reference": {
+   "value": {
+    "element": "step riser",
+    "assumed_mm": 160
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "5 lit steps"
+  },
+  "warning": "wide-angle render: ±15 %"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "contemporary monolithic (travertine)",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "stone monoliths, slits of light, deep box"
+  },
+  "style_key": "modern_travertine_monolith",
+  "concept": {
+   "value": "heavy travertine blades and a floating box frame a double-height glass entrance; light lives in the gaps",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "slits"
+  },
+  "why_it_works": [
+   {
+    "value": "monolithic blades with light slits create drama with one material",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "visible"
+   },
+   {
+    "value": "dark stacked stone base and timber soffit add warmth and weight",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   },
+   {
+    "value": "double-height glazing with fluted glass/curtains shows warm light",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "travertine",
+   "hex_sampled": "#D7CFC7",
+   "hex_material": "#E3D9CC",
+   "share_pct": 60,
+   "material": "honed travertine panels, large format",
+   "finish": "honed",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "pores and joints"
+  },
+  {
+   "role": "secondary",
+   "name": "dark stacked stone / bronze",
+   "hex_sampled": "#413937",
+   "hex_material": "#4A423C",
+   "share_pct": 20,
+   "material": "split-face slate ledgestone, bronze frames",
+   "finish": "natural / satin",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "base block"
+  },
+  {
+   "role": "secondary",
+   "name": "warm timber soffit",
+   "hex_sampled": "#7B6657",
+   "hex_material": "#8B6A4F",
+   "share_pct": 10,
+   "material": "timber/wood-look soffit",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "box soffit"
+  },
+  {
+   "role": "accent",
+   "name": "2700 K light",
+   "hex_sampled": "#958780",
+   "hex_material": null,
+   "share_pct": 10,
+   "material": "LED slits, step lights",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "glow"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1200,
+   1200
+  ],
+  "colours": [
+   {
+    "hex": "#767D8A",
+    "share_pct": 20.3,
+    "luminance": 124
+   },
+   {
+    "hex": "#413937",
+    "share_pct": 17.1,
+    "luminance": 59
+   },
+   {
+    "hex": "#A3A0A1",
+    "share_pct": 15.8,
+    "luminance": 161
+   },
+   {
+    "hex": "#282016",
+    "share_pct": 10.8,
+    "luminance": 33
+   },
+   {
+    "hex": "#D7CFC7",
+    "share_pct": 10.4,
+    "luminance": 208
+   },
+   {
+    "hex": "#7B6657",
+    "share_pct": 9.8,
+    "luminance": 105
+   },
+   {
+    "hex": "#958780",
+    "share_pct": 8.4,
+    "luminance": 137
+   },
+   {
+    "hex": "#5B595C",
+    "share_pct": 7.4,
+    "luminance": 90
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "walls",
+    "material": "travertine 30 mm on anchors, panels ≈1200×600 with horizontal joints"
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "joint lines"
+  },
+  {
+   "value": {
+    "surface": "base",
+    "material": "split-face dark stone"
+   },
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "texture"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "travertine on stainless anchors, LED channels in the slits",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "two tall blades (left), a deep box (right), a double-height glass core between",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "asymmetric; entrance off-centre",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 2,
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "storey_height_mm": {
+   "value": 3800,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "entrance glass ≈7.5 m"
+  },
+  "proportions": {
+   "value": "blades ≈1.2 m wide, slits ≈80 mm",
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "measured"
+  },
+  "openings": {
+   "value": "double-height glazing with transom; ribbon window under the box",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "massing": {
+   "value": "box cantilevers ≈1.5 m over the steps",
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "shadow"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "light slits, panel joints, timber soffit",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "light slit between blades (plan section)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "face of blade A; x across the slit, y into the wall",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     6,
+     6
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     6
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "path": "vertical, full height",
+   "evidence": "8 cm slit with an LED profile recessed 3 cm"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "lit monolithic steps into the double-height entrance",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "none visible",
+   "tag": "visible",
+   "confidence": 0.6,
+   "evidence": "landscape edge"
+  },
+  "landscape": {
+   "value": "ornamental grasses, low shrubs, raised planter",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "LED slits, step lights, soffit downlights 2700 K",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible fittings/glow"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations"
+ ]
+}

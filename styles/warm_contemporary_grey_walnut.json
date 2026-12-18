@@ -1,0 +1,107 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "warm_contemporary_grey_walnut",
+ "names": [
+  "warm contemporary (grey + walnut)"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l11_grey_sofas_ring_pendant"
+  }
+ ],
+ "concepts": [
+  "soft grey curved sofa and armchair with walnut side panels, oval walnut table on drum legs, ring pendant, lit TV console"
+ ],
+ "why_it_works": [
+  "LED cove draws the room's perimeter",
+  "curves soften a narrow room",
+  "walnut repeated on table, console, slats"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "beige walls & floor",
+    "hex_material": "#E4D8C8",
+    "hex_sampled": "#CEAC95",
+    "share_pct": 55,
+    "material": "paint, polished porcelain",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "blue-grey upholstery",
+    "hex_material": "#7C8590",
+    "hex_sampled": "#90725C",
+    "share_pct": 25,
+    "material": "wool/bouclé",
+    "finish": "matt"
+   },
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "walnut",
+    "hex_material": "#6A4A32",
+    "hex_sampled": "#614634",
+    "share_pct": 15,
+    "material": "walnut veneer",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "navy art / brass ring",
+    "hex_material": "#1F2A44",
+    "hex_sampled": "#38271D",
+    "share_pct": 5,
+    "material": "art, brass",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "3000": 1
+  },
+  "target_lux": {
+   "150.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 4.5,
+   "median": 4.5,
+   "max": 4.5,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.5,
+   "median": 0.5,
+   "max": 0.5,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "curved armchair with wood side",
+  "curved sofa",
+  "floating console",
+  "oval coffee table on drum legs"
+ ],
+ "profiles": {
+  "gypsum cove (raft edge)": 1
+ },
+ "materials": [
+  "art, brass",
+  "paint, polished porcelain",
+  "walnut veneer",
+  "wool/bouclé"
+ ]
+}

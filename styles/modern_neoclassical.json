@@ -1,0 +1,133 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_neoclassical",
+ "names": [
+  "modern neoclassical (white, black metal)",
+  "modern neoclassical with hip roof"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f06_neoclassical_tall_arch"
+  },
+  {
+   "project": "villa_facades",
+   "id": "f10_neoclassical_hip_arch_video"
+  }
+ ],
+ "concepts": [
+  "a white stepped mass with heavy cornices and one double-height arched window as the signature",
+  "cream body, one double-height arched window, balcony over a canopied entrance, dark tiled hip roofs"
+ ],
+ "why_it_works": [
+  "arch as single focal element",
+  "black frames and railings sharpen a soft white body",
+  "dark roof caps the cream body",
+  "one strong arch against horizontal cornices",
+  "up/down wall lights paint vertical stripes at dusk",
+  "warm up/down lights and lit steps"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "warm white render",
+    "hex_material": "#EFE8DF",
+    "hex_sampled": "#BCB0AA",
+    "share_pct": 65,
+    "material": "smooth render, GRC cornices",
+    "finish": "matt"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "cream render",
+    "hex_material": "#E9DFD0",
+    "hex_sampled": "#A99685",
+    "share_pct": 60,
+    "material": "render + GRC cornices",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "black metal",
+    "hex_material": "#222222",
+    "hex_sampled": "#292320",
+    "share_pct": 20,
+    "material": "black aluminium frames, railings, door",
+    "finish": "matt"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "dark roof tiles",
+    "hex_material": "#2E2E30",
+    "hex_sampled": "#1D1812",
+    "share_pct": 15,
+    "material": "concrete tiles",
+    "finish": "matt"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "black frames & railings",
+    "hex_material": "#222222",
+    "hex_sampled": "#554536",
+    "share_pct": 15,
+    "material": "aluminium",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "timber deck & interiors",
+    "hex_material": "#8B6A4F",
+    "hex_sampled": "#987B68",
+    "share_pct": 10,
+    "material": "IPE/WPC deck",
+    "finish": "oiled"
+   },
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "greenery",
+    "hex_material": null,
+    "hex_sampled": "#69584D",
+    "share_pct": 5,
+    "material": "potted plants",
+    "finish": null
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "timber deck",
+    "hex_material": "#8B6A4F",
+    "hex_sampled": "#745D49",
+    "share_pct": 10,
+    "material": "WPC deck",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "neoclassical_stepped_cornice": 2,
+  "three_fascia_architrave": 2
+ },
+ "materials": [
+  "IPE/WPC deck",
+  "WPC deck",
+  "aluminium",
+  "black aluminium frames, railings, door",
+  "concrete tiles",
+  "potted plants",
+  "render + GRC cornices",
+  "smooth render, GRC cornices"
+ ]
+}

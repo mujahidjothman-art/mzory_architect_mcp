@@ -1,0 +1,209 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "soft_modern_arches",
+ "names": [
+  "soft modern (arches + warm wood)",
+  "soft modern / Mediterranean warm",
+  "warm contemporary with arches and botanical mural"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k06_arched_open_plan"
+  },
+  {
+   "project": "kitchens",
+   "id": "k07_arched_island_green_stools"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l08_arched_niche_slat_panel"
+  }
+ ],
+ "concepts": [
+  "the kitchen is framed by a big lit arch; a curved peninsula with stools links it to the living room",
+  "a lit plaster arch frames a greige handleless kitchen; a curved limestone island with walnut fluting and green velvet stools",
+  "symmetric wall: lit arched niche with palm mural, central walnut slat panel with metal leaf sculpture, two lit arched niches with round art"
+ ],
+ "why_it_works": [
+  "all-curved language: arches, peninsula, round table",
+  "arch + curved island = one soft language",
+  "arches + slats",
+  "arches as frames and light lines",
+  "geometric floor inlay marks the kitchen zone",
+  "green mural accent",
+  "green velvet stools are the accent (10 %)",
+  "lit niches give depth",
+  "warm monochrome beige + walnut"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k06_arched_open_plan",
+    "name": "warm beige plaster & floor",
+    "hex_material": "#E5D6C3",
+    "hex_sampled": "#C49975",
+    "share_pct": 60,
+    "material": "matt plaster, polished porcelain",
+    "finish": "matt"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "warm limestone/plaster",
+    "hex_material": "#E6D5BE",
+    "hex_sampled": "#BF956A",
+    "share_pct": 55,
+    "material": "limestone-look plaster, limestone",
+    "finish": "matt / honed"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "warm white walls",
+    "hex_material": "#EDE8E1",
+    "hex_sampled": "#E5E5E5",
+    "share_pct": 55,
+    "material": "paint",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k06_arched_open_plan",
+    "name": "walnut",
+    "hex_material": "#7A5636",
+    "hex_sampled": "#7E5332",
+    "share_pct": 20,
+    "material": "walnut veneer, fluted column",
+    "finish": "satin"
+   },
+   {
+    "image": "k06_arched_open_plan",
+    "name": "white fronts",
+    "hex_material": "#EDE8E2",
+    "hex_sampled": "#DCB791",
+    "share_pct": 15,
+    "material": "white matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "greige fronts",
+    "hex_material": "#B7AA98",
+    "hex_sampled": "#A7815B",
+    "share_pct": 20,
+    "material": "matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "walnut fluting",
+    "hex_material": "#7A5636",
+    "hex_sampled": "#7A542E",
+    "share_pct": 15,
+    "material": "walnut",
+    "finish": "satin"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "walnut slats",
+    "hex_material": "#5E4430",
+    "hex_sampled": "#513F2D",
+    "share_pct": 20,
+    "material": "walnut",
+    "finish": "satin"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "grey sofa / beige rug",
+    "hex_material": "#BDB5AA",
+    "hex_sampled": "#A89886",
+    "share_pct": 20,
+    "material": "fabric, wool",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k06_arched_open_plan",
+    "name": "black / brass",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#4A270F",
+    "share_pct": 5,
+    "material": "black stool legs, brass foot rings",
+    "finish": "satin"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "olive velvet + brass",
+    "hex_material": "#6B7048",
+    "hex_sampled": "#482C0F",
+    "share_pct": 10,
+    "material": "velvet, brushed brass frames",
+    "finish": "satin"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "palm green & black/gold art",
+    "hex_material": "#5E6B4E",
+    "hex_sampled": "#7D6B58",
+    "share_pct": 5,
+    "material": "mural, metal art",
+    "finish": "matt"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 3,
+  "layers_used": {
+   "general": 3,
+   "task": 2,
+   "accent": 3,
+   "decorative": 1
+  },
+  "cct_k": {
+   "2700": 2,
+   "3000": 1
+  },
+  "target_lux": {
+   "300.0": 2,
+   "150.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 4.36,
+   "median": 8.1,
+   "max": 9.0,
+   "n": 3
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.48,
+   "median": 0.9,
+   "max": 1.0,
+   "n": 3
+  }
+ },
+ "furniture_types": [
+  "L sofa",
+  "block coffee table",
+  "counter stools",
+  "round coffee table",
+  "sectional sofa"
+ ],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 2,
+  "gypsum cove (raft edge)": 1,
+  "reed / flute (one module)": 1
+ },
+ "materials": [
+  "black stool legs, brass foot rings",
+  "fabric, wool",
+  "limestone-look plaster, limestone",
+  "matt lacquer",
+  "matt plaster, polished porcelain",
+  "mural, metal art",
+  "paint",
+  "velvet, brushed brass frames",
+  "walnut",
+  "walnut veneer, fluted column",
+  "white matt lacquer"
+ ]
+}

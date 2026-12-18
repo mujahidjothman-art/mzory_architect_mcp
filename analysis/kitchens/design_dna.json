@@ -1,0 +1,652 @@
+{
+ "schema": "mzory.design_dna/0.1-draft",
+ "project": "kitchens",
+ "images": [
+  "k01_u_beige_glass_cabinets",
+  "k02_sage_island_curved_shelves",
+  "k03_black_marble_island",
+  "k04_open_island_dropped_ceiling",
+  "k05_small_u_olive_walnut",
+  "k06_arched_open_plan",
+  "k07_arched_island_green_stools",
+  "k08_taupe_island_brass_pendants",
+  "k09_beige_gloss_l_island",
+  "k10_grey_oak_island"
+ ],
+ "styles": {
+  "modern_warm_minimal_kitchen": 2,
+  "modern_sage_kitchen": 1,
+  "modern_taupe_nero_kitchen": 1,
+  "modern_grey_wood_kitchen": 1,
+  "japandi_olive_walnut_kitchen": 1,
+  "soft_modern_arches": 2,
+  "modern_taupe_handleless": 1,
+  "modern_grey_oak_kitchen": 1
+ },
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "beige matt fronts",
+    "hex_material": "#D9CBBE",
+    "hex_sampled": "#B29F8F",
+    "share_pct": 60,
+    "material": "matt lacquered MDF / super-matt laminate",
+    "finish": "matt"
+   },
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "sage green fronts",
+    "hex_material": "#8A9A80",
+    "hex_sampled": "#7F6B5A",
+    "share_pct": 45,
+    "material": "matt lacquer / Fenix",
+    "finish": "matt"
+   },
+   {
+    "image": "k03_black_marble_island",
+    "name": "taupe fronts",
+    "hex_material": "#CBBBA8",
+    "hex_sampled": "#B29C86",
+    "share_pct": 55,
+    "material": "matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "light grey fronts",
+    "hex_material": "#C9C6C0",
+    "hex_sampled": "#B6A797",
+    "share_pct": 50,
+    "material": "matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "walnut",
+    "hex_material": "#6E4A2E",
+    "hex_sampled": "#6F4B2C",
+    "share_pct": 35,
+    "material": "walnut veneer",
+    "finish": "satin"
+   },
+   {
+    "image": "k06_arched_open_plan",
+    "name": "warm beige plaster & floor",
+    "hex_material": "#E5D6C3",
+    "hex_sampled": "#C49975",
+    "share_pct": 60,
+    "material": "matt plaster, polished porcelain",
+    "finish": "matt"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "warm limestone/plaster",
+    "hex_material": "#E6D5BE",
+    "hex_sampled": "#BF956A",
+    "share_pct": 55,
+    "material": "limestone-look plaster, limestone",
+    "finish": "matt / honed"
+   },
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "taupe fronts",
+    "hex_material": "#A69A8C",
+    "hex_sampled": "#98785F",
+    "share_pct": 55,
+    "material": "super-matt laminate/lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "beige gloss fronts",
+    "hex_material": "#D9CBBE",
+    "hex_sampled": "#C6A185",
+    "share_pct": 60,
+    "material": "high-gloss lacquer",
+    "finish": "gloss"
+   },
+   {
+    "image": "k10_grey_oak_island",
+    "name": "grey matt fronts",
+    "hex_material": "#8E8A86",
+    "hex_sampled": "#776252",
+    "share_pct": 50,
+    "material": "matt lacquer / laminate",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "black frames & hood",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#271D14",
+    "share_pct": 15,
+    "material": "black aluminium frames, black glass",
+    "finish": "matt"
+   },
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "beige marble backsplash / worktop",
+    "hex_material": "#E6DCD0",
+    "hex_sampled": "#C6B3A1",
+    "share_pct": 20,
+    "material": "marble or porcelain slab",
+    "finish": "polished"
+   },
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "white marble",
+    "hex_material": "#ECE7E1",
+    "hex_sampled": "#C7B099",
+    "share_pct": 25,
+    "material": "Calacatta-type marble/quartz",
+    "finish": "polished"
+   },
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "walnut",
+    "hex_material": "#7A5636",
+    "hex_sampled": "#705237",
+    "share_pct": 15,
+    "material": "walnut veneer",
+    "finish": "satin"
+   },
+   {
+    "image": "k03_black_marble_island",
+    "name": "Nero Marquina marble",
+    "hex_material": "#1C1C1E",
+    "hex_sampled": "#1D140C",
+    "share_pct": 25,
+    "material": "black marble with white veins",
+    "finish": "polished"
+   },
+   {
+    "image": "k03_black_marble_island",
+    "name": "stainless & black glass",
+    "hex_material": "#8A8A8A",
+    "hex_sampled": "#5F4A35",
+    "share_pct": 10,
+    "material": "stainless fridge, black glass",
+    "finish": "satin"
+   },
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "dark smoked oak",
+    "hex_material": "#3D2F25",
+    "hex_sampled": "#362A20",
+    "share_pct": 20,
+    "material": "smoked oak veneer, fluted",
+    "finish": "satin"
+   },
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "grey porcelain floor + marble inlay",
+    "hex_material": "#B8B2AA",
+    "hex_sampled": "#A19587",
+    "share_pct": 25,
+    "material": "600×1200 porcelain, marble rug inlay",
+    "finish": "polished"
+   },
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "olive green",
+    "hex_material": "#4F5639",
+    "hex_sampled": "#3D3425",
+    "share_pct": 25,
+    "material": "matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "taupe uppers / cream tiles",
+    "hex_material": "#C8BBA9",
+    "hex_sampled": "#BC9F7F",
+    "share_pct": 25,
+    "material": "matt lacquer, vertical zellige-type tiles",
+    "finish": "matt / gloss"
+   },
+   {
+    "image": "k06_arched_open_plan",
+    "name": "walnut",
+    "hex_material": "#7A5636",
+    "hex_sampled": "#7E5332",
+    "share_pct": 20,
+    "material": "walnut veneer, fluted column",
+    "finish": "satin"
+   },
+   {
+    "image": "k06_arched_open_plan",
+    "name": "white fronts",
+    "hex_material": "#EDE8E2",
+    "hex_sampled": "#DCB791",
+    "share_pct": 15,
+    "material": "white matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "greige fronts",
+    "hex_material": "#B7AA98",
+    "hex_sampled": "#A7815B",
+    "share_pct": 20,
+    "material": "matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "walnut fluting",
+    "hex_material": "#7A5636",
+    "hex_sampled": "#7A542E",
+    "share_pct": 15,
+    "material": "walnut",
+    "finish": "satin"
+   },
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "grey Pietra marble",
+    "hex_material": "#8C8682",
+    "hex_sampled": "#8B705C",
+    "share_pct": 25,
+    "material": "Pietra grey marble/porcelain",
+    "finish": "polished"
+   },
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "white quartz top",
+    "hex_material": "#ECEAE6",
+    "hex_sampled": "#E3CBAC",
+    "share_pct": 10,
+    "material": "quartz",
+    "finish": "polished"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "white quartz",
+    "hex_material": "#F0EDE8",
+    "hex_sampled": "#F1CDA0",
+    "share_pct": 20,
+    "material": "quartz",
+    "finish": "polished"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "polished porcelain floor",
+    "hex_material": "#E4DDD3",
+    "hex_sampled": "#DAB08E",
+    "share_pct": 15,
+    "material": "600×1200 porcelain",
+    "finish": "polished"
+   },
+   {
+    "image": "k10_grey_oak_island",
+    "name": "natural oak",
+    "hex_material": "#B08A64",
+    "hex_sampled": "#92735B",
+    "share_pct": 25,
+    "material": "oak veneer",
+    "finish": "satin"
+   },
+   {
+    "image": "k10_grey_oak_island",
+    "name": "white quartz / beige porcelain",
+    "hex_material": "#ECE8E2",
+    "hex_sampled": "#D4C1AE",
+    "share_pct": 20,
+    "material": "quartz, 600×1200 porcelain",
+    "finish": "polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "warm LED / bronze",
+    "hex_material": null,
+    "hex_sampled": "#AC937D",
+    "share_pct": 5,
+    "material": "2700-3000 K LED",
+    "finish": null
+   },
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "black glass & appliances",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#20170F",
+    "share_pct": 15,
+    "material": "black glass, black steel",
+    "finish": "gloss"
+   },
+   {
+    "image": "k03_black_marble_island",
+    "name": "warm LED",
+    "hex_material": null,
+    "hex_sampled": "#D2BFAA",
+    "share_pct": 10,
+    "material": "2700 K",
+    "finish": null
+   },
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "warm LED",
+    "hex_material": null,
+    "hex_sampled": "#D4C4B1",
+    "share_pct": 5,
+    "material": "3000 K",
+    "finish": null
+   },
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "terrazzo & black",
+    "hex_material": "#BDB2A3",
+    "hex_sampled": "#261B0D",
+    "share_pct": 15,
+    "material": "terrazzo worktop, black tap/fridge",
+    "finish": "honed"
+   },
+   {
+    "image": "k06_arched_open_plan",
+    "name": "black / brass",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#4A270F",
+    "share_pct": 5,
+    "material": "black stool legs, brass foot rings",
+    "finish": "satin"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "name": "olive velvet + brass",
+    "hex_material": "#6B7048",
+    "hex_sampled": "#482C0F",
+    "share_pct": 10,
+    "material": "velvet, brushed brass frames",
+    "finish": "satin"
+   },
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "brushed brass",
+    "hex_material": "#B08D57",
+    "hex_sampled": "#C5A994",
+    "share_pct": 10,
+    "material": "brushed brass pendants",
+    "finish": "satin"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "black & jute",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#654A2F",
+    "share_pct": 5,
+    "material": "black metal, jute runner",
+    "finish": "matt"
+   },
+   {
+    "image": "k10_grey_oak_island",
+    "name": "stainless & glass",
+    "hex_material": "#A6A6A6",
+    "hex_sampled": "#433427",
+    "share_pct": 5,
+    "material": "stainless fridge, glass globes",
+    "finish": "satin"
+   }
+  ]
+ },
+ "frequent_words": {
+  "materials": [
+   "matt",
+   "lacquer",
+   "black",
+   "porcelain",
+   "marble",
+   "veneer",
+   "glass",
+   "quartz",
+   "walnut",
+   "laminate",
+   "fridge",
+   "600×1200"
+  ],
+  "concepts": [
+   "island",
+   "black",
+   "curved",
+   "glass",
+   "handleless",
+   "marble",
+   "taupe",
+   "stools",
+   "beige",
+   "cabinets",
+   "frames",
+   "green"
+  ]
+ },
+ "room_mm": {
+  "length": {
+   "min": 3600,
+   "median": 4900.0,
+   "max": 6000,
+   "n": 10
+  },
+  "width": {
+   "min": 2400,
+   "median": 4200.0,
+   "max": 5000,
+   "n": 10
+  },
+  "ceiling_height": {
+   "min": 2800,
+   "median": 3000.0,
+   "max": 3200,
+   "n": 10
+  }
+ },
+ "lighting": {
+  "images_with_lighting": 10,
+  "layers_used": {
+   "general": 10,
+   "task": 10,
+   "accent": 10,
+   "decorative": 7
+  },
+  "cct_k": {
+   "3000": 3,
+   "2700-3000": 2,
+   "2700": 5
+  },
+  "target_lux": {
+   "300.0": 10
+  },
+  "power_density_w_m2": {
+   "min": 7.8,
+   "median": 8.14,
+   "max": 9.38,
+   "n": 10
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.87,
+   "median": 0.905,
+   "max": 1.04,
+   "n": 10
+  }
+ },
+ "furniture": {
+  "counter stools": {
+   "images": 4,
+   "examples": [
+    {
+     "image": "k06_arched_open_plan",
+     "count": 2,
+     "dims_mm": {
+      "seat_h": 650,
+      "w": 450,
+      "d": 480
+     },
+     "style": "quilted upholstered counter stools on black/brass frame"
+    },
+    {
+     "image": "k07_arched_island_green_stools",
+     "count": 2,
+     "dims_mm": {
+      "seat_h": 650,
+      "w": 450,
+      "d": 480
+     },
+     "style": "round-back velvet stools on brass frames"
+    },
+    {
+     "image": "k09_beige_gloss_l_island",
+     "count": 2,
+     "dims_mm": {
+      "seat_h": 650,
+      "w": 450,
+      "d": 480
+     },
+     "style": "upholstered high-back stools, black legs"
+    },
+    {
+     "image": "k10_grey_oak_island",
+     "count": 3,
+     "dims_mm": {
+      "seat_h": 650,
+      "w": 450,
+      "d": 480
+     },
+     "style": "upholstered stools on oak legs with footrest"
+    }
+   ]
+  },
+  "globe pendants": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "k02_sage_island_curved_shelves",
+     "count": 2,
+     "dims_mm": {
+      "d": 200,
+      "drop_mm": 900
+     },
+     "style": "glass globe on black rod"
+    }
+   ]
+  },
+  "sectional sofa": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "k06_arched_open_plan",
+     "count": 1,
+     "dims_mm": {
+      "w": 2800,
+      "d": 950,
+      "h": 780
+     },
+     "style": "low modern"
+    }
+   ]
+  },
+  "round coffee table": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "k06_arched_open_plan",
+     "count": 1,
+     "dims_mm": {
+      "d": 900,
+      "h": 400
+     },
+     "style": "marble top on fluted wood drum"
+    }
+   ]
+  },
+  "cylinder pendants": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "k08_taupe_island_brass_pendants",
+     "count": 3,
+     "dims_mm": {
+      "d": 70,
+      "h": 400,
+      "drop_mm": 800
+     },
+     "style": "brass tube"
+    }
+   ]
+  }
+ },
+ "kitchen": {
+  "layouts": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "layout": "U-shape with peninsula (sink under the window on the left run)"
+   },
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "layout": "L/U with island; sink under the right window, hob on the back wall, fridge left"
+   },
+   {
+    "image": "k03_black_marble_island",
+    "layout": "U + island; sink under the right window, hob on the back wall, fridge left"
+   },
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "layout": "island with hob; back run with sink; tall oven/fridge wall left"
+   },
+   {
+    "image": "k05_small_u_olive_walnut",
+    "layout": "U-shape, aisle ≈1.1 m; sink under the window, hob on the back wall, fridge in the walnut wall"
+   },
+   {
+    "image": "k06_arched_open_plan",
+    "layout": "straight run + L corner, curved peninsula with seating"
+   },
+   {
+    "image": "k07_arched_island_green_stools",
+    "layout": "L along back and right wall + curved island"
+   },
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "layout": "straight run + island (sink assumed on the island, not visible)"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "layout": "L + island; sink under the left window, hob on the back wall, fridge right"
+   },
+   {
+    "image": "k10_grey_oak_island",
+    "layout": "L + island; sink under the left window, hob on the back wall, fridge right"
+   }
+  ],
+  "triangle_total_mm": {
+   "min": 3381,
+   "median": 6749.0,
+   "max": 8619,
+   "n": 10
+  },
+  "triangle_ok": 2,
+  "triangle_checked": 10,
+  "note": "triangle positions are estimated from images (low confidence); use check on real plans"
+ },
+ "facade": null,
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 10
+ },
+ "honesty": {
+  "note": "every number above comes from per-image values that carry their own tag (visible / inferred / assumed) and confidence; read them in the image analyses before using a value as fact"
+ },
+ "patterns": {
+  "tag": "inferred",
+  "note": "hand-written synthesis across the images of the project; numbers come from the analyses",
+  "items": [
+   "Warm-neutral shell (beige / taupe / greige, matt) ≈60 %; one material accent ≈25-30 % (walnut or oak, Nero marble, sage or olive lacquer); metal accent ≤10 % (black or brass). [inferred from 10/10 images]",
+   "Handleless fronts (gola or push) in 8/10; wall units run to the ceiling; tall towers group fridge and ovens.",
+   "Light in layers in 10/10: perimeter raft 150-200 mm with cove + downlights (general), LED under wall units (task), LED in glass cabinets / open niches (accent), plinth LED in 5/10, 2-3 pendants over islands (decorative).",
+   "Display as jewellery: lit glass cabinets in black frames (often fluted glass) or lit open walnut niches flanking the hood.",
+   "Islands carry the texture: fluted panels, waterfall marble or curved ends; counter stools with seat ≈650 mm at a 900 mm counter.",
+   "Floors: polished large-format porcelain or marble 600×1200; splashbacks in book-matched slab.",
+   "CCT 2700-3000 K everywhere; 300 lx general (lighting_targets kitchen) needs ≈14-26 downlight equivalents for these room sizes.",
+   "The estimated work triangles exceed NKBA limits in 8/10, mostly because tall fridge towers sit far from the hob in large kitchens and too close in small ones: always run the triangle check on the real plan."
+  ]
+ }
+}

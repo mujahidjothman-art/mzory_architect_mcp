@@ -1,0 +1,594 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "kitchens",
+  "id": "k04_open_island_dropped_ceiling",
+  "file": "design_refs/kitchens/k04_open_island_dropped_ceiling.jpg",
+  "size_px": [
+   1024,
+   1024
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "kitchen (open, island)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "worktop height as reference",
+  "reference": {
+   "value": {
+    "element": "worktop height",
+    "assumed_mm": 900
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "front edge of the counter above the plinth"
+  },
+  "warning": "one-point perspective; depths ±20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 6000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "large open plan"
+  },
+  "width_mm": {
+   "value": 5000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "large open plan"
+  },
+  "ceiling_height_mm": {
+   "value": 3200,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "wall units run to the ceiling"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "contemporary grey luxury kitchen",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "grey lacquer, dark wood, lit display"
+  },
+  "style_key": "modern_grey_wood_kitchen",
+  "concept": {
+   "value": "grey and dark-wood island under a dropped square raft with cove; linear pendant; lit glass display",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "ceiling raft frames the island",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "dark fluted wood end panel vs. light grey",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "plinth LED makes the island float",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "light grey fronts",
+   "hex_sampled": "#B6A797",
+   "hex_material": "#C9C6C0",
+   "share_pct": 50,
+   "material": "matt lacquer",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "fronts"
+  },
+  {
+   "role": "secondary",
+   "name": "dark smoked oak",
+   "hex_sampled": "#362A20",
+   "hex_material": "#3D2F25",
+   "share_pct": 20,
+   "material": "smoked oak veneer, fluted",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "island end, tall panel"
+  },
+  {
+   "role": "secondary",
+   "name": "grey porcelain floor + marble inlay",
+   "hex_sampled": "#A19587",
+   "hex_material": "#B8B2AA",
+   "share_pct": 25,
+   "material": "600×1200 porcelain, marble rug inlay",
+   "finish": "polished",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "floor"
+  },
+  {
+   "role": "accent",
+   "name": "warm LED",
+   "hex_sampled": "#D4C4B1",
+   "hex_material": null,
+   "share_pct": 5,
+   "material": "3000 K",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "glow"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1024,
+   1024
+  ],
+  "colours": [
+   {
+    "hex": "#B6A797",
+    "share_pct": 14.7,
+    "luminance": 169
+   },
+   {
+    "hex": "#362A20",
+    "share_pct": 13.8,
+    "luminance": 44
+   },
+   {
+    "hex": "#AB9A87",
+    "share_pct": 13.5,
+    "luminance": 156
+   },
+   {
+    "hex": "#897A69",
+    "share_pct": 13.1,
+    "luminance": 124
+   },
+   {
+    "hex": "#9B8975",
+    "share_pct": 12.9,
+    "luminance": 139
+   },
+   {
+    "hex": "#A19587",
+    "share_pct": 12.4,
+    "luminance": 151
+   },
+   {
+    "hex": "#D4C4B1",
+    "share_pct": 10.4,
+    "luminance": 198
+   },
+   {
+    "hex": "#615445",
+    "share_pct": 9.2,
+    "luminance": 86
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "display tower",
+    "material": "bronze glass shelves with LED"
+   },
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "kitchen cabinets",
+    "carcass": {
+     "value": "18 mm moisture-resistant MDF/chipboard (V313), 8 mm back in a groove, 100-150 mm plinth on adjustable legs",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 14749 practice"
+    },
+    "fronts": {
+     "value": "lacquer + smoked oak veneer, push-to-open",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "front finish in the image"
+    },
+    "hardware": {
+     "value": "concealed soft-close hinges, full-extension drawer runners (e.g. Blum/Hettich), 2-3 mm front gaps",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "worktop": {
+     "value": "20 mm quartz",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "edge thickness and veining in the image"
+    },
+    "sequence": [
+     "survey",
+     "shop drawings",
+     "carcasses",
+     "install & level",
+     "worktop template",
+     "worktop",
+     "fronts & adjust",
+     "appliances",
+     "LED"
+    ]
+   },
+   {
+    "piece": "gypsum ceiling",
+    "frame": {
+     "value": "12.5 mm gypsum board on galvanised C/U channels at 400-600 mm, hangers at ≤1200 mm; raft 200 mm with cove",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 13964 / manufacturer systems (Knauf, Gyproc)"
+    },
+    "sequence": [
+     "levels & setting out",
+     "hangers",
+     "main/cross channels",
+     "board",
+     "LED profiles",
+     "joint tape",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "downlights + cove of the raft + linear slots",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "task": [
+    {
+     "value": "linear pendant over the island, under-cabinet LED",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "accent": [
+    {
+     "value": "display tower LED, plinth LED",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "linear pendant",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "3000",
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "warm-neutral"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 6000,
+    "W_mm": 5000,
+    "H_mm": 3200,
+    "room_type": "kitchen",
+    "work_plane_mm": 900,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 300.0,
+   "room_index_K": 1.186,
+   "UF": 0.49,
+   "required_lm": 22959,
+   "fixtures": 26,
+   "grid": "2 x 13",
+   "spacing_mm": [
+    462,
+    2500
+   ],
+   "achieved_lux": 305.9,
+   "power_density_w_m2": 7.8,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": {
+     "name": "perimeter dropped ceiling / raft",
+     "drop_mm": 200,
+     "finish": "gypsum board, matt white"
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "square dropped raft with cove over the island; linear light slots"
+   }
+  ],
+  "details": [
+   {
+    "value": "square dropped raft with cove over the island; linear light slots",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible glow"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "clean edges"
+  }
+ },
+ "kitchen": {
+  "layout": {
+   "value": "island with hob; back run with sink; tall oven/fridge wall left",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "visible"
+  },
+  "work_triangle": {
+   "calculator": "kitchen_work_triangle",
+   "inputs": {
+    "sink": [
+     2500,
+     4400
+    ],
+    "cooktop": [
+     3000,
+     2600
+    ],
+    "fridge": [
+     600,
+     3200
+    ],
+    "island_blocks_leg": false,
+    "aisle_width": 1200
+   },
+   "result": {
+    "legs_mm": {
+     "sink_cooktop": 1868,
+     "cooktop_fridge": 2474,
+     "fridge_sink": 2247
+    },
+    "legs_ft": {
+     "sink_cooktop": 6.13,
+     "cooktop_fridge": 8.12,
+     "fridge_sink": 7.37
+    },
+    "total_mm": 6589,
+    "total_ft": 21.62,
+    "ok": true
+   },
+   "checks": [
+    {
+     "rule": "Triangle leg sink_cooktop",
+     "value": 1868,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg cooktop_fridge",
+     "value": 2474,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg fridge_sink",
+     "value": 2247,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle total",
+     "value": 6589,
+     "limit": "<= 7925 mm (26 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Work aisle (one cook)",
+     "value": 1200,
+     "limit": ">= 1067 mm",
+     "ok": true
+    },
+    {
+     "rule": "Island/peninsula intersects a leg",
+     "value": "no",
+     "limit": "no leg cut by more than 12 in (305 mm)",
+     "ok": true
+    }
+   ],
+   "tag": "inferred",
+   "confidence": 0.4,
+   "note": "positions estimated from the image (plan not visible); NKBA Kitchen Planning Guidelines 2012+"
+  },
+  "dimensions": {
+   "worktop_height_mm": {
+    "value": 900,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "NKBA: 36 in (914 mm) standard; EN 1116: 850-950"
+   },
+   "base_depth_mm": {
+    "value": 600,
+    "tag": "assumed",
+    "confidence": 0.65,
+    "source": "EN 1116 / common practice"
+   },
+   "wall_unit_depth_mm": {
+    "value": 350,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "common practice"
+   },
+   "wall_unit_bottom_mm": {
+    "value": 1450,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: 15-18 in (380-460 mm) above the worktop"
+   },
+   "plinth_mm": {
+    "value": 100,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "100-150 mm"
+   },
+   "island_mm": {
+    "value": {
+     "l": 2800,
+     "w": 1200,
+     "h": 900
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "raft size"
+   }
+  },
+  "materials": [
+   {
+    "value": "grey matt fronts, light quartz tops, smoked oak fluting",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "appliances": [
+   {
+    "value": "2 built-in ovens, induction hob on the island, integrated fridge assumed",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "fridge not visible"
+   }
+  ],
+  "storage": [
+   {
+    "value": "tall units, glass display tower, island drawers",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "facade": null,
+ "columns_ornament": null,
+ "profiles": [
+  {
+   "name": "gypsum cove (perimeter raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -15
+    ],
+    [
+     40,
+     -15
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     -8
+    ],
+    [
+     1.2,
+     -8
+    ],
+    [
+     1.2,
+     -4
+    ],
+    [
+     0,
+     -4
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "typical raft with cove; drop 15 cm, lip 4 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size and where the door is",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "the 4th wall (behind the camera) and the fridge position when not visible",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "out of frame"
+  },
+  {
+   "value": "appliance models and sizes",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  },
+  {
+   "value": "worktop and front materials (real product)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "services: sink drain, gas/electric hob, extraction route",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  }
+ ],
+ "to_raise_accuracy": [
+  "kitchen plan with dimensions, door and window",
+  "ceiling height and beams",
+  "chosen appliances (fridge, oven, hob, hood)",
+  "front / worktop samples"
+ ]
+}

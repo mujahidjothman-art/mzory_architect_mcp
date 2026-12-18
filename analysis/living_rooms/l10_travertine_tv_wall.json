@@ -1,0 +1,549 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "living_rooms",
+  "id": "l10_travertine_tv_wall",
+  "file": "design_refs/living_rooms/l10_travertine_tv_wall.png",
+  "size_px": [
+   1284,
+   2778
+  ],
+  "source": "Facebook Reels screenshot (user supplied), labelled AI content",
+  "space_type": "TV wall (living / bedroom)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "sofa seat height as reference",
+  "reference": {
+   "value": {
+    "element": "sofa seat height",
+    "assumed_mm": 450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seat top above the floor line"
+  },
+  "warning": "one reference only: sizes ±15-20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 5000,
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "TV ≈65 in"
+  },
+  "width_mm": {
+   "value": 4500,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "TV ≈65 in"
+  },
+  "ceiling_height_mm": {
+   "value": 3000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to the sofa / wall panels"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "contemporary warm luxe TV wall (travertine + walnut)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "overall character"
+  },
+  "style_key": "contemporary_walnut_luxe",
+  "concept": {
+   "value": "a rounded travertine slab floats in front of a full-height travertine panel; walnut slats, lit walnut shelves and a floating walnut console with brass strip",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "composition"
+  },
+  "why_it_works": [
+   {
+    "value": "layering of planes with backlight",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "travertine + walnut + brass palette",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "floating console reads light",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "travertine",
+   "hex_sampled": "#DDD1BF",
+   "hex_material": "#E6DBC9",
+   "share_pct": 50,
+   "material": "vein-cut travertine",
+   "finish": "honed",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "panels"
+  },
+  {
+   "role": "secondary",
+   "name": "walnut",
+   "hex_sampled": "#493629",
+   "hex_material": "#5E4430",
+   "share_pct": 30,
+   "material": "walnut veneer/slats",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "slats, console"
+  },
+  {
+   "role": "secondary",
+   "name": "cream walls / marble floor",
+   "hex_sampled": "#C5B5A0",
+   "hex_material": "#EAE3D8",
+   "share_pct": 15,
+   "material": "paint, polished marble",
+   "finish": "matt / polished",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "walls"
+  },
+  {
+   "role": "accent",
+   "name": "brass",
+   "hex_sampled": "#A99986",
+   "hex_material": "#B08D57",
+   "share_pct": 5,
+   "material": "brushed brass strip",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "console edge"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1284,
+   2778
+  ],
+  "colours": [
+   {
+    "hex": "#C5B5A0",
+    "share_pct": 14.4,
+    "luminance": 183
+   },
+   {
+    "hex": "#A99986",
+    "share_pct": 13.6,
+    "luminance": 155
+   },
+   {
+    "hex": "#23221F",
+    "share_pct": 13.6,
+    "luminance": 34
+   },
+   {
+    "hex": "#B9A690",
+    "share_pct": 13.1,
+    "luminance": 168
+   },
+   {
+    "hex": "#6B5949",
+    "share_pct": 12.3,
+    "luminance": 92
+   },
+   {
+    "hex": "#957F69",
+    "share_pct": 11.2,
+    "luminance": 130
+   },
+   {
+    "hex": "#493629",
+    "share_pct": 11.0,
+    "luminance": 57
+   },
+   {
+    "hex": "#DDD1BF",
+    "share_pct": 10.8,
+    "luminance": 210
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [],
+ "furniture": [
+  {
+   "id": "tv_console",
+   "type": "floating TV console",
+   "count": 1,
+   "style": "rounded ends, brass strip",
+   "dims_mm": {
+    "value": {
+     "w": 3600,
+     "d": 450,
+     "h": 350,
+     "height_above_floor": 300
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "TV 65 in ≈1.45 m wide"
+   },
+   "details": {
+    "value": "4 drawers, LED under",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "walnut veneer, brass",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "shelving",
+   "type": "lit shelving column",
+   "count": 1,
+   "style": "walnut box with bronze shelves",
+   "dims_mm": {
+    "value": {
+     "w": 450,
+     "d": 300,
+     "h": 2400
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "LED under each shelf",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "walnut",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "wall panelling",
+    "frame": {
+     "value": "travertine 20 mm on plywood carcass; walnut slats 20×40 on black backing; French cleats or battens; 8-10 mm shadow joints",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "joints visible"
+    },
+    "sequence": [
+     "battens",
+     "cleats",
+     "panels",
+     "LED channels",
+     "edging"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "TV wall opposite the sofa",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "plan reading of the image"
+  },
+  "zones": [
+   {
+    "value": "TV / lounge",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   }
+  ],
+  "circulation": {
+   "value": "-",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "free floor in the image"
+  },
+  "clearances_mm": {
+   "sofa_to_coffee_table": {
+    "value": null,
+    "tag": "assumed",
+    "confidence": 0,
+    "source": "not applicable to this layout"
+   },
+   "across_seating": {
+    "value": null,
+    "tag": "assumed",
+    "confidence": 0,
+    "source": "not applicable to this layout"
+   },
+   "neufert_check": "Neufert: sofa-to-coffee-table 400-450 mm (reach); walkways 600-900 mm; conversation distance ≤ 3.0-3.5 m; TV viewing distance ≈ 1.5-2.5 × screen diagonal"
+  },
+  "doors_windows": {
+   "value": "curtain on the right",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "visible openings"
+  }
+ },
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "cove + ring pendant",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "task": [
+    {
+     "value": "-",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "accent": [
+    {
+     "value": "backlight behind the floating slab, shelf LED, console under-light",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "-",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "3000",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm glow of the sources"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 5000,
+    "W_mm": 4500,
+    "H_mm": 3000,
+    "room_type": "living",
+    "work_plane_mm": 750,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 150.0,
+   "room_index_K": 1.053,
+   "UF": 0.467,
+   "required_lm": 9034,
+   "fixtures": 12,
+   "grid": "3 x 4",
+   "spacing_mm": [
+    1250,
+    1500
+   ],
+   "achieved_lux": 179.3,
+   "power_density_w_m2": 4.8,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": "curved cove ceiling",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "steps and glow lines"
+   }
+  ],
+  "details": [
+   {
+    "value": "cove",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   },
+   {
+    "value": "downlights",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "edges"
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": []
+ },
+ "profiles": [
+  {
+   "name": "gypsum cove (raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -20
+    ],
+    [
+     50,
+     -20
+    ],
+    [
+     50,
+     0
+    ],
+    [
+     48,
+     0
+    ],
+    [
+     48,
+     -10
+    ],
+    [
+     1.2,
+     -10
+    ],
+    [
+     1.2,
+     -5
+    ],
+    [
+     0,
+     -5
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "drop ≈20 cm with lit cove"
+  },
+  {
+   "name": "reed / flute (one module)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "back of the board",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1.8
+    ],
+    [
+     0.2,
+     2.55
+    ],
+    [
+     0.75,
+     3.1
+    ],
+    [
+     1.5,
+     3.3
+    ],
+    [
+     2.25,
+     3.1
+    ],
+    [
+     2.8,
+     2.55
+    ],
+    [
+     3.0,
+     1.8
+    ],
+    [
+     3.0,
+     0
+    ]
+   ],
+   "path": "vertical, floor to ceiling; repeat every 3.0 cm",
+   "evidence": "convex reeds ≈3 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size (all sizes from one furniture reference)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no door/tile visible"
+  },
+  {
+   "value": "entrance and window positions outside the frame",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "floor under the rug, HVAC grilles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "real fabrics, veneers and stone",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "light fittings' models, lumens and beam angles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  }
+ ],
+ "to_raise_accuracy": [
+  "room plan with dimensions, door and windows",
+  "clear ceiling height and beams",
+  "chosen furniture sizes/models",
+  "material samples"
+ ]
+}

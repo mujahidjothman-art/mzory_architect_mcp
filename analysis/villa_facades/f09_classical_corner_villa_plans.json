@@ -1,0 +1,813 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f09_classical_corner_villa_plans",
+  "file": "design_refs/villa_facades/f09_classical_corner_villa_plans.jpg",
+  "size_px": [
+   900,
+   1200
+  ],
+  "source": "Alpha Architects poster (user supplied); render",
+  "space_type": "classical corner villa + furnished GF/FF plans"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "gate and door",
+  "reference": {
+   "value": {
+    "element": "entrance gate height",
+    "assumed_mm": 2400
+   },
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "ornate gate between piers"
+  },
+  "warning": "the plans have no dimensions: room sizes only from furniture (sofa 2.2 m)"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "ornate neoclassical (rococo onlays) - Gulf luxury",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "arched openings with onlays, pilasters, ornate gates"
+  },
+  "style_key": "neoclassical_ornate_gulf",
+  "concept": {
+   "value": "white corner villa with repeated tall arched bays, gilded onlays above the arches and lavish wrought-iron",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "rhythm of identical arched bays wrapping the corner",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "ornament concentrated at arch heads and gates (hierarchy)",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "warm cove light under cornices outlines the stepped parapets",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "white GRC / stone",
+   "hex_sampled": "#D0CCC8",
+   "hex_material": "#F2EEE8",
+   "share_pct": 75,
+   "material": "GRC / limestone",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "walls"
+  },
+  {
+   "role": "secondary",
+   "name": "black & gold ironwork",
+   "hex_sampled": "#393227",
+   "hex_material": "#1E1A16",
+   "share_pct": 10,
+   "material": "wrought iron with gilt details",
+   "finish": "satin / gilt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "gates, balconies"
+  },
+  {
+   "role": "accent",
+   "name": "gilt onlays",
+   "hex_sampled": "#A1A3A9",
+   "hex_material": "#B8964E",
+   "share_pct": 5,
+   "material": "gilded GRC/PU onlays",
+   "finish": "gilt",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "onlays above arches"
+  },
+  {
+   "role": "accent",
+   "name": "dusk sky reflection / hedges",
+   "hex_sampled": "#567091",
+   "hex_material": null,
+   "share_pct": 10,
+   "material": "glass, boxwood",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "sky"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   900,
+   1200
+  ],
+  "colours": [
+   {
+    "hex": "#849DBA",
+    "share_pct": 22.9,
+    "luminance": 154
+   },
+   {
+    "hex": "#5F81A9",
+    "share_pct": 15.9,
+    "luminance": 125
+   },
+   {
+    "hex": "#B1B6BD",
+    "share_pct": 12.7,
+    "luminance": 181
+   },
+   {
+    "hex": "#D0CCC8",
+    "share_pct": 12.3,
+    "luminance": 205
+   },
+   {
+    "hex": "#567091",
+    "share_pct": 12.1,
+    "luminance": 109
+   },
+   {
+    "hex": "#393227",
+    "share_pct": 10.6,
+    "luminance": 51
+   },
+   {
+    "hex": "#A1A3A9",
+    "share_pct": 8.2,
+    "luminance": 163
+   },
+   {
+    "hex": "#828D9C",
+    "share_pct": 5.3,
+    "luminance": 140
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "ornament",
+    "material": "PU/GRC rococo onlays, fluted pilasters, carved frieze panels"
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "visible"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "GRC/stone cladding; PU onlays gilded; wrought-iron",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "plans: GF = formal majlis with central table & symmetric seating, guest bedroom, kitchen, stair+lift core, living/dining along the front; FF = 3 bedrooms with baths, family lounge",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "furnished plans"
+  },
+  "zones": [
+   {
+    "value": "guests (majlis, front living) separated from family (FF) by the central stair core",
+    "tag": "inferred",
+    "confidence": 0.6,
+    "evidence": "plan reading"
+   }
+  ],
+  "circulation": {
+   "value": "central hall with stair and lift; entrances on two streets",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "plan"
+  },
+  "clearances_mm": null,
+  "doors_windows": {
+   "value": "door swings drawn; most furniture clear of them",
+   "tag": "visible",
+   "confidence": 0.6,
+   "evidence": "plan"
+  }
+ },
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "2 storeys; arched bays separated by pilasters; projecting curved balconies; stepped parapets",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "each facade symmetric about its entrance gate",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 2,
+   "tag": "visible",
+   "confidence": 0.95,
+   "evidence": "visible"
+  },
+  "storey_height_mm": {
+   "value": 4000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "tall arches"
+  },
+  "proportions": {
+   "value": "arched bays ≈1:2.5",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "measured"
+  },
+  "openings": {
+   "value": "tall arched windows/doors with ornate grilles; curved balconies",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "massing": {
+   "value": "corner block with projecting bays and fluted panel at the corner",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": {
+   "value": {
+    "type": "fluted pilasters with Corinthian-like capitals",
+    "D_mm": 400
+   },
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "flutes and leafy capitals"
+  },
+  "ornament": [
+   {
+    "value": "rococo onlays over arches (see skill rococo-onlays), keystones, cornices with cove light, balusters/iron",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "main cornice (module 200)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "corinthian_cornice",
+   "module_mm": 200,
+   "height_cm": 40.0,
+   "projection_cm": 42.2,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.02,
+     0.33
+    ],
+    [
+     0.09,
+     0.65
+    ],
+    [
+     0.21,
+     0.94
+    ],
+    [
+     0.36,
+     1.2
+    ],
+    [
+     0.55,
+     1.41
+    ],
+    [
+     0.76,
+     1.57
+    ],
+    [
+     0.99,
+     1.67
+    ],
+    [
+     1.24,
+     1.7
+    ],
+    [
+     1.48,
+     1.73
+    ],
+    [
+     1.71,
+     1.83
+    ],
+    [
+     1.92,
+     1.99
+    ],
+    [
+     2.11,
+     2.2
+    ],
+    [
+     2.26,
+     2.46
+    ],
+    [
+     2.38,
+     2.75
+    ],
+    [
+     2.45,
+     3.07
+    ],
+    [
+     2.47,
+     3.4
+    ],
+    [
+     6.59,
+     3.4
+    ],
+    [
+     6.59,
+     10.0
+    ],
+    [
+     7.62,
+     10.0
+    ],
+    [
+     7.62,
+     11.0
+    ],
+    [
+     8.42,
+     11.07
+    ],
+    [
+     9.2,
+     11.26
+    ],
+    [
+     9.91,
+     11.57
+    ],
+    [
+     10.53,
+     12.0
+    ],
+    [
+     11.05,
+     12.51
+    ],
+    [
+     11.43,
+     13.1
+    ],
+    [
+     11.66,
+     13.74
+    ],
+    [
+     11.74,
+     14.4
+    ],
+    [
+     22.04,
+     14.4
+    ],
+    [
+     22.04,
+     23.4
+    ],
+    [
+     22.05,
+     23.56
+    ],
+    [
+     22.09,
+     23.71
+    ],
+    [
+     22.14,
+     23.84
+    ],
+    [
+     22.22,
+     23.97
+    ],
+    [
+     22.31,
+     24.07
+    ],
+    [
+     22.42,
+     24.14
+    ],
+    [
+     22.54,
+     24.18
+    ],
+    [
+     22.66,
+     24.2
+    ],
+    [
+     22.78,
+     24.21
+    ],
+    [
+     22.89,
+     24.26
+    ],
+    [
+     23.0,
+     24.34
+    ],
+    [
+     23.09,
+     24.43
+    ],
+    [
+     23.17,
+     24.56
+    ],
+    [
+     23.23,
+     24.69
+    ],
+    [
+     23.26,
+     24.84
+    ],
+    [
+     23.27,
+     25.0
+    ],
+    [
+     31.18,
+     25.0
+    ],
+    [
+     31.18,
+     25.36
+    ],
+    [
+     31.8,
+     25.36
+    ],
+    [
+     31.8,
+     25.0
+    ],
+    [
+     32.54,
+     25.0
+    ],
+    [
+     32.54,
+     31.6
+    ],
+    [
+     33.37,
+     31.6
+    ],
+    [
+     33.37,
+     32.6
+    ],
+    [
+     34.17,
+     32.65
+    ],
+    [
+     34.94,
+     32.81
+    ],
+    [
+     35.65,
+     33.07
+    ],
+    [
+     36.28,
+     33.42
+    ],
+    [
+     36.79,
+     33.84
+    ],
+    [
+     37.17,
+     34.33
+    ],
+    [
+     37.41,
+     34.85
+    ],
+    [
+     37.48,
+     35.4
+    ],
+    [
+     37.56,
+     35.95
+    ],
+    [
+     37.8,
+     36.47
+    ],
+    [
+     38.18,
+     36.96
+    ],
+    [
+     38.69,
+     37.38
+    ],
+    [
+     39.32,
+     37.73
+    ],
+    [
+     40.03,
+     37.99
+    ],
+    [
+     40.8,
+     38.15
+    ],
+    [
+     41.6,
+     38.2
+    ],
+    [
+     42.22,
+     38.2
+    ],
+    [
+     42.22,
+     40.0
+    ],
+    [
+     0.0,
+     40.0
+    ]
+   ],
+   "path": "stepped parapets",
+   "evidence": "deep multi-member cornice"
+  },
+  {
+   "name": "arch archivolt",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "three_fascia_architrave",
+   "module_mm": 100,
+   "height_cm": 15.0,
+   "projection_cm": 4.5,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.56,
+     0.0
+    ],
+    [
+     0.56,
+     3.0
+    ],
+    [
+     1.24,
+     3.0
+    ],
+    [
+     1.24,
+     6.8
+    ],
+    [
+     2.02,
+     6.8
+    ],
+    [
+     2.02,
+     11.5
+    ],
+    [
+     2.04,
+     11.65
+    ],
+    [
+     2.08,
+     11.79
+    ],
+    [
+     2.16,
+     11.92
+    ],
+    [
+     2.26,
+     12.03
+    ],
+    [
+     2.38,
+     12.12
+    ],
+    [
+     2.51,
+     12.19
+    ],
+    [
+     2.66,
+     12.24
+    ],
+    [
+     2.81,
+     12.25
+    ],
+    [
+     2.97,
+     12.26
+    ],
+    [
+     3.11,
+     12.31
+    ],
+    [
+     3.25,
+     12.38
+    ],
+    [
+     3.37,
+     12.47
+    ],
+    [
+     3.47,
+     12.58
+    ],
+    [
+     3.54,
+     12.71
+    ],
+    [
+     3.58,
+     12.85
+    ],
+    [
+     3.6,
+     13.0
+    ],
+    [
+     4.5,
+     13.0
+    ],
+    [
+     4.5,
+     15.0
+    ],
+    [
+     0.0,
+     15.0
+    ]
+   ],
+   "path": "around each arch",
+   "evidence": "stepped frame"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "ornate double gates between lit piers on both streets",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "white piers with lanterns, low wall, ornate black-gold gates",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "landscape": {
+   "value": "clipped hedges",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "cove under cornices, pier lanterns, interior glow",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "exact moulding profiles (cornices drawn from proportion, not measured)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "resolution"
+  },
+  {
+   "value": "plan dimensions and wall thicknesses",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no dimension lines"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations",
+  "the DWG of these plans (import_dxf_plan can read it directly)"
+ ]
+}

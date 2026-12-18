@@ -1,0 +1,84 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "neoclassical_ornate_gulf",
+ "names": [
+  "ornate neoclassical (rococo onlays) - Gulf luxury"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f09_classical_corner_villa_plans"
+  }
+ ],
+ "concepts": [
+  "white corner villa with repeated tall arched bays, gilded onlays above the arches and lavish wrought-iron"
+ ],
+ "why_it_works": [
+  "ornament concentrated at arch heads and gates (hierarchy)",
+  "rhythm of identical arched bays wrapping the corner",
+  "warm cove light under cornices outlines the stepped parapets"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "white GRC / stone",
+    "hex_material": "#F2EEE8",
+    "hex_sampled": "#D0CCC8",
+    "share_pct": 75,
+    "material": "GRC / limestone",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "black & gold ironwork",
+    "hex_material": "#1E1A16",
+    "hex_sampled": "#393227",
+    "share_pct": 10,
+    "material": "wrought iron with gilt details",
+    "finish": "satin / gilt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "gilt onlays",
+    "hex_material": "#B8964E",
+    "hex_sampled": "#A1A3A9",
+    "share_pct": 5,
+    "material": "gilded GRC/PU onlays",
+    "finish": "gilt"
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "dusk sky reflection / hedges",
+    "hex_material": null,
+    "hex_sampled": "#567091",
+    "share_pct": 10,
+    "material": "glass, boxwood",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "corinthian_cornice": 1,
+  "three_fascia_architrave": 1
+ },
+ "materials": [
+  "GRC / limestone",
+  "gilded GRC/PU onlays",
+  "glass, boxwood",
+  "wrought iron with gilt details"
+ ]
+}

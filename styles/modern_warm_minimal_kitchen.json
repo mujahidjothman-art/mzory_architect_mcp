@@ -1,0 +1,154 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_warm_minimal_kitchen",
+ "names": [
+  "modern warm gloss kitchen",
+  "modern warm minimal kitchen (beige + black glass)"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k01_u_beige_glass_cabinets"
+  },
+  {
+   "project": "kitchens",
+   "id": "k09_beige_gloss_l_island"
+  }
+ ],
+ "concepts": [
+  "calm beige box where lit fluted-glass cabinets in black frames become the jewellery",
+  "beige gloss handleless L with an island; light everywhere: cove, plinth, shelves, glass pendants"
+ ],
+ "why_it_works": [
+  "black frames repeat on window, hood and cabinets",
+  "black pendant caps and stools legs punctuate",
+  "light layers give depth",
+  "monochrome beige feels large",
+  "symmetry of the back wall around the hood",
+  "warm LED inside glass cabinets and under wall units adds depth"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "beige matt fronts",
+    "hex_material": "#D9CBBE",
+    "hex_sampled": "#B29F8F",
+    "share_pct": 60,
+    "material": "matt lacquered MDF / super-matt laminate",
+    "finish": "matt"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "beige gloss fronts",
+    "hex_material": "#D9CBBE",
+    "hex_sampled": "#C6A185",
+    "share_pct": 60,
+    "material": "high-gloss lacquer",
+    "finish": "gloss"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "black frames & hood",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#271D14",
+    "share_pct": 15,
+    "material": "black aluminium frames, black glass",
+    "finish": "matt"
+   },
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "beige marble backsplash / worktop",
+    "hex_material": "#E6DCD0",
+    "hex_sampled": "#C6B3A1",
+    "share_pct": 20,
+    "material": "marble or porcelain slab",
+    "finish": "polished"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "white quartz",
+    "hex_material": "#F0EDE8",
+    "hex_sampled": "#F1CDA0",
+    "share_pct": 20,
+    "material": "quartz",
+    "finish": "polished"
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "polished porcelain floor",
+    "hex_material": "#E4DDD3",
+    "hex_sampled": "#DAB08E",
+    "share_pct": 15,
+    "material": "600×1200 porcelain",
+    "finish": "polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k01_u_beige_glass_cabinets",
+    "name": "warm LED / bronze",
+    "hex_material": null,
+    "hex_sampled": "#AC937D",
+    "share_pct": 5,
+    "material": "2700-3000 K LED",
+    "finish": null
+   },
+   {
+    "image": "k09_beige_gloss_l_island",
+    "name": "black & jute",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#654A2F",
+    "share_pct": 5,
+    "material": "black metal, jute runner",
+    "finish": "matt"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 2,
+  "layers_used": {
+   "general": 2,
+   "task": 2,
+   "accent": 2,
+   "decorative": 2
+  },
+  "cct_k": {
+   "3000": 1,
+   "2700": 1
+  },
+  "target_lux": {
+   "300.0": 2
+  },
+  "power_density_w_m2": {
+   "min": 8.18,
+   "median": 8.465,
+   "max": 8.75,
+   "n": 2
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.91,
+   "median": 0.94,
+   "max": 0.97,
+   "n": 2
+  }
+ },
+ "furniture_types": [
+  "counter stools"
+ ],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 2
+ },
+ "materials": [
+  "2700-3000 K LED",
+  "600×1200 porcelain",
+  "black aluminium frames, black glass",
+  "black metal, jute runner",
+  "high-gloss lacquer",
+  "marble or porcelain slab",
+  "matt lacquered MDF / super-matt laminate",
+  "quartz"
+ ]
+}

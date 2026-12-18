@@ -1,0 +1,558 @@
+{
+ "schema": "mzory.design_dna/0.1-draft",
+ "project": "villa_facades",
+ "images": [
+  "f01_modern_wood_cladding",
+  "f02_modern_curved_concrete",
+  "f03_modern_travertine_light_slits",
+  "f04_modern_black_stone_wood",
+  "f05_classical_hip_roof_gate",
+  "f06_neoclassical_tall_arch",
+  "f07_classical_portico_hip_roof",
+  "f08_classical_beige_carport",
+  "f09_classical_corner_villa_plans",
+  "f10_neoclassical_hip_arch_video"
+ ],
+ "styles": {
+  "modern_stone_wood": 1,
+  "modern_organic_curves": 1,
+  "modern_travertine_monolith": 1,
+  "modern_black_frame": 1,
+  "neoclassical_hip_roof": 1,
+  "modern_neoclassical": 2,
+  "neoclassical_portico": 1,
+  "neoclassical_beige_stone": 1,
+  "neoclassical_ornate_gulf": 1
+ },
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "white limestone panels",
+    "hex_material": "#ECE6DE",
+    "hex_sampled": "#E2D8D7",
+    "share_pct": 55,
+    "material": "limestone / porcelain facade panels in a grid",
+    "finish": "honed / matt"
+   },
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "warm grey micro-cement",
+    "hex_material": "#B9B4AC",
+    "hex_sampled": "#7E7E7E",
+    "share_pct": 60,
+    "material": "micro-cement / acrylic render over EPS radii",
+    "finish": "matt"
+   },
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "travertine",
+    "hex_material": "#E3D9CC",
+    "hex_sampled": "#D7CFC7",
+    "share_pct": 60,
+    "material": "honed travertine panels, large format",
+    "finish": "honed"
+   },
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "black fascia & frames",
+    "hex_material": "#1F1F1F",
+    "hex_sampled": "#24221F",
+    "share_pct": 35,
+    "material": "black aluminium fascia, black frames",
+    "finish": "matt"
+   },
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "white render",
+    "hex_material": "#F2EFEA",
+    "hex_sampled": "#CDCAC4",
+    "share_pct": 60,
+    "material": "smooth render / GRC",
+    "finish": "matt"
+   },
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "warm white render",
+    "hex_material": "#EFE8DF",
+    "hex_sampled": "#BCB0AA",
+    "share_pct": 65,
+    "material": "smooth render, GRC cornices",
+    "finish": "matt"
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "white stone / render",
+    "hex_material": "#F1EFEA",
+    "hex_sampled": "#B2B6B8",
+    "share_pct": 65,
+    "material": "smooth limestone-look render, GRC",
+    "finish": "matt"
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "beige limestone",
+    "hex_material": "#E6DCCB",
+    "hex_sampled": "#CCC0B3",
+    "share_pct": 75,
+    "material": "Jordanian/Egyptian limestone or beige GRC",
+    "finish": "honed"
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "white GRC / stone",
+    "hex_material": "#F2EEE8",
+    "hex_sampled": "#D0CCC8",
+    "share_pct": 75,
+    "material": "GRC / limestone",
+    "finish": "matt"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "cream render",
+    "hex_material": "#E9DFD0",
+    "hex_sampled": "#A99685",
+    "share_pct": 60,
+    "material": "render + GRC cornices",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "warm wood cladding",
+    "hex_material": "#9A6B4A",
+    "hex_sampled": "#877975",
+    "share_pct": 25,
+    "material": "composite wood (WPC) or thermo-wood boards",
+    "finish": "satin"
+   },
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "black aluminium / glass",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#130E0A",
+    "share_pct": 15,
+    "material": "powder-coated aluminium, tinted double glazing",
+    "finish": "matt / gloss glass"
+   },
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "black cladding & frames",
+    "hex_material": "#232323",
+    "hex_sampled": "#262016",
+    "share_pct": 25,
+    "material": "black aluminium panels, black frames",
+    "finish": "matt"
+   },
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "dark stacked stone / bronze",
+    "hex_material": "#4A423C",
+    "hex_sampled": "#413937",
+    "share_pct": 20,
+    "material": "split-face slate ledgestone, bronze frames",
+    "finish": "natural / satin"
+   },
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "warm timber soffit",
+    "hex_material": "#8B6A4F",
+    "hex_sampled": "#7B6657",
+    "share_pct": 10,
+    "material": "timber/wood-look soffit",
+    "finish": "satin"
+   },
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "cream ledgestone",
+    "hex_material": "#D9C9A8",
+    "hex_sampled": "#A6A6AA",
+    "share_pct": 25,
+    "material": "stacked ledgestone",
+    "finish": "natural"
+   },
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "light stucco",
+    "hex_material": "#E6E2DA",
+    "hex_sampled": "#E4E8F3",
+    "share_pct": 25,
+    "material": "acrylic render",
+    "finish": "matt"
+   },
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "slate grey roof tiles",
+    "hex_material": "#4A4F55",
+    "hex_sampled": "#4F554E",
+    "share_pct": 20,
+    "material": "concrete/clay tiles",
+    "finish": "matt"
+   },
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "black wrought iron",
+    "hex_material": "#2A2A2A",
+    "hex_sampled": "#333630",
+    "share_pct": 5,
+    "material": "wrought iron gates/windows",
+    "finish": "satin"
+   },
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "black metal",
+    "hex_material": "#222222",
+    "hex_sampled": "#292320",
+    "share_pct": 20,
+    "material": "black aluminium frames, railings, door",
+    "finish": "matt"
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "slate roof",
+    "hex_material": "#2F3440",
+    "hex_sampled": "#2B3D19",
+    "share_pct": 15,
+    "material": "natural slate",
+    "finish": "matt"
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "black steel windows & railings",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#1C2710",
+    "share_pct": 10,
+    "material": "black steel/aluminium",
+    "finish": "satin"
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "black ironwork & frames",
+    "hex_material": "#222222",
+    "hex_sampled": "#2B2714",
+    "share_pct": 10,
+    "material": "black aluminium frames, iron railings",
+    "finish": "satin"
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "black & gold ironwork",
+    "hex_material": "#1E1A16",
+    "hex_sampled": "#393227",
+    "share_pct": 10,
+    "material": "wrought iron with gilt details",
+    "finish": "satin / gilt"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "dark roof tiles",
+    "hex_material": "#2E2E30",
+    "hex_sampled": "#1D1812",
+    "share_pct": 15,
+    "material": "concrete tiles",
+    "finish": "matt"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "black frames & railings",
+    "hex_material": "#222222",
+    "hex_sampled": "#554536",
+    "share_pct": 15,
+    "material": "aluminium",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "name": "greenery & warm light",
+    "hex_material": null,
+    "hex_sampled": "#3C2F26",
+    "share_pct": 5,
+    "material": "planters, topiary, 2700 K LED",
+    "finish": null
+   },
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "warm interior & LED",
+    "hex_material": null,
+    "hex_sampled": "#605A51",
+    "share_pct": 10,
+    "material": "2700 K LED cove",
+    "finish": null
+   },
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "green landscape",
+    "hex_material": null,
+    "hex_sampled": "#353224",
+    "share_pct": 5,
+    "material": "agave, hedges, lawn",
+    "finish": null
+   },
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "2700 K light",
+    "hex_material": null,
+    "hex_sampled": "#958780",
+    "share_pct": 10,
+    "material": "LED slits, step lights",
+    "finish": null
+   },
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "cedar slats & door",
+    "hex_material": "#9C6B3C",
+    "hex_sampled": "#8A6A4A",
+    "share_pct": 15,
+    "material": "cedar / thermo-wood slats",
+    "finish": "oiled"
+   },
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "green topiary",
+    "hex_material": null,
+    "hex_sampled": "#60685F",
+    "share_pct": 15,
+    "material": "cloud-pruned trees, hedges",
+    "finish": null
+   },
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "timber deck & interiors",
+    "hex_material": "#8B6A4F",
+    "hex_sampled": "#987B68",
+    "share_pct": 10,
+    "material": "IPE/WPC deck",
+    "finish": "oiled"
+   },
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "name": "greenery",
+    "hex_material": null,
+    "hex_sampled": "#69584D",
+    "share_pct": 5,
+    "material": "potted plants",
+    "finish": null
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "warm interior light & brass lanterns",
+    "hex_material": null,
+    "hex_sampled": "#828886",
+    "share_pct": 10,
+    "material": "2700 K",
+    "finish": null
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "walnut door",
+    "hex_material": "#5A3E2B",
+    "hex_sampled": "#635C46",
+    "share_pct": 5,
+    "material": "solid walnut door",
+    "finish": "satin"
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "palms & planting",
+    "hex_material": null,
+    "hex_sampled": "#464223",
+    "share_pct": 10,
+    "material": "date palms, agave",
+    "finish": null
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "gilt onlays",
+    "hex_material": "#B8964E",
+    "hex_sampled": "#A1A3A9",
+    "share_pct": 5,
+    "material": "gilded GRC/PU onlays",
+    "finish": "gilt"
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "name": "dusk sky reflection / hedges",
+    "hex_material": null,
+    "hex_sampled": "#567091",
+    "share_pct": 10,
+    "material": "glass, boxwood",
+    "finish": null
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "name": "timber deck",
+    "hex_material": "#8B6A4F",
+    "hex_sampled": "#745D49",
+    "share_pct": 10,
+    "material": "WPC deck",
+    "finish": "satin"
+   }
+  ]
+ },
+ "frequent_words": {
+  "materials": [
+   "aluminium",
+   "black",
+   "render",
+   "frames",
+   "limestone",
+   "panels",
+   "smooth",
+   "iron",
+   "thermo-wood",
+   "acrylic",
+   "agave",
+   "hedges"
+  ],
+  "concepts": [
+   "white",
+   "arched",
+   "glass",
+   "body",
+   "stone",
+   "double-height",
+   "entrance",
+   "roof",
+   "heavy",
+   "stacked",
+   "portico",
+   "tiled"
+  ]
+ },
+ "room_mm": {
+  "length": null,
+  "width": null,
+  "ceiling_height": null
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture": {},
+ "kitchen": null,
+ "facade": {
+  "storeys": {
+   "3": 3,
+   "2": 7
+  },
+  "storey_height_mm": {
+   "min": 3200,
+   "median": 3600.0,
+   "max": 4000,
+   "n": 10
+  },
+  "symmetry": [
+   {
+    "image": "f01_modern_wood_cladding",
+    "value": "no overall symmetry; each volume is symmetric in itself"
+   },
+   {
+    "image": "f02_modern_curved_concrete",
+    "value": "asymmetric, balanced by the black tower"
+   },
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "value": "asymmetric; entrance off-centre"
+   },
+   {
+    "image": "f04_modern_black_stone_wood",
+    "value": "asymmetric, balanced"
+   },
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "value": "near-symmetric about the entrance axis"
+   },
+   {
+    "image": "f06_neoclassical_tall_arch",
+    "value": "asymmetric; balanced by the arch"
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "value": "perfectly symmetric"
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "value": "each bay symmetric; overall asymmetric"
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "value": "each facade symmetric about its entrance gate"
+   },
+   {
+    "image": "f10_neoclassical_hip_arch_video",
+    "value": "asymmetric"
+   }
+  ],
+  "orders": [
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "order": {
+     "type": "pilasters (Tuscan-like plain capitals)",
+     "D_mm": 400,
+     "ratio": "≈ 1:9"
+    }
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "order": {
+     "type": "Tuscan",
+     "D_mm": 450,
+     "height_mm": 3400,
+     "ratio": "≈ 1:7.5 (Vignola Tuscan 1:7)",
+     "base": "torus + plinth",
+     "capital": "echinus + square abacus"
+    }
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "order": {
+     "type": "fluted pilasters (simplified Corinthian/Composite capitals)",
+     "D_mm": 400
+    }
+   },
+   {
+    "image": "f09_classical_corner_villa_plans",
+    "order": {
+     "type": "fluted pilasters with Corinthian-like capitals",
+     "D_mm": 400
+    }
+   }
+  ]
+ },
+ "profiles": {
+  "parapet_coping": 2,
+  "modern_shadow_band": 2,
+  "rounded slab band edge (half section)": 1,
+  "light slit between blades (plan section)": 1,
+  "drip_sill": 1,
+  "neoclassical_stepped_cornice": 4,
+  "three_fascia_architrave": 3,
+  "tuscan_cornice": 1,
+  "attic_base": 1,
+  "corinthian_cornice": 2,
+  "pilaster fluting (one flute)": 1
+ },
+ "honesty": {
+  "note": "every number above comes from per-image values that carry their own tag (visible / inferred / assumed) and confidence; read them in the image analyses before using a value as fact"
+ },
+ "patterns": {
+  "tag": "inferred",
+  "note": "hand-written synthesis across the images of the project; numbers come from the analyses",
+  "items": [
+   "Two families: modern (f01-f04: stone / travertine panels + wood + black frames, flat roofs, deep soffits with downlights) and neoclassical (f05-f10).",
+   "Neoclassical as built in Iraq and the Gulf: white or cream render / limestone, stepped cornices ≈24-36 cm, arches (one double-height arched window as the signature in f06/f10), slim black frames and railings in the modern variants.",
+   "Roofs: hipped tiles (f05, f07, f10) or flat with parapets (f06, f08, f09).",
+   "Symmetry on the entrance axis with a portico or tall portal; ornament concentrated around the entrance and arch heads (pediment cartouche, rococo onlays, keystones).",
+   "Exterior lighting at 2700-3000 K: up/down sconces, step lights, cove under cornices, soffit downlights; lanterns on piers.",
+   "Landscape: palms / cypress / topiary, light paving with dark bands, lawn parterres; ornate iron gates between lit piers.",
+   "Two storeys in 7/10, storey height ≈3.6 m (median, inferred)."
+  ]
+ }
+}

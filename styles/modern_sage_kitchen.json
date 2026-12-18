@@ -1,0 +1,104 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_sage_kitchen",
+ "names": [
+  "modern sage & marble kitchen"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k02_sage_island_curved_shelves"
+  }
+ ],
+ "concepts": [
+  "sage green fronts and a fluted island with curved lit niches; black glass cabinets and marble splash frame the hood"
+ ],
+ "why_it_works": [
+  "sage + white marble + walnut is a soft, natural palette",
+  "symmetry around the hood with two lit glass cabinets",
+  "the curved island niches echo the globe pendants"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "sage green fronts",
+    "hex_material": "#8A9A80",
+    "hex_sampled": "#7F6B5A",
+    "share_pct": 45,
+    "material": "matt lacquer / Fenix",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "white marble",
+    "hex_material": "#ECE7E1",
+    "hex_sampled": "#C7B099",
+    "share_pct": 25,
+    "material": "Calacatta-type marble/quartz",
+    "finish": "polished"
+   },
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "walnut",
+    "hex_material": "#7A5636",
+    "hex_sampled": "#705237",
+    "share_pct": 15,
+    "material": "walnut veneer",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k02_sage_island_curved_shelves",
+    "name": "black glass & appliances",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#20170F",
+    "share_pct": 15,
+    "material": "black glass, black steel",
+    "finish": "gloss"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "2700-3000": 1
+  },
+  "target_lux": {
+   "300.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 8.04,
+   "median": 8.04,
+   "max": 8.04,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.89,
+   "median": 0.89,
+   "max": 0.89,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "globe pendants"
+ ],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 1
+ },
+ "materials": [
+  "Calacatta-type marble/quartz",
+  "black glass, black steel",
+  "matt lacquer / Fenix",
+  "walnut veneer"
+ ]
+}

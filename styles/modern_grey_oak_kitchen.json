@@ -1,0 +1,104 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_grey_oak_kitchen",
+ "names": [
+  "modern grey & oak kitchen"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k10_grey_oak_island"
+  }
+ ],
+ "concepts": [
+  "grey matt frame with a band of oak uppers and an oak waterfall on the island; 3 stools"
+ ],
+ "why_it_works": [
+  "grey + oak is calm and warm",
+  "oak band at eye level focuses the back wall",
+  "two clear globe pendants centre the island"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k10_grey_oak_island",
+    "name": "grey matt fronts",
+    "hex_material": "#8E8A86",
+    "hex_sampled": "#776252",
+    "share_pct": 50,
+    "material": "matt lacquer / laminate",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k10_grey_oak_island",
+    "name": "natural oak",
+    "hex_material": "#B08A64",
+    "hex_sampled": "#92735B",
+    "share_pct": 25,
+    "material": "oak veneer",
+    "finish": "satin"
+   },
+   {
+    "image": "k10_grey_oak_island",
+    "name": "white quartz / beige porcelain",
+    "hex_material": "#ECE8E2",
+    "hex_sampled": "#D4C1AE",
+    "share_pct": 20,
+    "material": "quartz, 600×1200 porcelain",
+    "finish": "polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k10_grey_oak_island",
+    "name": "stainless & glass",
+    "hex_material": "#A6A6A6",
+    "hex_sampled": "#433427",
+    "share_pct": 5,
+    "material": "stainless fridge, glass globes",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "2700-3000": 1
+  },
+  "target_lux": {
+   "300.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 8.04,
+   "median": 8.04,
+   "max": 8.04,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.89,
+   "median": 0.89,
+   "max": 0.89,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "counter stools"
+ ],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 1
+ },
+ "materials": [
+  "matt lacquer / laminate",
+  "oak veneer",
+  "quartz, 600×1200 porcelain",
+  "stainless fridge, glass globes"
+ ]
+}

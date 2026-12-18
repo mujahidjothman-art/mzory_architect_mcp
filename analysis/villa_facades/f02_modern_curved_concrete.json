@@ -1,0 +1,389 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f02_modern_curved_concrete",
+  "file": "design_refs/villa_facades/f02_modern_curved_concrete.jpg",
+  "size_px": [
+   736,
+   736
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "villa facade (2 storeys)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "entrance steps",
+  "reference": {
+   "value": {
+    "element": "step riser",
+    "assumed_mm": 170
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "4 steps at the entrance"
+  },
+  "warning": "no door handle or person: ±20 %"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "organic modernism (rounded slab bands)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "rounded corners, continuous bands, cove light"
+  },
+  "style_key": "modern_organic_curves",
+  "concept": {
+   "value": "two thick rounded concrete bands float over recessed glass, lit from their soffits",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "bands and recess"
+  },
+  "why_it_works": [
+   {
+    "value": "strong horizontals with soft radii feel calm and expensive",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "bands"
+   },
+   {
+    "value": "dark recessed glazing and black cladding make the light bands float",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "value contrast"
+   },
+   {
+    "value": "LED cove following the curves draws the form at dusk",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "glow lines"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "warm grey micro-cement",
+   "hex_sampled": "#7E7E7E",
+   "hex_material": "#B9B4AC",
+   "share_pct": 60,
+   "material": "micro-cement / acrylic render over EPS radii",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "band surfaces"
+  },
+  {
+   "role": "secondary",
+   "name": "black cladding & frames",
+   "hex_sampled": "#262016",
+   "hex_material": "#232323",
+   "share_pct": 25,
+   "material": "black aluminium panels, black frames",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "vertical panels"
+  },
+  {
+   "role": "accent",
+   "name": "warm interior & LED",
+   "hex_sampled": "#605A51",
+   "hex_material": null,
+   "share_pct": 10,
+   "material": "2700 K LED cove",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "glow"
+  },
+  {
+   "role": "accent",
+   "name": "green landscape",
+   "hex_sampled": "#353224",
+   "hex_material": null,
+   "share_pct": 5,
+   "material": "agave, hedges, lawn",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "planting"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   736,
+   736
+  ],
+  "colours": [
+   {
+    "hex": "#7E7E7E",
+    "share_pct": 17.0,
+    "luminance": 126
+   },
+   {
+    "hex": "#C0C7CC",
+    "share_pct": 14.7,
+    "luminance": 198
+   },
+   {
+    "hex": "#262016",
+    "share_pct": 13.9,
+    "luminance": 33
+   },
+   {
+    "hex": "#353224",
+    "share_pct": 13.0,
+    "luminance": 50
+   },
+   {
+    "hex": "#0F0E0A",
+    "share_pct": 11.8,
+    "luminance": 14
+   },
+   {
+    "hex": "#DEDDDB",
+    "share_pct": 10.9,
+    "luminance": 221
+   },
+   {
+    "hex": "#96928F",
+    "share_pct": 10.0,
+    "luminance": 147
+   },
+   {
+    "hex": "#605A51",
+    "share_pct": 8.8,
+    "luminance": 91
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "slab bands",
+    "material": "RC slabs with rounded GRC/EPS edges, micro-cement finish"
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seamless curves"
+  },
+  {
+   "value": {
+    "surface": "glazing",
+    "material": "black slim aluminium, full height"
+   },
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "micro-cement on mesh over EPS/GRC radiused edges",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "two stacked rounded frames, the upper one shorter, with a side tower in black",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "asymmetric, balanced by the black tower",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 2,
+   "tag": "visible",
+   "confidence": 0.9,
+   "evidence": "two bands"
+  },
+  "storey_height_mm": {
+   "value": 3600,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "≈21 risers per storey"
+  },
+  "proportions": {
+   "value": "band thickness ≈ 0.6-0.8 m; corner radius ≈ 0.8-1.2 m",
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "measured"
+  },
+  "openings": {
+   "value": "full-height glazing recessed ≈1.0 m behind the band edge",
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "shadow depth"
+  },
+  "massing": {
+   "value": "cantilevered upper band ≈1.5 m over the terrace",
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "overhang"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "none: form and light only",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "rounded slab band edge (half section)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the glazing line; x out, y up",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     70
+    ],
+    [
+     50,
+     70
+    ],
+    [
+     72,
+     66
+    ],
+    [
+     86,
+     55
+    ],
+    [
+     94,
+     35
+    ],
+    [
+     86,
+     15
+    ],
+    [
+     72,
+     4
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "path": "band perimeter",
+   "evidence": "band ≈70 cm thick with full rounded nose, cove LED recessed at (50,0)"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "wide stone steps on axis to the glass entrance",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "none visible",
+   "tag": "visible",
+   "confidence": 0.6,
+   "evidence": "open lawn"
+  },
+  "landscape": {
+   "value": "agave, cypress, clipped hedges, stone paving with grass joints",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "LED in the band soffits, warm interior light",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible fittings/glow"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations"
+ ]
+}

@@ -939,5 +939,53 @@
   "the clear ceiling height and the slab/beam depth",
   "photos of the real materials or the supplier's names",
   "the exact sofa models or their dimensions"
- ]
+ ],
+ "palette_sampled": {
+  "size_px": [
+   736,
+   917
+  ],
+  "colours": [
+   {
+    "hex": "#B2A89D",
+    "share_pct": 14.6,
+    "luminance": 169
+   },
+   {
+    "hex": "#7B6757",
+    "share_pct": 13.7,
+    "luminance": 106
+   },
+   {
+    "hex": "#8F7864",
+    "share_pct": 13.4,
+    "luminance": 123
+   },
+   {
+    "hex": "#2B1E16",
+    "share_pct": 13.2,
+    "luminance": 32
+   },
+   {
+    "hex": "#998879",
+    "share_pct": 12.6,
+    "luminance": 139
+   },
+   {
+    "hex": "#A79584",
+    "share_pct": 11.6,
+    "luminance": 152
+   },
+   {
+    "hex": "#CBC1B8",
+    "share_pct": 11.5,
+    "luminance": 194
+   },
+   {
+    "hex": "#584435",
+    "share_pct": 9.5,
+    "luminance": 71
+   }
+  ]
+ }
 }

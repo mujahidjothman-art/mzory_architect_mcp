@@ -1,0 +1,621 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "living_rooms",
+  "id": "l13_living_dining_rings",
+  "file": "design_refs/living_rooms/l13_living_dining_rings.jpg",
+  "size_px": [
+   736,
+   736
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "living + dining (open)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "sofa seat height as reference",
+  "reference": {
+   "value": {
+    "element": "sofa seat height",
+    "assumed_mm": 450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seat top above the floor line"
+  },
+  "warning": "one reference only: sizes ±15-20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 7500,
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "sofa + 6-seat dining"
+  },
+  "width_mm": {
+   "value": 5000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "sofa + 6-seat dining"
+  },
+  "ceiling_height_mm": {
+   "value": 3000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to the sofa / wall panels"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "modern contemporary (beige + black + walnut)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "overall character"
+  },
+  "style_key": "minimal_contemporary",
+  "concept": {
+   "value": "framed ceiling with linear slots, 3-ring pendant over the sofa zone, walnut-slat TV wall and a dark dining set with a linear pendant",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "composition"
+  },
+  "why_it_works": [
+   {
+    "value": "clear zoning by ceiling and pendants",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "black accents tie console, table, pendants",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "panel mouldings add a classic hint",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "beige",
+   "hex_sampled": "#B8A898",
+   "hex_material": "#E3DACD",
+   "share_pct": 60,
+   "material": "paint, porcelain 600×1200",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "room"
+  },
+  {
+   "role": "secondary",
+   "name": "walnut",
+   "hex_sampled": "#5A4736",
+   "hex_material": "#6A4A32",
+   "share_pct": 15,
+   "material": "walnut slats",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "TV wall"
+  },
+  {
+   "role": "secondary",
+   "name": "black",
+   "hex_sampled": "#2C2118",
+   "hex_material": "#1E1E1E",
+   "share_pct": 15,
+   "material": "black metal, dark lacquer",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "console, table"
+  },
+  {
+   "role": "accent",
+   "name": "art colours",
+   "hex_sampled": "#826D58",
+   "hex_material": null,
+   "share_pct": 10,
+   "material": "art",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.5,
+   "evidence": "paintings"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   736,
+   736
+  ],
+  "colours": [
+   {
+    "hex": "#947F6B",
+    "share_pct": 15.0,
+    "luminance": 130
+   },
+   {
+    "hex": "#B8A898",
+    "share_pct": 14.7,
+    "luminance": 170
+   },
+   {
+    "hex": "#AB9886",
+    "share_pct": 13.9,
+    "luminance": 155
+   },
+   {
+    "hex": "#5A4736",
+    "share_pct": 13.2,
+    "luminance": 74
+   },
+   {
+    "hex": "#A08C79",
+    "share_pct": 11.1,
+    "luminance": 143
+   },
+   {
+    "hex": "#CDC0B4",
+    "share_pct": 10.8,
+    "luminance": 194
+   },
+   {
+    "hex": "#2C2118",
+    "share_pct": 10.7,
+    "luminance": 35
+   },
+   {
+    "hex": "#826D58",
+    "share_pct": 10.6,
+    "luminance": 112
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [],
+ "furniture": [
+  {
+   "id": "sofa",
+   "type": "3-seat sofa",
+   "count": 1,
+   "style": "modern",
+   "dims_mm": {
+    "value": {
+     "w": 2400,
+     "d": 950,
+     "h": 800
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "-",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "beige fabric",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "coffee_table",
+   "type": "black rectangular table",
+   "count": 1,
+   "style": "frame table",
+   "dims_mm": {
+    "value": {
+     "w": 1200,
+     "d": 700,
+     "h": 400
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "-",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "black metal, dark top",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "dining",
+   "type": "dining table + 6 chairs",
+   "count": 1,
+   "style": "dark table, upholstered chairs",
+   "dims_mm": {
+    "value": {
+     "w": 1800,
+     "d": 900,
+     "h": 750
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "-",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "dark wood, fabric",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "sofas / armchairs",
+    "frame": {
+     "value": "kiln-dried beech/pine 25-30 mm + 18 mm birch plywood; curves in laminated plywood",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard upholstery practice"
+    },
+    "suspension": {
+     "value": "elastic webbing or no-sag springs at 100-120 mm",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "padding": {
+     "value": "seat HR foam 35-40 kg/m3 120-150 mm, back 25-30 kg/m3 + polyester wadding",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "joints": {
+     "value": "dowels + glue + corner blocks; staples for webbing",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "sequence": [
+     "frame",
+     "suspension",
+     "foam",
+     "wadding",
+     "cut & sew cover",
+     "upholster",
+     "base/legs",
+     "cushions"
+    ]
+   },
+   {
+    "piece": "wall panelling",
+    "frame": {
+     "value": "walnut slats, applied mouldings; French cleats or battens; 8-10 mm shadow joints",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "joints visible"
+    },
+    "sequence": [
+     "battens",
+     "cleats",
+     "panels",
+     "LED channels",
+     "edging"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "living zone + dining zone in one room",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "plan reading of the image"
+  },
+  "zones": [
+   {
+    "value": "lounge / TV",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   },
+   {
+    "value": "dining",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   }
+  ],
+  "circulation": {
+   "value": "between the zones",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "free floor in the image"
+  },
+  "clearances_mm": {
+   "sofa_to_coffee_table": {
+    "value": 450,
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "visible gap"
+   },
+   "across_seating": {
+    "value": null,
+    "tag": "assumed",
+    "confidence": 0,
+    "source": "not applicable to this layout"
+   },
+   "neufert_check": "Neufert: sofa-to-coffee-table 400-450 mm (reach); walkways 600-900 mm; conversation distance ≤ 3.0-3.5 m; TV viewing distance ≈ 1.5-2.5 × screen diagonal"
+  },
+  "doors_windows": {
+   "value": "curtains on the left",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "visible openings"
+  }
+ },
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "linear slots in the framed ceiling",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    },
+    {
+     "value": "cove",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "task": [
+    {
+     "value": "linear pendant over dining",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "accent": [
+    {
+     "value": "TV wall slats",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "3-ring LED pendant",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "3000",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm glow of the sources"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 7500,
+    "W_mm": 5000,
+    "H_mm": 3000,
+    "room_type": "living",
+    "work_plane_mm": 750,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 150.0,
+   "room_index_K": 1.333,
+   "UF": 0.513,
+   "required_lm": 13706,
+   "fixtures": 16,
+   "grid": "4 x 4",
+   "spacing_mm": [
+    1875,
+    1250
+   ],
+   "achieved_lux": 157.7,
+   "power_density_w_m2": 3.84,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": "framed raft with cove and linear slots",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "steps and glow lines"
+   }
+  ],
+  "details": [
+   {
+    "value": "linear slots",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   },
+   {
+    "value": "cove",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "edges"
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": []
+ },
+ "profiles": [
+  {
+   "name": "gypsum cove (raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -20
+    ],
+    [
+     50,
+     -20
+    ],
+    [
+     50,
+     0
+    ],
+    [
+     48,
+     0
+    ],
+    [
+     48,
+     -10
+    ],
+    [
+     1.2,
+     -10
+    ],
+    [
+     1.2,
+     -5
+    ],
+    [
+     0,
+     -5
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "drop ≈20 cm with lit cove"
+  },
+  {
+   "name": "recessed linear light slot",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "ceiling face; x across the slot, y up into the void",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1.25
+    ],
+    [
+     -1.5,
+     -1.25
+    ],
+    [
+     -1.5,
+     -8
+    ],
+    [
+     6.5,
+     -8
+    ],
+    [
+     6.5,
+     -1.25
+    ],
+    [
+     5,
+     -1.25
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "path": "straight runs in the ceiling",
+   "evidence": "black 50 mm slot, 80 mm deep (typical linear/magnetic profile)"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size (all sizes from one furniture reference)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no door/tile visible"
+  },
+  {
+   "value": "entrance and window positions outside the frame",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "floor under the rug, HVAC grilles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "real fabrics, veneers and stone",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "light fittings' models, lumens and beam angles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  }
+ ],
+ "to_raise_accuracy": [
+  "room plan with dimensions, door and windows",
+  "clear ceiling height and beams",
+  "chosen furniture sizes/models",
+  "material samples"
+ ]
+}

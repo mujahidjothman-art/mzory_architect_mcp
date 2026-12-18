@@ -1,0 +1,439 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f04_modern_black_stone_wood",
+  "file": "design_refs/villa_facades/f04_modern_black_stone_wood.jpg",
+  "size_px": [
+   1024,
+   1536
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "house facade (2 storeys, garage)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "garage door",
+  "reference": {
+   "value": {
+    "element": "single garage door",
+    "assumed_mm": {
+     "w": 2700,
+     "h": 2200
+    }
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "sectional door"
+  },
+  "warning": "frontal view; depth unknown"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "modern prairie / contemporary (black frame + stone + wood)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "flat overhanging roofs, black fascias, stone piers"
+  },
+  "style_key": "modern_black_frame",
+  "concept": {
+   "value": "deep black roof plates over a mix of glass, stacked stone and vertical wood slats",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "layers"
+  },
+  "why_it_works": [
+   {
+    "value": "deep overhangs create strong horizontal shadow lines",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "stone piers anchor the corners; wood slats warm the centre",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   },
+   {
+    "value": "big black-framed glazing reflects the sky",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "black fascia & frames",
+   "hex_sampled": "#24221F",
+   "hex_material": "#1F1F1F",
+   "share_pct": 35,
+   "material": "black aluminium fascia, black frames",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "roof edges"
+  },
+  {
+   "role": "secondary",
+   "name": "cream ledgestone",
+   "hex_sampled": "#A6A6AA",
+   "hex_material": "#D9C9A8",
+   "share_pct": 25,
+   "material": "stacked ledgestone",
+   "finish": "natural",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "piers"
+  },
+  {
+   "role": "secondary",
+   "name": "light stucco",
+   "hex_sampled": "#E4E8F3",
+   "hex_material": "#E6E2DA",
+   "share_pct": 25,
+   "material": "acrylic render",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.6,
+   "evidence": "garage wall"
+  },
+  {
+   "role": "accent",
+   "name": "cedar slats & door",
+   "hex_sampled": "#8A6A4A",
+   "hex_material": "#9C6B3C",
+   "share_pct": 15,
+   "material": "cedar / thermo-wood slats",
+   "finish": "oiled",
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "slat panel"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1024,
+   1536
+  ],
+  "colours": [
+   {
+    "hex": "#838589",
+    "share_pct": 14.9,
+    "luminance": 133
+   },
+   {
+    "hex": "#BDC7DA",
+    "share_pct": 14.6,
+    "luminance": 198
+   },
+   {
+    "hex": "#4B4C45",
+    "share_pct": 13.8,
+    "luminance": 75
+   },
+   {
+    "hex": "#8A99B2",
+    "share_pct": 13.6,
+    "luminance": 152
+   },
+   {
+    "hex": "#E4E8F3",
+    "share_pct": 12.2,
+    "luminance": 232
+   },
+   {
+    "hex": "#24221F",
+    "share_pct": 11.7,
+    "luminance": 34
+   },
+   {
+    "hex": "#6C747A",
+    "share_pct": 9.7,
+    "luminance": 115
+   },
+   {
+    "hex": "#A6A6AA",
+    "share_pct": 9.5,
+    "luminance": 166
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "fascia/soffit",
+    "material": "black ACP fascia, cedar soffit with downlights"
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "soffit grain"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "ledgestone veneer on render; ACP fascia on steel brackets; cedar slats on battens",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "two overlapping flat-roof volumes; garage left, entrance centre, glazed living right",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "asymmetric, balanced",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 2,
+   "tag": "visible",
+   "confidence": 0.95,
+   "evidence": "visible"
+  },
+  "storey_height_mm": {
+   "value": 3200,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "garage door 2.2 m"
+  },
+  "proportions": {
+   "value": "roof overhang ≈0.9-1.2 m; fascia ≈0.35 m",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to garage door"
+  },
+  "openings": {
+   "value": "large fixed + casement windows with transoms, sidelights at the door",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "massing": {
+   "value": "stepped roofs at two heights",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "slat screen, stone piers",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "black fascia with drip",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "drip_sill",
+   "module_mm": null,
+   "height_cm": 14.0,
+   "projection_cm": 18.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     16.24,
+     0.0
+    ],
+    [
+     16.24,
+     0.48
+    ],
+    [
+     17.04,
+     0.48
+    ],
+    [
+     17.04,
+     0.0
+    ],
+    [
+     18.0,
+     0.0
+    ],
+    [
+     18.0,
+     10.0
+    ],
+    [
+     0.0,
+     14.0
+    ]
+   ],
+   "path": "roof edges",
+   "evidence": "flat thick fascia"
+  },
+  {
+   "name": "parapet coping",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "parapet_coping",
+   "module_mm": null,
+   "height_cm": 12.0,
+   "projection_cm": 6.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.0,
+     2.0
+    ],
+    [
+     4.68,
+     2.0
+    ],
+    [
+     4.68,
+     2.36
+    ],
+    [
+     5.28,
+     2.36
+    ],
+    [
+     5.28,
+     2.0
+    ],
+    [
+     6.0,
+     2.0
+    ],
+    [
+     6.0,
+     8.0
+    ],
+    [
+     0.0,
+     12.0
+    ]
+   ],
+   "path": "chimney/parapets",
+   "evidence": "thin caps"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "wood pivot door with glass sidelights, 3 steps",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "none; open lawn",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "visible"
+  },
+  "landscape": {
+   "value": "grasses, boxwood, lawn, large-format paver drive with dark border",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "soffit downlights, up/down sconces, path bollards",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible fittings/glow"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations"
+ ]
+}

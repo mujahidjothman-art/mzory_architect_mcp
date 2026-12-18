@@ -1,0 +1,106 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "soft_modern_curved",
+ "names": [
+  "soft modern luxe (curved, two-tone)"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l03_curved_cream_grey_sofas"
+  }
+ ],
+ "concepts": [
+  "curved channel-tufted cream sofa and three swivel tub chairs with charcoal shells around fluted drum tables; double gold ring chandelier"
+ ],
+ "why_it_works": [
+  "LED-framed wall panel behind prints",
+  "curves everywhere (sofa, chairs, drums, rings)",
+  "two-tone cream/charcoal repeated on every seat"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "cream",
+    "hex_material": "#EDE6DC",
+    "hex_sampled": "#EBDCCE",
+    "share_pct": 55,
+    "material": "bouclé / velvet",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "charcoal grey",
+    "hex_material": "#4A4A4C",
+    "hex_sampled": "#422E20",
+    "share_pct": 25,
+    "material": "velvet shells",
+    "finish": "velvet"
+   },
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "dark wood slats / shelves",
+    "hex_material": "#4E3A2A",
+    "hex_sampled": "#67503D",
+    "share_pct": 10,
+    "material": "walnut veneer",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "gold",
+    "hex_material": "#B8964E",
+    "hex_sampled": "#D0AE94",
+    "share_pct": 10,
+    "material": "brushed gold metal",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "3000": 1
+  },
+  "target_lux": {
+   "150.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 3.93,
+   "median": 3.93,
+   "max": 3.93,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.44,
+   "median": 0.44,
+   "max": 0.44,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "curved sofa",
+  "double ring LED chandelier",
+  "fluted drum coffee tables",
+  "swivel tub chairs"
+ ],
+ "profiles": {
+  "gypsum cove (raft edge)": 1
+ },
+ "materials": [
+  "bouclé / velvet",
+  "brushed gold metal",
+  "velvet shells",
+  "walnut veneer"
+ ]
+}

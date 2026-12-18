@@ -1,0 +1,193 @@
+{
+ "schema": "mzory.design_dna/0.1-draft",
+ "project": "bedrooms",
+ "images": [
+  "b01_wave_stone_bedroom"
+ ],
+ "styles": {
+  "japandi_wabi_sabi": 1
+ },
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "cream slats & bedding",
+    "hex_material": "#ECE6DC",
+    "hex_sampled": "#C8BDAF",
+    "share_pct": 60,
+    "material": "painted MDF slats, linen bedding",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "stone wave",
+    "hex_material": "#D8D0C3",
+    "hex_sampled": "#9D9286",
+    "share_pct": 15,
+    "material": "sculpted plaster / GRG stone texture",
+    "finish": "rough"
+   },
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "dark oak floor & nightstands",
+    "hex_material": "#4A3A2E",
+    "hex_sampled": "#3E322A",
+    "share_pct": 20,
+    "material": "smoked oak planks, dark lacquer",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "olive green & warm light",
+    "hex_material": null,
+    "hex_sampled": "#635548",
+    "share_pct": 5,
+    "material": "olive trees, 2700 K",
+    "finish": null
+   }
+  ]
+ },
+ "frequent_words": {
+  "materials": [
+   "painted",
+   "slats",
+   "linen",
+   "bedding",
+   "sculpted",
+   "plaster",
+   "stone",
+   "texture",
+   "smoked",
+   "planks",
+   "dark",
+   "lacquer"
+  ],
+  "concepts": [
+   "floating",
+   "rough",
+   "stone",
+   "plaster",
+   "wave",
+   "crosses",
+   "fully",
+   "slatted",
+   "cream",
+   "wall",
+   "above",
+   "soft"
+  ]
+ },
+ "room_mm": {
+  "length": {
+   "min": 5000,
+   "median": 5000,
+   "max": 5000,
+   "n": 1
+  },
+  "width": {
+   "min": 4500,
+   "median": 4500,
+   "max": 4500,
+   "n": 1
+  },
+  "ceiling_height": {
+   "min": 3000,
+   "median": 3000,
+   "max": 3000,
+   "n": 1
+  }
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "2700": 1
+  },
+  "target_lux": {
+   "100.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 3.2,
+   "median": 3.2,
+   "max": 3.2,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.36,
+   "median": 0.36,
+   "max": 0.36,
+   "n": 1
+  }
+ },
+ "furniture": {
+  "upholstered bed": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "b01_wave_stone_bedroom",
+     "count": 1,
+     "dims_mm": {
+      "w": 1800,
+      "l": 2100,
+      "h": 1000
+     },
+     "style": "low, soft headboard"
+    }
+   ]
+  },
+  "nightstands": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "b01_wave_stone_bedroom",
+     "count": 2,
+     "dims_mm": {
+      "w": 600,
+      "d": 450,
+      "h": 550
+     },
+     "style": "rounded dark cabinets with open shelf + basket"
+    }
+   ]
+  },
+  "paper lanterns": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "b01_wave_stone_bedroom",
+     "count": 2,
+     "dims_mm": {
+      "d": 350,
+      "h": 600
+     },
+     "style": "two-tier lantern"
+    }
+   ]
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "profiles": {
+  "gypsum cove (raft edge)": 1,
+  "reed / flute (one module)": 1
+ },
+ "honesty": {
+  "note": "every number above comes from per-image values that carry their own tag (visible / inferred / assumed) and confidence; read them in the image analyses before using a value as fact"
+ },
+ "patterns": {
+  "tag": "inferred",
+  "note": "hand-written synthesis across the images of the project; numbers come from the analyses",
+  "items": [
+   "Only one reference: patterns are not reliable yet. Observed: slatted feature wall + one sculptural element, symmetric nightstands and pendants, warm dark floor, 2700 K. Add more bedroom images."
+  ]
+ }
+}
