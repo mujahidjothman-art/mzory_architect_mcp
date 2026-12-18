@@ -3,7 +3,7 @@
 module MzoryArchitect
   # Furniture placed by the Design DNA tools (MCP tool place_furniture).
   # LOD 1: a light, correctly sized stand-in with the recognisable parts (seat, back, arms, top, base ...).
-  # LOD 3: the detailed builder of the same type (sofa, armchair, bed ...) fitted to the same footprint.
+  # LOD 3 (default): the realistic piece of the same type (lifelike_furniture, or the joinery builders) in the same footprint.
   # Either way the piece is one top-level object on its standard tag, with an attribute dictionary "mzory"
   # (type, name, size, lod, style, reference image, tag and confidence), so later tools know what it is.
   module DnaFurniture
@@ -15,7 +15,6 @@ module MzoryArchitect
              %w[bed chair pouf rug floor_lamp plant chandelier pendant curtain mirror wall_art]).freeze
     TAGS = { 'rug' => :decor, 'plant' => :decor, 'curtain' => :decor, 'mirror' => :decor, 'wall_art' => :decor,
              'chandelier' => :lighting, 'pendant' => :lighting, 'floor_lamp' => :lighting }.freeze
-    BED_WIDTHS = { 'single' => 900, 'double' => 1400, 'queen' => 1600, 'king' => 1800, 'super_king' => 2000 }.freeze
 
     module_function
 
@@ -125,41 +124,38 @@ module MzoryArchitect
       end
     end
 
-    # [builder name, its params] of the detailed version with the same footprint, or nil.
-    # The builder works from the back centre (seats, beds, storage) or from the centre (tables, rugs).
+    # A plain colour on something upholstered becomes a cloth of that colour; library keys and model materials stay.
+    CLOTH = { 'sofa' => 'boucle', 'loveseat' => 'boucle', 'armchair' => 'velvet', 'chaise' => 'linen', 'chair' => 'velvet', 'pouf' => 'velvet',
+              'bed' => 'boucle', 'curtain' => 'linen', 'rug' => 'boucle', 'floor_lamp' => 'linen' }.freeze
+    ACCENT = Hash.new('base_material').merge('chair' => 'leg_material', 'wall_art' => 'leg_material', 'mirror' => 'metal', 'floor_lamp' => 'metal',
+                                             'chandelier' => 'metal', 'pendant' => 'metal').freeze
+
+    def cloth(type, mat, kind = CLOTH[type])
+      kind && mat =~ /\A#?([0-9a-fA-F]{6})\z/ ? "#{kind} ##{Regexp.last_match(1).upcase}" : mat
+    end
+
+    # [builder name, its params] of the realistic version with the same footprint (centre or back centre as origin).
     def detailed(type, w, d, h, shape, mat, accent, opts)
       o = (opts || {}).transform_keys(&:to_s)
       back = [0, -d / 2.0, 0]
       spec =
         case type
-        when 'sofa', 'loveseat'
-          n = w < 2000 ? 2 : 3
-          ['sofa', { 'origin' => back, 'type' => "#{n}_seat", 'seat_width' => (w - 360.0) / n, 'depth' => d,
-                     'back_height' => [h - 60, 600].max, 'fabric' => mat, 'pillow_fabric' => accent }]
-        when 'armchair'
-          ['armchair', { 'origin' => back, 'seat_width' => w - 300.0, 'depth' => d, 'back_height' => [h - 60, 600].max,
-                         'fabric' => mat, 'pillow_fabric' => accent }]
-        when 'coffee_table'
-          s = %w[round oval].include?(shape) ? shape : 'rect'
-          ['coffee_table', { 'shape' => s, 'size' => s == 'round' ? [w] : [w, d], 'height' => h, 'top_material' => mat,
-                             'base' => 'pedestal', 'base_material' => accent }]
-        when 'rug'
-          ['rug', { 'shape' => shape == 'round' ? 'round' : 'rect', 'size' => shape == 'round' ? [w] : [w, d], 'material' => mat,
-                    'border_material' => accent }]
-        when 'bed'
-          size = BED_WIDTHS.min_by { |_, bw| (bw + 160 - w).abs }[0]
-          ['bed', { 'origin' => back, 'size' => size, 'length' => [d - 160.0, 1900].max, 'headboard_height' => h, 'fabric' => mat,
-                    'throw_material' => accent, 'nightstands' => false }]
         when 'tv_unit'
           ['tv_unit', { 'origin' => back, 'width' => w, 'depth' => d, 'height' => 400, 'material' => mat, 'slat_material' => accent }]
         when 'wardrobe'
           ['wardrobe', { 'origin' => back, 'width' => w, 'height' => h, 'depth' => d - 30.0, 'material' => mat }]
-        when 'dining_table'
-          s = shape == 'round' ? 'round' : 'rect'
-          ['dining_set', { 'shape' => s, 'length' => w, 'width' => d, 'height' => h, 'top_material' => mat, 'leg_material' => mat,
-                           'chair_fabric' => accent }]
+        when 'bookshelf'
+          ['bookshelf', { 'origin' => back, 'width' => w, 'height' => h, 'depth' => d, 'material' => mat,
+                          'shelves' => (h / 380.0).round.clamp(1, 10) }]
+        when 'nightstand'
+          ['nightstand', { 'origin' => back, 'width' => [w, 300].max, 'depth' => [d, 250].max, 'height' => h, 'material' => mat, 'lamp' => false }]
+        else
+          soft = SEATS.include?(type) || type == 'bed'
+          key = soft || %w[plant rug pouf curtain].include?(type) ? 'accent_material' : ACCENT[type]
+          ['lifelike_furniture', { 'type' => type, 'size' => [w, d, h], 'shape' => shape, 'material' => cloth(type, mat),
+                                   key => soft ? cloth(type, accent, 'velvet') : accent }]
         end
-      spec && [spec[0], spec[1].merge(o)]
+      [spec[0], spec[1].merge(o)]
     end
 
     def definition(ctx, type, w, d, h, shape, mat, accent)
@@ -178,8 +174,8 @@ module MzoryArchitect
   builder('dna_furniture',
           category: 'furniture',
           description: 'One piece of furniture by its real size at a plan position, with "mzory" attributes (type, size, style, ' \
-                       'reference image): lod 1 = light stand-in component with the recognisable parts, lod 3 = the detailed ' \
-                       'builder of that type fitted to the same footprint. Position = CENTRE of the footprint, rotation 0 = ' \
+                       'reference image): lod 3 (default) = the realistic piece, lod 1 = light stand-in component for quick ' \
+                       'studies. Both keep the same footprint. Position = CENTRE of the footprint, rotation 0 = ' \
                        'the front looks toward +Y. Used by the MCP tool place_furniture.',
           params: {
             type: { type: :enum, values: DnaFurniture::TYPES, default: 'sofa' },
@@ -187,34 +183,40 @@ module MzoryArchitect
             rotation: { type: :number, default: 0, desc: 'deg, counter-clockwise; 0 = front toward +Y' },
             size: { type: :array, default: [2200, 950, 800], desc: '[width, depth, height] mm' },
             shape: { type: :enum, values: %w[rect round oval], default: 'rect' },
-            lod: { type: :integer, default: 1, min: 1, max: 3 },
+            lod: { type: :integer, default: 3, min: 1, max: 3, desc: '3 = realistic, 1 = quick box study' },
             name: { type: :string, default: '' },
             material: { type: :string, default: 'fabric_linen' },
             accent_material: { type: :string, default: 'fabric_velvet_green',
                                desc: 'seats: cushions; bed: throw; tables: base; rug: border; lamps: metal' },
+            attach: { type: :boolean, default: true, desc: 'fix it to what carries it: lamps to the ceiling above (the rods adapt), ' \
+                                                          'curtains, mirrors and pictures to the wall behind, the rest onto the floor or rug' },
             meta: { type: :object, default: {}, desc: 'style_key, source_image, tag, confidence ... stored in "mzory"' },
-            options: { type: :object, default: {}, desc: 'extra params for the detailed builder (lod 3)' }
+            options: { type: :object, default: {}, desc: 'extra params for the realistic builder (lod 3), e.g. channels, pillows, throw, seed' }
           }) do |p, ctx|
     k = DnaFurniture
     w, d, h = p[:size].map { |v| Float(v) }
     raise ArgumentError, 'dna_furniture.size must be [width, depth, height] > 0 in mm' unless h && [w, d, h].all?(&:positive?)
 
     type = p[:type]
+    position = p[:position]
+    if p[:attach]
+      position, h, remark = Support.settle(ctx.model, type, [w, d, h], position, p[:rotation])
+      ctx.warn(remark) if remark
+    end
     label = p[:name].strip.empty? ? type.tr('_', ' ').capitalize : p[:name].strip
     spec = p[:lod] >= 2 ? k.detailed(type, w, d, h, p[:shape], p[:material], p[:accent_material], p[:options]) : nil
     lod = spec ? 3 : 1
-    ctx.note("No detailed builder for '#{type}': placed as LOD 1.") if p[:lod] >= 2 && spec.nil?
+    [p[:material], p[:accent_material]].each { |m| ctx.mat(m) } # unknown material: fail before drawing anything
     if spec
       piece = Geo.group(ctx.entities)
       ctx.within(piece.entities) { |sub| sub.build(spec[0], spec[1]) }
     else
-      [p[:material], p[:accent_material]].each { |m| ctx.mat(m) } # unknown material: fail before drawing anything
       piece = ctx.entities.add_instance(k.definition(ctx, type, w, d, h, p[:shape], p[:material], p[:accent_material]),
                                         Geom::Transformation.new)
     end
     piece.name = format('%s %dx%dx%d', label, w, d, h)
     piece.layer = ctx.tag(k.tag(type))
-    Geo.place(piece, p[:position], p[:rotation])
+    Geo.place(piece, position, p[:rotation])
     attrs = { 'type' => type, 'name' => label, 'width_mm' => w, 'depth_mm' => d, 'height_mm' => h, 'lod' => lod }
     (p[:meta] || {}).each { |key, v| attrs[key.to_s] = v.is_a?(String) || v.is_a?(Numeric) ? v : v.to_s }
     attrs.each { |key, v| piece.set_attribute(k::DICT, key, v) }

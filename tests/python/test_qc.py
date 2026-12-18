@@ -84,3 +84,12 @@ def test_run_uses_scan(monkeypatch):
 
     res = qc.run({}, fake)
     assert calls == ["qc_scan"] and not res["ok"] and res["door_source"] == "model"
+
+
+def test_floating_pieces_are_named_with_their_gap():
+    scan = {"doors": [], "furniture": [], "floating": [{"id": 5, "name": "Chandelier 950x950x850", "side": "ceiling", "gap_mm": 290.0},
+                                                       {"id": 6, "name": "Mirror", "side": None, "gap_mm": None}]}
+    r = qc.run({}, lambda cmd, params=None: scan)
+    assert not r["ok"] and [i["type"] for i in r["issues"]] == ["floating", "floating"]
+    assert "السقف على بُعد 290 مم" in r["issues"][0]["message"] and "لا يوجد أي سند" in r["issues"][1]["message"]
+    assert qc.run({}, lambda cmd, params=None: {"doors": [], "furniture": []})["ok"], "an older extension sends no floating list"

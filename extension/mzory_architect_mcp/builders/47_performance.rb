@@ -192,16 +192,31 @@ module MzoryArchitect
   builder('display_mode',
           category: 'performance',
           description: 'Switches the viewport between a fast "work" mode (shadows, profiles, fog and depth cue off) ' \
-                       'and "presentation" (restores exactly the settings saved before work mode). Geometry, ' \
+                       'and "presentation" (restores exactly the settings saved before work mode). "interior" = for images ' \
+                       'of closed rooms: edges and cast shadows off (the ceiling would block the sun and flatten everything), ' \
+                       'faces shaded by the sun so cushions and folds show their form. Geometry, ' \
                        'materials and scenes are not touched.',
           params: {
-            mode: { type: :enum, values: %w[work presentation], default: 'work' }
+            mode: { type: :enum, values: %w[work presentation interior], default: 'work' }
           }) do |p, ctx|
     model = ctx.model
     ro = model.rendering_options
     si = model.shadow_info
     keys = %w[DrawSilhouettes DisplayFog DrawDepthQue]
-    if p[:mode] == 'work'
+    look = { ro => { 'EdgeDisplayMode' => 0, 'DrawSilhouettes' => false, 'DrawDepthQue' => false },
+             si => { 'DisplayShadows' => false, 'UseSunForAllShading' => true, 'Dark' => 50, 'Light' => 50 } }
+    if p[:mode] == 'interior'
+      unless model.get_attribute(Perf::DICT, 'before_interior')
+        was = look.map { |owner, set| set.keys.map { |k| [k, owner[k]] }.to_h }
+        model.set_attribute(Perf::DICT, 'before_interior', JSON.generate(was))
+      end
+      look.each { |owner, set| set.each { |k, v| owner[k] = v } }
+      ctx.note('Interior look on. Turn the light with set_shadows (time) so it comes from the window side; display_mode presentation puts everything back.')
+    elsif p[:mode] == 'presentation' && (raw = model.get_attribute(Perf::DICT, 'before_interior'))
+      look.keys.zip(JSON.parse(raw)).each { |owner, set| set.each { |k, v| owner[k] = v unless v.nil? } }
+      model.set_attribute(Perf::DICT, 'before_interior', nil)
+      ctx.note('Display settings restored as they were before the interior look.')
+    elsif p[:mode] == 'work'
       unless model.get_attribute(Perf::DICT, 'saved')
         saved = keys.map { |k| [k, ro[k] ? true : false] }.to_h
         saved['DisplayShadows'] = si['DisplayShadows'] ? true : false

@@ -190,7 +190,10 @@ module MzoryArchitect
       lintel_height: { type: :number, default: 200, min: 100, desc: 'concrete lintel depth, mm (one block course)' },
       lintel_bearing: { type: :number, default: 150, min: 50, desc: 'lintel bearing each side, mm (>=150 typical)' },
       location_line: { type: :enum, values: %w[core_center exterior_face interior_face wall_center], default: 'core_center',
-                       desc: 'which line of the wall the given points describe' }
+                       desc: 'which line of the wall the given points describe' },
+      join: { type: :boolean, default: true,
+              desc: 'meet the walls already there: clean mitred corners, T-junctions stop at the face, free ends are ' \
+                    'plastered (the block core never shows)' }
     }.freeze
 
     # Layer stack from the exterior face (y = 0) inward.
@@ -470,7 +473,9 @@ module MzoryArchitect
     # wall runs with mitred corners
     # ------------------------------------------------------------------
     # pts: [[x,y],...] location line; returns data hash, tracks one group per segment.
-    def build_run(ctx, pts, closed, p, openings, name, tag: :walls)
+    # only: build just that segment (the others are neighbours that shape its ends); into: refill this group.
+    # butt: { start: true, end: true } = that end stops against another wall, so it gets no plaster cap.
+    def build_run(ctx, pts, closed, p, openings, name, tag: :walls, only: nil, into: nil, butt: {})
       pts = pts.map { |q| [Float(q[0]), Float(q[1])] }
       raise ArgumentError, 'a wall needs at least 2 points' if pts.size < 2
 
@@ -490,15 +495,20 @@ module MzoryArchitect
       data = { name: name, segments: [], layers: layers.map { |l| { layer: l[:key], thickness: l[:t], material: l[:mat] } },
                total_thickness: total_thickness(layers) }
       segs.each_with_index do |(a, b), i|
+        next if only && i != only
+
         ux, uy, len = EnvelopeMath.unit(a, b)
         prev = i.positive? || closed ? segs[(i - 1) % n] : nil
         nxt = i < n - 1 || closed ? segs[(i + 1) % n] : nil
+        cap_t = p[:join] ? end_cap_thickness(layers) : 0.0
+        cap_lo = prev || butt[:start] ? 0.0 : cap_t
+        cap_hi = nxt || butt[:end] ? 0.0 : cap_t
         ranges = bands.map do |ya, yb|
-          lo = prev ? [ya, yb].map { |y| EnvelopeMath.mitre_offsets(prev[0], a, b, y)[1] }.max : 0.0
-          hi = nxt ? [ya, yb].map { |y| EnvelopeMath.mitre_offsets(a, b, nxt[1], y)[0] }.min : len
+          lo = prev ? [ya, yb].map { |y| EnvelopeMath.mitre_offsets(prev[0], a, b, y)[1] }.max : cap_lo
+          hi = nxt ? [ya, yb].map { |y| EnvelopeMath.mitre_offsets(a, b, nxt[1], y)[0] }.min : len - cap_hi
           [lo, hi]
         end
-        label = n > 1 ? "#{name}-#{i + 1}" : name
+        label = n > 1 && only.nil? ? "#{name}-#{i + 1}" : name
         ops = resolve_openings(by_seg[i], layers, p, p[:height])
         lo_all = ranges.map(&:first).max
         hi_all = ranges.map(&:last).min
@@ -517,17 +527,28 @@ module MzoryArchitect
             o[:lintel][2] = [o[:lintel][2], hi_all - o[:lintel][0]].min
           end
         end
-        g = ctx.entities.add_group
+        if into
+          g = into
+          g.make_unique if g.respond_to?(:make_unique) # a copied wall shares its geometry with the original
+          g.entities.clear!
+          g.transformation = Geom::Transformation.new
+        else
+          g = ctx.entities.add_group
+        end
         stats = build_body(ctx, g.entities, layers, ranges, ops, p[:height], p, shift, label)
         if nxt
           layers.each_with_index do |l, k|
             corner_piece(g.entities, a, b, nxt[1], bands[k], ranges[k][1], l, p[:height], len)
           end
         end
+        ext_mat = ext_reveal_material(p, layers)
+        box(g.entities, 0, -shift, 0, cap_lo, total_thickness(layers), p[:height], material: ext_mat, name: 'End finish') if cap_lo.positive?
+        box(g.entities, len - cap_hi, -shift, 0, cap_hi, total_thickness(layers), p[:height], material: ext_mat, name: 'End finish') if cap_hi.positive?
         op_data = insert_openings(ctx, g.entities, ops, layers, shift)
         Geo.style(g, name: "Wall #{label} #{len.round}x#{total_thickness(layers).round}x#{p[:height].round}", tag: tag)
         Geo.place(g, [a[0], a[1], p[:base_z]], Math.atan2(uy, ux) * 180.0 / Math::PI)
-        ctx.track(g)
+        WallJoin.remember(g, a, b, p, by_seg[i], label, prev && prev[0], nxt && nxt[1], butt) if tag == :walls
+        ctx.track(g) unless into
         nx = -uy
         ny = ux
         ef = -shift
@@ -540,6 +561,12 @@ module MzoryArchitect
         }.compact
       end
       data
+    end
+
+    # Plaster on the end face of a wall that stops in the open (0 when the wall has no plaster at all).
+    def end_cap_thickness(layers)
+      f = layers.select { |l| l[:kind] == :finish }
+      f.empty? ? 0.0 : f.map { |l| l[:t] }.max
     end
 
     # Mitre corner block of one layer between segment A (a0->a1) and B (a1->b1),
@@ -574,6 +601,192 @@ module MzoryArchitect
     end
   end
 
+  # Walls drawn one by one still meet like one run. Every wall remembers how it was built (attribute dictionary
+  # "mzory_wall"); a new wall looks for the walls its ends touch and
+  #   * at a corner both walls are rebuilt with mitred layers;
+  #   * at a T-junction the new wall stops at the finished face of the other one;
+  #   * a wall that was moved or edited by hand is never rebuilt: the new wall then runs past the corner
+  #     with a plastered end, which also hides the block core.
+  module WallJoin
+    DICT = 'mzory_wall'
+    Spec = Struct.new(:group, :a, :b, :p, :openings, :name, :before, :after, :butt)
+
+    module_function
+
+    def remember(group, a, b, p, openings, name, before, after, butt)
+      spec = { a: a, b: b, p: p, openings: openings, name: name, before: before, after: after, butt: butt }
+      group.set_attribute(DICT, 'spec', JSON.generate(spec))
+      group.set_attribute(DICT, 'parts', group.entities.length)
+    end
+
+    # The recorded wall, or nil when the group has no record or is no longer where it was built.
+    def read(group)
+      raw = group.get_attribute(DICT, 'spec')
+      return nil unless raw
+
+      h = JSON.parse(raw)
+      a, b = h['a'], h['b']
+      ux, uy, = EnvelopeMath.unit(a, b)
+      t = group.transformation
+      o = t.origin
+      x = t.xaxis
+      p = h['p'].each_with_object({}) { |(k, v), q| q[k.to_sym] = v }
+      still = (Units.to_mm(o.x) - a[0]).abs < 1 && (Units.to_mm(o.y) - a[1]).abs < 1 &&
+              (Units.to_mm(o.z) - p[:base_z]).abs < 1 && (x.x - ux).abs < 0.001 && (x.y - uy).abs < 0.001
+      return nil unless still
+
+      butt = (h['butt'] || {}).each_with_object({}) { |(k, v), q| q[k.to_sym] = v }
+      Spec.new(group, a, b, p, h['openings'], h['name'], h['before'], h['after'], butt)
+    rescue JSON::ParserError
+      nil
+    end
+
+    def untouched?(spec)
+      spec.group.get_attribute(DICT, 'parts') == spec.group.entities.length
+    end
+
+    def cross(u, v)
+      u[0] * v[1] - u[1] * v[0]
+    end
+
+    # Where the line through a (direction u) meets the line through c (direction v): distance along u from a.
+    def meet(a, u, c, v)
+      d = cross(u, v)
+      return nil if d.abs < 0.087 # under 5 degrees: the same line or nearly parallel
+
+      cross([c[0] - a[0], c[1] - a[1]], v) / d
+    end
+
+    def at(a, u, t)
+      [a[0] + u[0] * t, a[1] + u[1] * t]
+    end
+
+    def shifted(openings, by)
+      return openings if by.abs < 0.01
+
+      openings.map { |o| EnvelopeGeo.stringify(o).merge('offset' => EnvelopeGeo.num(EnvelopeGeo.sym(o)[:offset], 0) + by) }
+    end
+
+    def faces(p)
+      layers = EnvelopeGeo.wall_layers(p)
+      s = EnvelopeGeo.location_shift(layers, p[:location_line])
+      [-s, EnvelopeGeo.total_thickness(layers) - s]
+    end
+
+    def same_build?(p, q)
+      f = ->(h) { EnvelopeGeo.wall_layers(h).map { |l| [l[:key], l[:t].round(1)] } + [h[:location_line], h[:height].round] }
+      f.call(p) == f.call(q)
+    end
+
+    # Builds wall a->b, joined to the walls it touches.
+    def build(ctx, a, b, p, openings, name)
+      a = [Float(a[0]), Float(a[1])]
+      b = [Float(b[0]), Float(b[1])]
+      others = ctx.entities.grep(Sketchup::Group).map { |g| read(g) }.compact.select { |o| (o.p[:base_z] - p[:base_z]).abs < 5 }
+      ux, uy, len = EnvelopeMath.unit(a, b)
+      u = [ux, uy]
+      ends = { start: [a, 0.0], end: [b, len] }.map do |side, (pt, t0)|
+        [side, find_end(side, pt, t0, a, u, others, p)]
+      end.to_h
+      t_a = ends[:start] ? ends[:start][:t] : 0.0
+      t_b = ends[:end] ? ends[:end][:t] : len
+      na = at(a, u, t_a)
+      nb = at(a, u, t_b)
+      ops = shifted(openings, -t_a)
+      before = ends[:start] && ends[:start][:neighbour]
+      after = ends[:end] && ends[:end][:neighbour]
+      butt = { start: ends[:start] ? ends[:start][:butt] : false, end: ends[:end] ? ends[:end][:butt] : false }
+      pts = [before, na, nb, after].compact
+      idx = before ? 1 : 0
+      d = EnvelopeGeo.build_run(ctx, pts, false, p, ops.map { |o| EnvelopeGeo.stringify(o).merge('segment' => idx) }, name,
+                                only: idx, butt: butt)
+      ends.each_value { |e| rebuild(ctx, e, na, nb) if e && e[:other] }
+      joined = ends.values.compact
+      ctx.note("Wall #{name}: joined to #{joined.map { |e| e[:with] }.join(' and ')}.") if joined.any?
+      d
+    end
+
+    # What the end of the new wall touches: {t: new position along it, neighbour: far end of the other wall
+    # (mitred corner), butt:, other: wall to rebuild, other_end:} or nil for a free end.
+    def find_end(side, pt, t0, a, u, others, p)
+      near, far = faces(p)
+      best = nil
+      others.each do |o|
+        vx, vy, olen = EnvelopeMath.unit(o.a, o.b)
+        v = [vx, vy]
+        on, off = faces(o.p)
+        reach = (off - on) + 50
+        t = meet(a, u, o.a, v)
+        if t.nil? # in line with another wall: the two ends simply touch
+          touch = [o.a, o.b].any? { |q| Geo.dist2(q, pt) < 5 }
+          best ||= { t: t0, butt: true, with: o.name } if touch
+          next
+        end
+        next if (t - t0).abs > reach
+
+        x = at(a, u, t)
+        s = (x[0] - o.a[0]) * v[0] + (x[1] - o.a[1]) * v[1]
+        slack = (far - near) + 50
+        next if s < -slack || s > olen + slack
+
+        o_end = if s.abs <= slack then :start
+                elsif (s - olen).abs <= slack then :end
+                end
+        free = o_end && (o_end == :start ? o.before : o.after).nil?
+        chain = o_end && o_end != side # end of one meets the start of the other: the exteriors agree
+        cand = if free && chain && same_build?(p, o.p) && untouched?(o)
+                 { t: t, neighbour: o_end == :end ? o.a : o.b, butt: false, other: o, other_end: o_end, with: o.name }
+               elsif free
+                 run_past(t, side, u, v, on, off, o)
+               else
+                 stop_at_face(t, t0, side, a, u, v, on, off, o)
+               end
+        best = cand if best.nil? || (cand[:t] - t0).abs < (best[:t] - t0).abs || (cand[:other] && !best[:other])
+      end
+      best
+    end
+
+    # The new wall covers the whole corner; its end face is plastered.
+    def run_past(t, side, u, v, on, off, other)
+      sin = cross(v, u).abs
+      reach = [on.abs, off.abs].max / sin
+      { t: t + (side == :end ? reach : -reach), butt: false, with: other.name }
+    end
+
+    # T-junction: stop at the finished face of the other wall.
+    def stop_at_face(t, t0, side, _a, u, v, on, off, other)
+      sin = cross(v, u) # offset to the left of the other wall gained per mm along u
+      hits = [on, off].map { |y| t + y / sin }
+      pick = side == :end ? hits.min : hits.max
+      { t: pick, butt: true, with: other.name }
+    end
+
+    def rebuild(ctx, e, na, nb)
+      o = e[:other]
+      ux, uy, = EnvelopeMath.unit(o.a, o.b)
+      corner = e[:other_end] == :end ? na : nb
+      far = e[:other_end] == :end ? nb : na
+      a = o.a
+      b = o.b
+      ops = o.openings
+      if e[:other_end] == :end
+        b = corner
+        after = far
+        before = o.before
+      else
+        by = (corner[0] - a[0]) * ux + (corner[1] - a[1]) * uy
+        ops = shifted(ops, -by)
+        a = corner
+        before = far
+        after = o.after
+      end
+      pts = [before, a, b, after].compact
+      idx = before ? 1 : 0
+      EnvelopeGeo.build_run(ctx, pts, false, o.p, ops.map { |q| EnvelopeGeo.stringify(q).merge('segment' => idx) }, o.name,
+                            only: idx, into: o.group, butt: o.butt)
+    end
+  end
+
   # ======================================================================
   # Builders
   # ======================================================================
@@ -588,7 +801,8 @@ module MzoryArchitect
           description: 'Realistic layered wall between two plan points: block/brick core, cement plaster outside, ' \
                        'gypsum plaster inside, optional external insulation and limestone/travertine cladding with real ' \
                        'joints. Openings are cut (no Pro tools), with concrete lintels (150 mm bearing), plaster/stone ' \
-                       'reveal returns, marble sills, and the matching window/door builders inserted automatically.',
+                       'reveal returns, marble sills, and the matching window/door builders inserted automatically. ' \
+                       'Walls built one after another join by themselves: mitred corners, T-junctions, plastered free ends.',
           params: {
             start: { type: :point, default: [0, 0], desc: 'start of the location line, mm' },
             end: { type: :point, default: [5000, 0], desc: 'end point, mm. Exterior is on the RIGHT of start->end' },
@@ -598,7 +812,11 @@ module MzoryArchitect
           }.merge(EnvelopeGeo::WALL_PARAMS)) do |p, ctx|
     a = p[:start]
     b = p[:end]
-    d = EnvelopeGeo.build_run(ctx, [[a[0], a[1]], [b[0], b[1]]], false, p, p[:openings], p[:name])
+    d = if p[:join]
+          WallJoin.build(ctx, a, b, p, p[:openings], p[:name])
+        else
+          EnvelopeGeo.build_run(ctx, [[a[0], a[1]], [b[0], b[1]]], false, p, p[:openings], p[:name])
+        end
     s = d[:segments].first
     ctx.note("Wall #{p[:name]}: #{s[:length].round} mm long, #{d[:total_thickness].round} mm finished " \
              "(#{d[:layers].map { |l| "#{l[:layer]} #{l[:thickness].round}" }.join(' + ')}), #{p[:height].round} high.")
@@ -690,7 +908,7 @@ module MzoryArchitect
     ops = p[:openings].map { |o| EnvelopeGeo.sym(o).merge(lintel: p[:system].start_with?('block')) }
     a = p[:start]
     b = p[:end]
-    d = EnvelopeGeo.build_run(ctx, [[a[0], a[1]], [b[0], b[1]]], false, q, ops, p[:name])
+    d = WallJoin.build(ctx, a, b, q, ops, p[:name])
     if p[:system].start_with?('gypsum')
       ctx.note("#{p[:name]}: #{d[:total_thickness]} mm gypsum partition (C-studs at 600 mm c/c with rock wool, " \
                'typical drywall practice); the stud cavity is drawn as one rock-wool layer.')

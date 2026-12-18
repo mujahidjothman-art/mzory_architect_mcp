@@ -186,6 +186,12 @@ reveals and cement bags (rule-of-thumb mixes). Cross-check with `qto_blockwork` 
 - `quantities` by tag `A02-Walls` and by material (block, plaster) vs. `masonry_quantities`.
 - Section: a section plane through a window must show plaster – block – plaster, lintel above, sill below.
 
+## Corners and junctions
+Walls built one by one meet by themselves (`join: true`, the default): mitred layers at corners, T-junctions stop at the finished
+face, free ends get plaster, so the grey block core never shows. The wall built first is refilled in place and keeps its id. A wall
+that was moved or edited by hand is left alone; the new wall then runs past the corner. For a whole room `room_walls` is still the
+shortest way.
+
 ## Common mistakes
 - Drawing a perimeter clockwise: the "exterior" plaster and sills end up inside. Reverse the points.
 - Giving `offset` from the exterior corner while `location_line` is `core_center`: offsets are along the

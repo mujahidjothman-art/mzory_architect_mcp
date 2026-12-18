@@ -246,7 +246,7 @@ class PlaceFurniture(Input):
     h: float = Field(ge=3, le=10000)
     rotation_deg: float = 0
     shape: Literal["rect", "round", "oval"] = "rect"
-    lod: Literal[1, 3] = 1
+    lod: Literal[1, 3] = 3
     name: Optional[str] = None
     material: Optional[str] = None
     accent_material: Optional[str] = None
@@ -582,13 +582,22 @@ def create_molding(a, call):
     return out
 
 
+# main and accent material when the caller names none: warm neutral cloths, real stone and wood
 DEFAULT_MATERIALS = {
-    "sofa": ("fabric_linen", "fabric_velvet_green"), "loveseat": ("fabric_linen", "fabric_velvet_green"), "armchair": ("fabric_linen", "fabric_velvet_green"),
-    "chaise": ("fabric_linen", "fabric_velvet_green"), "bed": ("fabric_linen", "fabric_velvet_green"), "chair": ("fabric_linen", "walnut"),
-    "pouf": ("fabric_linen", "walnut"), "coffee_table": ("marble_carrara", "walnut"), "side_table": ("walnut", "walnut"),
-    "rug": ("rug_wool", "#6B5A48"), "plant": ("#5E6B4E", "#8A8580"), "floor_lamp": ("#EFE6D6", "brass_brushed"),
-    "chandelier": ("glass_clear", "brass_brushed"), "pendant": ("#F3EBDD", "brass_brushed"), "mirror": ("#C9D3D6", "brass_brushed"),
-    "curtain": ("fabric_linen", "fabric_linen"), "wall_art": ("#D8D0C6", "walnut")}
+    "sofa": ("boucle #E9E1D3", "velvet #6E7B5E"), "loveseat": ("boucle #E9E1D3", "velvet #6E7B5E"), "armchair": ("velvet #8C6A55", "linen #D8CDBA"),
+    "chaise": ("linen #D8CDBA", "velvet #6E7B5E"), "bed": ("boucle #E4D9C8", "velvet #6E7B5E"), "chair": ("velvet #7C8468", "walnut"),
+    "pouf": ("velvet #B07A56", "walnut"), "coffee_table": ("marble_carrara", "walnut"), "side_table": ("marble_nero", "walnut"),
+    "dining_table": ("walnut", "walnut"), "rug": ("boucle #DDD3C2", "#8C7B6B"), "plant": ("#55704A", "#D8CFC2"), "floor_lamp": ("linen #E9DEC9", "brass_brushed"),
+    "chandelier": ("glass_clear", "brass_brushed"), "pendant": ("#E9E3D8", "brass_brushed"), "mirror": ("mirror", "brass_brushed"),
+    "curtain": ("linen #D9CDB8", "linen #D9CDB8"), "wall_art": ("#B5562F", "walnut")}
+
+
+def _real_height(a, res):
+    """A hanging lamp is made as long as it takes to reach the ceiling."""
+    size = next((c["bounds_mm"]["size"] for c in res.get("created", []) if c.get("bounds_mm")), None)
+    if a.type not in ("chandelier", "pendant") or not size or abs(size[2] - a.h) < 5:
+        return ""
+    return f" طولها الفعلي {size[2] / 10:.0f} سم لتصل إلى السقف."
 
 
 def place_furniture(a, call):
@@ -604,7 +613,8 @@ def place_furniture(a, call):
     ar = layout.NAMES_AR.get(a.type, a.type)
     return {"created": _ids(res), "type": a.type, "size_mm": [a.w, a.d, a.h], "position_mm": [a.x, a.y, a.z], "rotation_deg": a.rotation_deg,
             "attributes": dict(meta, type=a.type), "notes": res.get("notes", []), "warnings": res.get("warnings", []),
-            "summary": f"وُضعت {ar} بأبعاد {a.w / 10:g}×{a.d / 10:g}×{a.h / 10:g} سم" + (f"، ومقاسها {TAG_AR[a.tag]}." if a.tag else ".")}
+            "summary": f"وُضعت {ar} بأبعاد {a.w / 10:g}×{a.d / 10:g}×{a.h / 10:g} سم" + (f"، ومقاسها {TAG_AR[a.tag]}." if a.tag else ".")
+                       + _real_height(a, res)}
 
 
 def _palette_source(a):

@@ -17,7 +17,7 @@ class TestDesignDna < Minitest::Test
   def test_every_type_has_the_exact_size_and_attributes
     MzoryArchitect::DnaFurniture::TYPES.each do |type|
       fresh_model
-      r = build('dna_furniture', 'type' => type, 'size' => [1200, 800, 900], 'position' => [5000, 3000, 750])
+      r = build('dna_furniture', 'type' => type, 'size' => [1200, 800, 900], 'position' => [5000, 3000, 750], 'lod' => 1)
       assert_equal 1, r[:created].size, "#{type}: #{r.inspect}"
       piece = top.first
       b = piece.bounds
@@ -32,23 +32,38 @@ class TestDesignDna < Minitest::Test
   end
 
   def test_identical_pieces_share_one_definition
-    2.times { |i| build('dna_furniture', 'type' => 'armchair', 'size' => [850, 850, 760], 'position' => [i * 2000, 0, 0]) }
+    2.times { |i| build('dna_furniture', 'type' => 'armchair', 'size' => [850, 850, 760], 'position' => [i * 2000, 0, 0], 'lod' => 1) }
     assert_equal 1, top.map(&:definition).uniq.size
   end
 
-  def test_meta_is_stored_and_lod3_uses_the_detailed_builder
-    build('dna_furniture', 'type' => 'sofa', 'size' => [2400, 950, 880], 'lod' => 3, 'rotation' => 180, 'position' => [3000, 4000, 0],
+  def test_meta_is_stored_and_the_realistic_piece_is_the_default
+    build('dna_furniture', 'type' => 'sofa', 'size' => [2400, 950, 880], 'rotation' => 180, 'position' => [3000, 4000, 0],
                            'meta' => { 'style_key' => 'gulf_modern_majlis', 'confidence' => 0.5 })
     s = top.first
     assert_equal 3, s.get_attribute('mzory', 'lod')
     assert_equal 'gulf_modern_majlis', s.get_attribute('mzory', 'style_key')
     assert_in_delta 0.5, s.get_attribute('mzory', 'confidence')
     assert_equal 'I03-Furniture', s.layer.name
-    assert_equal 'Sofa 3_seat 2400x950', s.entities.grep(Sketchup::Group).first.name
+    assert_equal 'Sofa 2400x950x880', s.entities.to_a.first.name
     assert_in_delta 3000, mm_of(s.transformation.origin.x), 0.1
     assert_in_delta 4000, mm_of(s.transformation.origin.y), 0.1
-    r = build('dna_furniture', 'type' => 'pouf', 'size' => [500, 500, 420], 'lod' => 3)
-    assert(r[:notes].any? { |n| n.include?('LOD 1') })
+  end
+
+  def test_every_type_has_a_realistic_version
+    MzoryArchitect::DnaFurniture::TYPES.each do |type|
+      fresh_model
+      build('dna_furniture', 'type' => type, 'size' => [1200, 800, 900])
+      assert_equal 3, top.first.get_attribute('mzory', 'lod'), type
+    end
+  end
+
+  def test_a_plain_colour_on_a_seat_becomes_cloth
+    k = MzoryArchitect::DnaFurniture
+    assert_equal 'boucle #AABBCC', k.cloth('sofa', '#aabbcc')
+    assert_equal 'fabric_linen', k.cloth('sofa', 'fabric_linen')
+    assert_equal '#AABBCC', k.cloth('dining_table', '#AABBCC')
+    assert_equal 'velvet #AABBCC', k.detailed('sofa', 2400, 950, 800, 'rect', '#FFFFFF', '#AABBCC', nil)[1]['accent_material']
+    assert_equal 'walnut', k.detailed('chair', 500, 560, 820, 'rect', '#FFFFFF', 'walnut', nil)[1]['leg_material']
   end
 
   def test_unknown_material_is_refused_before_drawing

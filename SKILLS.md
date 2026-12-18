@@ -1,6 +1,6 @@
-# فهرس المهارات (63 مهارة) — Skills index
+# فهرس المهارات (74 مهارة) — Skills index
 
-★ = مهارة جديدة أُضيفت في جلسة التطوير (38 مهارة). كل مهارة مجلد في `skills/<name>/SKILL.md`.
+★ = مهارة جديدة أُضيفت في جلسة التطوير (49 مهارة). كل مهارة مجلد في `skills/<name>/SKILL.md`.
 
 ## 1. الأساس وطريقة العمل
 | المهارة | الوصف |
@@ -79,6 +79,7 @@
 | ★ `classical-floors-and-inlays` | الأرضيات الكلاسيكية والتطعيم |
 | ★ `classical-furniture-and-fabrics` | الأثاث والأقمشة الكلاسيكية |
 | ★ `classical-accessories-styling` | إكسسوارات الكلاسيك |
+| ★ `lifelike-furniture` | أثاث وستائر واقعية محسوبة: قماش بأي لون، وسائد وطيّات، وكل قطعة مثبّتة على سندها |
 | ★ `furniture-joinery` | النجارة والأثاث المبني |
 | ★ `furniture-design` | تصميم قطعة الأثاث من صورة مرجعية أو طراز: النسب والأبعاد والتفاصيل والأقمشة (Design DNA) |
 
@@ -96,3 +97,17 @@
 | `quantity-takeoff` | حساب الكميات |
 | ★ `construction-documentation` | المخططات التنفيذية |
 | ★ `finish-schedule-tags` | جداول التشطيبات والتسميات |
+
+## 9. إضافات سكتش أب المثبتة (Extensions)
+| المهارة | الوصف |
+|---|---|
+| ★ `sketchup-plugins` | فهرس كل إضافة: وظيفتها، هل تعمل من الكود، حالة ترخيصها، وأي إضافة تناسب أي شكل |
+| ★ `plugin-gypsum-ceiling-system` | سقوف الجبس بإضافة المستخدم: 45 قالباً |
+| ★ `plugin-fredo6` | Curviloft و JointPushPull و Curvizard و FredoScale وبقية أدوات فريدو |
+| ★ `plugin-bending` | الثني والتقويس: True Bend و Shape Bender |
+| ★ `plugin-soft-shapes` | الأشكال اللينة: Artisan و SUbD و Vertex Tools² و ClothWorks |
+| ★ `plugin-tubes-curves` | الأنابيب والمنحنيات والأسلاك: JHS و Helix و BezierSpline وغيرها |
+| ★ `plugin-1001bit-and-building` | 1001bit و Medeek و Windows Builder والأرضيات |
+| ★ `plugin-nature-copy-arrange` | النسخ والتوزيع والأشجار والتضاريس والتقطيع |
+| ★ `plugin-select-clean-organise` | التحديد والتنظيف وإصلاح المجسمات |
+| ★ `plugin-present-and-exchange` | Lumion والكاميرات و Trimble Connect |

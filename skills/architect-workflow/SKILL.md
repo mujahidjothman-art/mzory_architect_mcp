@@ -96,8 +96,11 @@ Skip stages the user does not need, but never skip the calculators of the stages
 5. `apply_palette` from the same image and note the material names it returns.
 6. Build: floor, walls with openings, ceiling, `create_molding` (`from_image` for the ceiling or cornice section),
    lights at the calculated positions, the feature wall (`ornament_generate`, `wall_panelling`), then
-   `place_furniture` for every item (`lod` 3 for images).
-7. `check_layout` with `from_model: true`, then `capture_view`: look at the images and fix what looks wrong.
+   `place_furniture` for every item (realistic by default; skill `lifelike-furniture`). Ceiling before lamps:
+   lamps reach up to it, curtains go back to the wall, the rest stands on the floor by itself.
+7. `check_layout` with `from_model: true` and `qc_check` (also lists pieces that touch nothing), then
+   `build display_mode {"mode": "interior"}` and `capture_view`: look at the images and fix what looks wrong.
+   The user's own extensions can build parts of it: skill `sketchup-plugins`.
 8. Report every value with its reason and its tag [visible] / [inferred] / [assumed].
 
 ## Procedure (a full villa)

@@ -393,7 +393,8 @@ def test_place_furniture_sends_size_position_and_attributes(su, lib):
                                "confidence": 0.5, "style_key": "gulf_modern_majlis", "source_image": "l07_majlis_wave_wall_chandelier"}, su)
     b = su.builds()[0]
     assert b["builder"] == "dna_furniture" and b["params"]["position"] == [2500, 4000, 0] and b["params"]["size"] == [2400, 950, 780]
-    assert b["params"]["lod"] == 1 and b["params"]["meta"]["source_image"].startswith("l07") and "[مستنتج]" in r["summary"]
+    assert b["params"]["lod"] == 3 and b["params"]["meta"]["source_image"].startswith("l07") and "[مستنتج]" in r["summary"]
+    assert b["params"]["material"].startswith("boucle #"), "a sofa without a named material gets real cloth, not a flat colour"
     assert "الطراز" in refused("place_furniture", {"type": "sofa", "x": 0, "y": 0, "w": 2400, "d": 950, "h": 780, "style_key": "nope"})
     assert "قيمة غير مسموحة" in refused("place_furniture", {"type": "spaceship", "x": 0, "y": 0, "w": 100, "d": 100, "h": 100})
 

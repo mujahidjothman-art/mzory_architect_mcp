@@ -110,6 +110,20 @@ def check(furniture, zones, min_overlap=MIN_OVERLAP_MM, flat=FLAT_MM, overlaps=T
     return issues
 
 
+SIDE_AR = {"floor": "الأرضية", "ceiling": "السقف", "wall": "الجدار"}
+
+
+def floating(pieces):
+    """Pieces that touch neither floor, ceiling, wall nor another object (qc_scan -> floating)."""
+    issues = []
+    for p in pieces or []:
+        name, gap = p.get("name") or "item", p.get("gap_mm")
+        where = (f"أقرب سند هو {SIDE_AR.get(p.get('side'), p.get('side'))} على بُعد {gap:g} مم" if gap is not None else "لا يوجد أي سند قريب")
+        issues.append({"type": "floating", "item_id": p.get("id"), "item": name, "side": p.get("side"), "gap_mm": gap,
+                       "message": f"{name} غير مثبّت ومعلّق في الهواء: {where}."})
+    return issues
+
+
 def run(args, call_sketchup):
     """MCP tool `qc_check`."""
     approach = float(args.get("approach_mm") or APPROACH_MM)
@@ -123,10 +137,11 @@ def run(args, call_sketchup):
         zones = zones_from_model_doors(scan["doors"], approach)
         source = "model"
     issues = check(scan["furniture"], zones, overlaps=args.get("overlaps", True))
+    issues += floating(scan.get("floating"))
     return {
         "ok": not issues, "door_source": source, "doors_in_model": len(scan["doors"]),
         "zones": len(zones), "furniture": len(scan["furniture"]), "issues": issues,
-        "summary": ("لا تعارض: كل الأثاث بعيد عن مسارات الأبواب ولا تداخل بين القطع."
+        "summary": ("لا مشاكل: كل الأثاث بعيد عن مسارات الأبواب، ولا تداخل بين القطع، وكل قطعة مثبّتة على سند."
                     if not issues else f"{len(issues)} مشكلة: انقل القطع المذكورة ثم أعد qc_check."),
         "note": ("أبواب النموذج لا تحمل اتجاه الدوران، لذلك يُفحص الجانبان (احتياطي). للدقة الكاملة مرّر plan_json "
                  "من import_dxf_plan." if source == "model" else "مسارات الدوران من أقواس الأبواب في المخطط."),

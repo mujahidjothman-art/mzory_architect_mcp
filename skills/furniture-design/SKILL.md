@@ -36,7 +36,7 @@ Strength / safety of seating: EN 12520 (domestic seating).
 ## Builders and calculators
 | Tool | Use |
 |---|---|
-| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); `lod` 1 = light, 3 = detailed builder for realistic images |
+| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); realistic by default (skill `lifelike-furniture`); `lod` 1 = quick box study. Each piece is fixed to the ceiling, wall or floor by itself |
 | `get_style_dna` | `style_key`, `project` or `image`: palettes, furniture sizes, lighting, ceilings and profiles with their tags |
 | `check_layout` | before building (`items`) and after (`from_model: true`): doors, routes, distances, windows. `qc_check` stays the whole-building check with the plan's door arcs |
 

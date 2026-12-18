@@ -130,17 +130,17 @@ TOOLS = [
                                 "of the travel direction", ["outside", "inside", "right", "left"]),
                    "z_mm": _num("height of the section's y = 0"), "material": _str(), "name": _str()}, ["path", "z_mm"])},
     {"name": "place_furniture", "read_only": False,
-     "description": "Place one piece of furniture at its real size, with 'mzory' attributes (type, size, style, reference). lod 1 "
-                    "(default) = a light component with the recognisable parts; lod 3 = the detailed builder fitted to the same "
-                    "footprint, for realistic images. Same coordinates as check_layout: centre of the footprint, rotation 0 = "
+     "description": "Place one piece of furniture at its real size, with 'mzory' attributes (type, size, style, reference). lod 3 "
+                    "(default) = the realistic piece (soft cushions, folds, real cloth); lod 1 = a light stand-in for quick layout "
+                    "studies only. shape round = curved sofa, barrel armchair, round table. Same coordinates as check_layout: centre of the footprint, rotation 0 = "
                     "front toward +Y. Run check_layout first.",
      "schema": _o({"type": _str(enum=FURNITURE), "x": _num(), "y": _num(), "z": _num("floor level; hanging pieces: their underside"),
                    "w": _num("width mm"), "d": _num("depth mm"), "h": _num("height mm"), "rotation_deg": _num(),
                    "shape": _str(enum=["rect", "round", "oval"]), "lod": {"type": "integer", "enum": [1, 3]}, "name": _str(),
-                   "material": _str("main material: key, model material (e.g. from apply_palette) or #RRGGBB"), "accent_material": _str("seats: cushions; bed: throw; tables: base; rug: border; lamps: metal"),
+                   "material": _str("main material: key, model material (e.g. from apply_palette), #RRGGBB, or a cloth: 'velvet #2F4F3F', 'boucle #EDE6DA', 'linen #..', 'leather #..', 'knit #..'"), "accent_material": _str("seats: cushions; bed: throw; tables: base; rug: border; lamps: metal"),
                    "style_key": _str(), "source_image": _str("reference image id"),
                    "tag": _str("honesty tag of the size", ["visible", "inferred", "assumed"]), "confidence": _num(minimum=0, maximum=1),
-                   "options": {"type": "object", "description": "extra parameters of the detailed builder (lod 3)"}},
+                   "options": {"type": "object", "description": "extra parameters of the realistic builder (lod 3): channels, pillows, throw, decor, piping, closed, seed, throw_material ..."}},
                   ["type", "x", "y", "w", "d", "h"])},
     {"name": "apply_palette", "read_only": False,
      "description": "Create SketchUp materials from a palette: of one reference image, of a style (one coherent image of it) or "

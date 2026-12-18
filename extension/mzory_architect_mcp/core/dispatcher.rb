@@ -17,6 +17,7 @@ module MzoryArchitect
       list_builders build list_calculators calc
       create_scene set_camera view_preset zoom_extents set_shadows capture_view
       save_model export_model export_blender undo select quantities run_ruby qc_scan
+      list_plugins plugin_commands plugin_run plugin_build
     ].freeze
 
     def handle(request)
@@ -158,7 +159,11 @@ module MzoryArchitect
       furniture = model.active_entities.select do |e|
         (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) && e.layer && furn_tags.include?(e.layer.name)
       end.first(limit).map { |e| summarize(e).merge(plan_box(e)) }
-      { doors: doors, furniture: furniture }
+      tags = furn_tags + [Tags.name_for(:lighting)]
+      pieces = model.active_entities.select { |e| e.respond_to?(:definition) && e.layer && tags.include?(e.layer.name) && e.visible? }
+      loose = pieces.first(300).map { |e| Support.nearest(model, e).merge(id: e.persistent_id, name: e.name) }
+                    .select { |s| s[:gap_mm].nil? || s[:gap_mm] > Support::TOUCH }
+      { doors: doors, furniture: furniture, floating: loose }
     end
 
     # The piece in its own axes: centre of the footprint, rotation and unrotated size, plus the "mzory"
@@ -556,6 +561,53 @@ module MzoryArchitect
       def build(name, params = {})
         BUILDERS.invoke(name, params, BuildContext.new(model))
       end
+    end
+
+    # ---------------------------------------------------------------
+    # other extensions installed in this SketchUp
+    # ---------------------------------------------------------------
+
+    def cmd_list_plugins(p)
+      q = p['query'].to_s.downcase
+      per = PluginHost.commands.group_by { |c| c[:folder].downcase }
+      shared = PluginHost.commands.group_by { |c| PluginHost.slug(c[:plugin]) }
+      list = PluginHost.extensions.map do |e|
+        n = (per[e[:folder].downcase] || shared[PluginHost.slug(e[:name].sub(/\AFredo6 /, ''))] || []).size
+        e.merge(commands: n)
+      end
+      # old single-file plugins do not register an extension; they still have commands
+      known = list.map { |e| e[:folder].downcase }
+      (per.keys - known).sort.each do |f|
+        next if f =~ /libfredo6/
+
+        list << { name: f, version: '', creator: '', description: 'plugin without an extension record', loaded: true, folder: f, commands: per[f].size }
+      end
+      list = list.select { |e| "#{e[:name]} #{e[:description]} #{e[:creator]}".downcase.include?(q) } unless q.empty?
+      { count: list.size, plugins: list.sort_by { |e| e[:name].downcase }, recipes: PluginRecipes.list }
+    end
+
+    def cmd_plugin_commands(p)
+      list = PluginHost.commands
+      list = list.select { |c| PluginHost.matches?(c, p['plugin']) } unless p['plugin'].to_s.empty?
+      q = p['query'].to_s.downcase
+      list = list.select { |c| "#{c[:command]} #{c[:tip]} #{c[:plugin]}".downcase.include?(q) } unless q.empty?
+      { count: list.size, commands: list.first(250).map { |c| c.reject { |k, _| %i[object folder].include?(k) } } }
+    end
+
+    def cmd_plugin_run(p)
+      raise ArgumentError, 'command is missing' if p['command'].to_s.strip.empty?
+
+      ents = Array(p['ids']).map { |id| find!(id) }
+      inside = p['open'] ? find!(p['open']) : nil
+      r = PluginHost.run(p, ents, inside)
+      r.merge(new: r[:new].select(&:valid?).first(30).map { |e| summarize(e) })
+    end
+
+    def cmd_plugin_build(p)
+      r = PluginRecipes.run(p['recipe'].to_s, p['params'] || {})
+      e = r.delete(:entity)
+      r[:created] = summarize(e) if e && e.valid?
+      { recipe: p['recipe'] }.merge(r)
     end
 
     def cmd_run_ruby(p)

@@ -344,9 +344,10 @@ TOOLS = [
 ]
 
 sys.path.insert(0, HERE)
+import plugin_tools  # noqa: E402 - standard-library only
 from design_dna import tool_defs as dna_tools  # noqa: E402 - standard-library only
 
-TOOLS[-1:-1] = [dict(tool(t["name"], t["description"], read_only=t["read_only"]), inputSchema=t["schema"]) for t in dna_tools.TOOLS]
+TOOLS[-1:-1] = [dict(tool(t["name"], t["description"], read_only=t["read_only"]), inputSchema=t["schema"]) for t in plugin_tools.TOOLS + dna_tools.TOOLS]
 
 TOOL_TO_COMMAND = {
     "sketchup_status": "ping", "model_info": "model_info", "set_units": "set_units",
@@ -430,6 +431,8 @@ def call_tool(name: str, args: dict) -> dict:
                                                 "تشغيل Claude." % os.path.basename(sys.executable)), "isError": True}
             result, failed = dna.handle(name, args, call_sketchup)
             return {"content": text_content(result), "isError": failed}
+        if name in plugin_tools.NAMES:
+            return {"content": text_content(plugin_tools.handle(name, args, call_sketchup)), "isError": False}
         if name == "qc_check":
             sys.path.insert(0, HERE)
             import qc  # standard-library only

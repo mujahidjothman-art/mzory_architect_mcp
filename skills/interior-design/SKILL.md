@@ -178,7 +178,7 @@ Floors and skirting for the room: see the floors-and-finishes skill (`floor_fini
 | Tool | Use |
 |---|---|
 | `check_layout` | before building (`items`) and after (`from_model: true`): doors, routes, distances, windows. `qc_check` stays the whole-building check with the plan's door arcs |
-| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); `lod` 1 = light, 3 = detailed builder for realistic images |
+| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); realistic by default (skill `lifelike-furniture`); `lod` 1 = quick box study. Each piece is fixed to the ceiling, wall or floor by itself |
 | `qc_check` | after every furniture change |
 
 ## Sources
