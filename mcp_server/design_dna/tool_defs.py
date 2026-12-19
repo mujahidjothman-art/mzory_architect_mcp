@@ -1,4 +1,4 @@
-"""MCP definitions of the ten Design DNA tools. Standard library only, so the server can always list them.
+"""MCP definitions of the eleven Design DNA tools. Standard library only, so the server can always list them.
 
 The input schemas are written by hand (short, no $ref) and validated for real by the Pydantic models of
 tools.py; a test checks that both describe the same fields.
@@ -150,5 +150,15 @@ TOOLS = [
                    "palette": _list(_o({"role": _str(enum=["primary", "secondary", "accent"]), "name": _str(), "hex": _str("#RRGGBB"),
                                         "material": _str("e.g. walnut veneer"), "alpha": _num(minimum=0, maximum=1)}, ["role", "name", "hex"])),
                    "textures": _bool("default true"), "prefix": _str("start of the material names, default DNA <image or style>")})},
+    {"name": "build_color_system", "read_only": False,
+     "description": "House colour system from the user's OWN reference images (e.g. 34 interior photos in one folder): samples every "
+                    "image, gives each colour a role (walls, upholstery, wood, accent, dark), groups similar images into 2-6 colour "
+                    "families with LRV and undertone, and saves color_system.json next to the images. apply = make one family the "
+                    "active palette of the open model (builder house_palette), used by varied_furniture and wall_decor. Needs Pillow.",
+     "schema": _o({"folder": _str("folder with the images (jpg, png, webp) on this computer"),
+                   "families": {"type": "integer", "minimum": 1, "maximum": 8, "description": "default: images / 7, between 2 and 6"},
+                   "save": _bool("write color_system.json in the folder (default true)"),
+                   "apply": _bool("send a family to SketchUp as the active palette (default false)"),
+                   "family": _str("family id to apply; empty = the least used one in earlier projects")}, ["folder"])},
 ]
 NAMES = {t["name"] for t in TOOLS}

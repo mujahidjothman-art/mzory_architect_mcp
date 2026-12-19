@@ -65,3 +65,5 @@ Finish with `qc_check`: it lists every piece that touches nothing (type `floatin
 - One flat colour for everything: use cloth materials, not bare hex colours, in `lifelike_furniture`.
 - `lod: 1` for images: it is only a quick layout study.
 - Copying the same seed everywhere: identical folds look artificial.
+- The same default sofa in every room and every project: use `varied_furniture` (skill `furniture-variety`), which changes
+  the design, cloth and colour per room and remembers earlier projects.

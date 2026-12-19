@@ -6,6 +6,13 @@ Design DNA: design in the style of analysed reference images. Realistic furnitur
 building with the extensions installed in the user's SketchUp.
 
 ### Added
+- Furniture variety: `varied_furniture` chooses a design family, cloth, palette colour and leg finish not used in other
+  rooms of the model nor in earlier projects (history in `~/.mzory_architect/furniture_history.json`), pieces of one
+  room match; `variety_audit` lists repeats; `house_palette` sets the colour family. Skill `furniture-variety`.
+- House colour system from the user's own images: MCP tool `build_color_system` (CIELAB sampling that keeps small
+  accents, roles, k-means families, LRV and undertone) and `scripts/build_color_system.py`. Skill `house-color-system`.
+- Wall decor: `wall_decor` (8 treatments, 10 focal pieces, sconce pairs, windows kept clear, different per room) and
+  the calculator `wall_decor_layout`. Skill `wall-decor`.
 - `lifelike_furniture` builder and skill: 20 computed types (sewn cushions, draped throws and duvets, curved channelled
   sofas, barrel chairs, fluted tables, curtains on rings and brackets, real leaves ...). `place_furniture` and
   `dna_furniture` use it by default; lod 1 stays for quick studies.

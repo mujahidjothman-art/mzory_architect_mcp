@@ -75,6 +75,8 @@ The house standard ("Interior Color Design System v1.0", full text in `docs/inte
 | `natural_organic` | #F1EDE4 natural cream | #D5C9B7 sand, #A2A88D sage | #92765D natural oak | #68735B olive, #C6B9A5 limestone | family rooms, bedrooms |
 | `dark_luxury` | #C5C0B8 warm grey | #776B61 dark taupe, #343638 graphite | #4A352B smoked walnut | #98734D bronze, #F1EBDD ivory | media rooms, feature walls |
 
+Colours from the user's own reference images: skill `house-color-system` (`build_color_system`, `house_palette`).
+
 Room recipes: `entrance`, `living`, `family`, `kitchen_warm`, `kitchen_minimal`, `master_bedroom`,
 `bathroom_light`, `bathroom_dark`, `corridor_stair`.
 

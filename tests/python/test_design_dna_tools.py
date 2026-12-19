@@ -1,4 +1,4 @@
-"""Tests of the ten Design DNA MCP tools (mcp_server/design_dna/tools.py) without SketchUp.
+"""Tests of the eleven Design DNA MCP tools (mcp_server/design_dna/tools.py) without SketchUp.
 
 SketchUp is replaced by `FakeSketchUp`, which records every command; the library is a copy in a temporary
 folder, so the repository's own analyses are never changed.
@@ -67,9 +67,9 @@ def refused(name, args, call=None):
 
 
 # ---------------------------------------------------------------- definitions
-def test_the_ten_tools_are_served_with_schemas_that_match_the_models():
+def test_the_eleven_tools_are_served_with_schemas_that_match_the_models():
     served = {t["name"]: t for t in server.TOOLS}
-    assert len(tool_defs.TOOLS) == 10 and set(tools.INPUTS) == set(tools.HANDLERS) == tool_defs.NAMES <= set(served)
+    assert len(tool_defs.TOOLS) == 11 and set(tools.INPUTS) == set(tools.HANDLERS) == tool_defs.NAMES <= set(served)
     for t in tool_defs.TOOLS:
         model, schema = tools.INPUTS[t["name"]], served[t["name"]]["inputSchema"]
         assert set(schema["properties"]) == set(model.model_fields), t["name"]
