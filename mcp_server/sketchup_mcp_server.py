@@ -128,8 +128,20 @@ def _parse_front_matter(text: str) -> dict:
     for line in m.group(1).splitlines():
         if ":" in line:
             k, v = line.split(":", 1)
-            meta[k.strip()] = v.strip().strip('"').strip("'")
+            meta[k.strip()] = _yaml_scalar(v.strip())
     return meta
+
+
+def _yaml_scalar(v: str) -> str:
+    """One-line YAML value: "double quoted" (JSON escapes), 'single quoted' ('' is ') or plain."""
+    if len(v) >= 2 and v[0] == v[-1] == '"':
+        try:
+            return json.loads(v)
+        except ValueError:
+            return v[1:-1]
+    if len(v) >= 2 and v[0] == v[-1] == "'":
+        return v[1:-1].replace("''", "'")
+    return v
 
 
 def list_skills() -> list[dict]:
@@ -471,9 +483,13 @@ def call_tool(name: str, args: dict) -> dict:
 # JSON-RPC over stdio
 # ----------------------------------------------------------------------------
 def handle(msg: dict) -> dict | None:
+    if not isinstance(msg, dict):
+        return {"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "Invalid Request: expected an object"}}
     method = msg.get("method")
     mid = msg.get("id")
     params = msg.get("params") or {}
+    if not isinstance(params, dict):
+        params = {}
     is_request = "id" in msg
 
     def ok(result):
@@ -543,6 +559,8 @@ def serve():
             stdout.write((json.dumps(out) + "\n").encode("utf-8"))
             stdout.flush()
             continue
+        if msg == []:  # JSON-RPC: an empty batch is one invalid request
+            msg = None
         batch = msg if isinstance(msg, list) else [msg]
         replies = []
         for m in batch:
@@ -550,7 +568,8 @@ def serve():
                 r = handle(m)
             except Exception as e:  # noqa: BLE001
                 traceback.print_exc(file=sys.stderr)
-                r = {"jsonrpc": "2.0", "id": m.get("id"), "error": {"code": -32603, "message": str(e)}}
+                r = {"jsonrpc": "2.0", "id": m.get("id") if isinstance(m, dict) else None,
+                     "error": {"code": -32603, "message": str(e)}}
             if r is not None:
                 replies.append(r)
         if not replies:

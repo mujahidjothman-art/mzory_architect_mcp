@@ -116,10 +116,12 @@ module MzoryArchitect
       where = "#{bname}.#{key}"
       case spec[:type]
       when :number
-        n = Float(v)
+        n = number!(where, v) { Float(v) }
+        raise ArgumentError, "#{where}: expected a finite number, got #{v.inspect}" unless n.finite?
+
         check_range(where, spec, n)
       when :integer
-        n = Integer(v.is_a?(Float) ? v.round : v)
+        n = number!(where, v) { v.is_a?(Float) ? Integer(v.round) : (v.is_a?(String) ? Integer(v.strip, 10) : Integer(v)) }
         check_range(where, spec, n)
       when :string
         v.to_s
@@ -153,6 +155,13 @@ module MzoryArchitect
       end
     rescue TypeError
       raise ArgumentError, "#{where}: invalid value #{v.inspect}"
+    end
+
+    # "abc" as a number names the parameter instead of Ruby's bare "invalid value for Float()".
+    def number!(where, v)
+      yield
+    rescue ArgumentError, TypeError, FloatDomainError
+      raise ArgumentError, "#{where}: expected a number, got #{v.inspect}"
     end
 
     def check_range(where, spec, n)

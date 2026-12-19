@@ -90,8 +90,15 @@ module MzoryArchitect
     end
     menu.set_validation_proc(item2) { Settings.unrestricted_ruby? ? MF_CHECKED : MF_UNCHECKED }
 
-    # Start quietly a moment after SketchUp finishes loading.
-    UI.start_timer(2, false) { start_server(true) } if Settings.autostart?
+    # Start quietly a moment after SketchUp finishes loading. The timer is stopped before anything
+    # else: SketchUp repeats a one-shot timer while its block shows a message box (the "port in use"
+    # message), which would open a new box every 2 seconds.
+    if Settings.autostart?
+      autostart = UI.start_timer(2, false) do
+        UI.stop_timer(autostart)
+        start_server(true)
+      end
+    end
     file_loaded(__FILE__)
   end
 end

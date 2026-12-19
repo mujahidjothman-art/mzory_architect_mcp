@@ -1,6 +1,6 @@
 ---
 name: gypsum-ceilings
-description: Designs and builds realistic suspended gypsum-board (drywall) false ceilings in SketchUp – flat with shadow gap, perimeter bulkhead, LED cove (indirect light) with lip and wash, double tray, floating panel with hidden LED, coffered ceilings with stepped mouldings and gold bead, and classical cornices – with plenum checks for downlights and AC ducts, clear-height checks, downlight layout and framing guidance. Load it for any false ceiling, suspended ceiling, cove light, bulkhead, coffer or cornice request. Arabic triggers – جبس بورد، جبسن بورد، سقف ثانوي، سقف مستعار، سقف معلق، ديكور جبس، إنارة مخفية، كوف لايت، بلكهيد، سقف بطبقتين، كورنيش، كرانيش، سبوت لايت. Also: Design DNA from reference images (ceiling / Design DNA).
+description: "Designs and builds realistic suspended gypsum-board (drywall) false ceilings in SketchUp – flat with shadow gap, perimeter bulkhead, LED cove (indirect light) with lip and wash, double tray, floating panel with hidden LED, coffered ceilings with stepped mouldings and gold bead, and classical cornices – with plenum checks for downlights and AC ducts, clear-height checks, downlight layout and framing guidance. Load it for any false ceiling, suspended ceiling, cove light, bulkhead, coffer or cornice request. Arabic triggers – جبس بورد، جبسن بورد، سقف ثانوي، سقف مستعار، سقف معلق، ديكور جبس، إنارة مخفية، كوف لايت، بلكهيد، سقف بطبقتين، كورنيش، كرانيش، سبوت لايت. Also: Design DNA from reference images (ceiling / Design DNA)."
 ---
 # Gypsum-board ceilings (أسقف الجبس بورد)
 

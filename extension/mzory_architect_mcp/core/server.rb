@@ -140,6 +140,9 @@ module MzoryArchitect
 
     def process(line)
       req = JSON.parse(line)
+      # A reply is always sent, so the MCP server never waits for nothing.
+      return { ok: false, error: 'request must be a JSON object' } unless req.is_a?(Hash)
+
       started = Time.now
       result = Dispatcher.handle(req)
       { id: req['id'], ok: true, result: result, ms: ((Time.now - started) * 1000).round }

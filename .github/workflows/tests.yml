@@ -19,14 +19,19 @@ jobs:
 
   ruby:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 2.7 = SketchUp 2022-2023; 3.2 = SketchUp 2024 and later
+        ruby: ["2.7", "3.2"]
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "2.7"
+          ruby-version: ${{ matrix.ruby }}
       - name: Builder tests on the mock SketchUp API
         run: |
-          # the last minitest for Ruby 2.7; newer ones need Ruby 3 and stop the job here
+          # 5.26.1 is the last minitest for Ruby 2.7; newer ones need Ruby 3 and stop the job here
           gem install minitest -v 5.26.1 --no-document
           status=0
           for t in tests/ruby/test_*.rb; do
