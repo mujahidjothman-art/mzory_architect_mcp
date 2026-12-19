@@ -17,7 +17,7 @@ module MzoryArchitect
       list_builders build list_calculators calc
       create_scene set_camera view_preset zoom_extents set_shadows capture_view
       save_model export_model export_blender undo select quantities run_ruby qc_scan
-      list_plugins plugin_commands plugin_run plugin_build
+      list_plugins plugin_commands plugin_run plugin_build library_preview library_insert
     ].freeze
 
     def handle(request)
@@ -608,6 +608,21 @@ module MzoryArchitect
       e = r.delete(:entity)
       r[:created] = summarize(e) if e && e.valid?
       { recipe: p['recipe'] }.merge(r)
+    end
+
+    # ---------------------------------------------------------------
+    # the user's own .skp library (indexed by the MCP server)
+    # ---------------------------------------------------------------
+
+    def cmd_library_preview(p)
+      Library.preview(p)
+    end
+
+    def cmd_library_insert(p)
+      ctx = BuildContext.new(model)
+      data = operation("MCP library #{File.basename(p['path'].to_s, '.*')}") { Library.insert(model, p, ctx) }
+      { created: ctx.created.select(&:valid?).map { |e| summarize(e) }, notes: ctx.notes, warnings: ctx.warnings }
+        .merge(data)
     end
 
     def cmd_run_ruby(p)
