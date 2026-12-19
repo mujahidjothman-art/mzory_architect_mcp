@@ -285,10 +285,18 @@ class ApplyPalette(Input):
         return self
 
 
+class BuildColorSystem(Input):
+    folder: str = Field(min_length=1)
+    families: Optional[int] = Field(default=None, ge=1, le=8)
+    save: bool = True
+    apply: bool = False
+    family: Optional[str] = None
+
+
 INPUTS = {"save_analysis": SaveAnalysis, "list_styles": ListStyles, "get_style_dna": GetStyleDna,
           "calculate_lighting": CalculateLighting, "check_layout": CheckLayout, "check_kitchen": CheckKitchen,
           "create_column": CreateColumn, "create_molding": CreateMolding, "place_furniture": PlaceFurniture,
-          "apply_palette": ApplyPalette}
+          "apply_palette": ApplyPalette, "build_color_system": BuildColorSystem}
 
 
 # ------------------------------------------------------------------ library helpers
@@ -682,8 +690,35 @@ def apply_palette(a, call):
                        ": " + "، ".join(f"{m['hex']} ({m['role']})" for m in made if not m["texture"]) + "."}
 
 
+def build_color_system(a, call):
+    from . import color_system
+    folder = os.path.expanduser(a.folder)
+    if not os.path.isdir(folder):
+        raise ToolError(f"المجلد غير موجود: {a.folder}. ضع صورك (jpg أو png) في مجلد واحد وأعطني مساره الكامل.")
+    try:
+        res = color_system.build(folder, a.families)
+    except ImportError:
+        raise ToolError("قراءة ألوان الصور تحتاج مكتبة Pillow: نفّذ  python -m pip install pillow  ثم أعد تشغيل Claude.") from None
+    path = None
+    if a.save:
+        path = os.path.join(folder, "color_system.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False, indent=1)
+    keep = ("id", "name", "images", "walls", "ceiling", "upholstery", "deep", "accent", "wood", "dark", "metal", "proportions_pct", "notes")
+    fams = [{k: f[k] for k in keep} for f in res["families"]]
+    applied = None
+    if a.apply:
+        r = call("build", {"builder": "house_palette", "params": {"palette": {"families": fams}, "family": a.family or ""}})
+        applied = (r.get("data") or {}).get("palette", {}).get("id") if isinstance(r, dict) else None
+    elif a.family and a.family not in [f["id"] for f in fams]:
+        _unknown("العائلة اللونية", a.family, [f["id"] for f in fams])
+    return {"families": fams, "images": res["images"], "saved": path, "applied_family": applied, "notes": res["notes"],
+            "summary": f"{res['images']} صورة ← {len(fams)} عائلات لونية: " + "؛ ".join(f"{f['id']} ({len(f['images'])} صور)" for f in fams)
+                       + (f". العائلة الفعّالة في النموذج: {applied}." if applied else ".")}
+
+
 HANDLERS = {f.__name__: f for f in (save_analysis, list_styles, get_style_dna, calculate_lighting, check_layout, check_kitchen,
-                                    create_column, create_molding, place_furniture, apply_palette)}
+                                    create_column, create_molding, place_furniture, apply_palette, build_color_system)}
 
 
 def _parse(model, args, head="المدخلات غير صحيحة"):
