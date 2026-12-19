@@ -1,0 +1,160 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "contemporary_walnut_luxe",
+ "names": [
+  "contemporary warm luxe TV wall (travertine + walnut)",
+  "contemporary warm luxury (walnut + onyx-light)"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l01_wood_panels_orange_chairs"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l10_travertine_tv_wall"
+  }
+ ],
+ "concepts": [
+  "double-height walnut wall with a backlit textured stone strip; cream L-sofa and two rust tub chairs around a round dark table",
+  "a rounded travertine slab floats in front of a full-height travertine panel; walnut slats, lit walnut shelves and a floating walnut console with brass strip"
+ ],
+ "why_it_works": [
+  "backlit stone strip = focal point",
+  "floating console reads light",
+  "layering of planes with backlight",
+  "rust chairs are the 10 % accent against walnut and cream",
+  "travertine + walnut + brass palette",
+  "vertical rhythm of panels and light reveals suits the double height"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "walnut panels",
+    "hex_material": "#5E4430",
+    "hex_sampled": "#65472E",
+    "share_pct": 45,
+    "material": "walnut veneer panels",
+    "finish": "satin"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "travertine",
+    "hex_material": "#E6DBC9",
+    "hex_sampled": "#DDD1BF",
+    "share_pct": 50,
+    "material": "vein-cut travertine",
+    "finish": "honed"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "cream sofa / white marble floor",
+    "hex_material": "#EDE8E2",
+    "hex_sampled": "#C7BCAE",
+    "share_pct": 30,
+    "material": "bouclé, polished marble",
+    "finish": "matt / polished"
+   },
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "taupe curtains",
+    "hex_material": "#8E7660",
+    "hex_sampled": "#82664C",
+    "share_pct": 15,
+    "material": "linen-look blackout + sheers",
+    "finish": "matt"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "walnut",
+    "hex_material": "#5E4430",
+    "hex_sampled": "#493629",
+    "share_pct": 30,
+    "material": "walnut veneer/slats",
+    "finish": "satin"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "cream walls / marble floor",
+    "hex_material": "#EAE3D8",
+    "hex_sampled": "#C5B5A0",
+    "share_pct": 15,
+    "material": "paint, polished marble",
+    "finish": "matt / polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "rust orange + leather brown",
+    "hex_material": "#B5562C",
+    "hex_sampled": "#A37D59",
+    "share_pct": 10,
+    "material": "velvet chairs, leather cushions",
+    "finish": "velvet / leather"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "brass",
+    "hex_material": "#B08D57",
+    "hex_sampled": "#A99986",
+    "share_pct": 5,
+    "material": "brushed brass strip",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 2,
+  "layers_used": {
+   "general": 2,
+   "accent": 2,
+   "decorative": 1
+  },
+  "cct_k": {
+   "2700-3000": 1,
+   "3000": 1
+  },
+  "target_lux": {
+   "150.0": 2
+  },
+  "power_density_w_m2": {
+   "min": 4.71,
+   "median": 4.755,
+   "max": 4.8,
+   "n": 2
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.52,
+   "median": 0.525,
+   "max": 0.53,
+   "n": 2
+  }
+ },
+ "furniture_types": [
+  "L sectional",
+  "area rug",
+  "floating TV console",
+  "lit shelving column",
+  "round coffee table",
+  "tub armchairs"
+ ],
+ "profiles": {
+  "gypsum cove (raft edge)": 2,
+  "recessed linear light slot": 1,
+  "reed / flute (one module)": 1
+ },
+ "materials": [
+  "bouclé, polished marble",
+  "brushed brass strip",
+  "linen-look blackout + sheers",
+  "paint, polished marble",
+  "vein-cut travertine",
+  "velvet chairs, leather cushions",
+  "walnut veneer panels",
+  "walnut veneer/slats"
+ ]
+}

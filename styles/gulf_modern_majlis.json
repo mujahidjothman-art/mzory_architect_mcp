@@ -1,0 +1,242 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "gulf_modern_majlis",
+ "names": [
+  "contemporary Gulf majlis (light, symmetric)",
+  "contemporary Gulf majlis (tufted modular)",
+  "contemporary luxury majlis (Gulf modern)"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l06_majlis_symmetric_noura_faris"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l07_majlis_wave_wall_chandelier"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l14_majlis_tv_glass_chandelier_gd"
+  }
+ ],
+ "concepts": [
+  "four soft curvy sofas face each other along a central axis ending in a glazed wall and a sculptural glass chandelier",
+  "a calm warm-neutral box whose single focal point is the lit white wave wall on the axis, framed by dark walnut and repeated in the flowing glass chandelier",
+  "long symmetric majlis toward a white TV wall with a marble console; tufted modular sofas; butterfly glass chandelier; linear ceiling lights"
+ ],
+ "why_it_works": [
+  "chandelier as the only exuberant element",
+  "chandelier cluster marks the centre",
+  "contrast of value: dark walnut panels (#2F221A) frame the light relief (#A99E95) -> depth",
+  "light grey-beige with oak panels: calm",
+  "one focal point: the brightest and lightest surface (wave relief) sits behind the main sofa on the axis",
+  "rhythm: vertical fluted strips, LED lines and panels repeat at regular intervals",
+  "strict bilateral symmetry about the entrance axis (sofas, armchairs, lamps, niches, slats)",
+  "strict symmetry and a long axis",
+  "symmetry and a strong axis",
+  "texture contrast: relief, fluting, bouclé, woven pouf, veined marble on an otherwise plain shell",
+  "the chandelier repeats the wave motif in glass, tying ceiling and wall",
+  "tone-on-tone greige with marble and bronze"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "light grey-beige",
+    "hex_material": "#E3DFD9",
+    "hex_sampled": "#ABA8A4",
+    "share_pct": 60,
+    "material": "bouclé, plaster, rug",
+    "finish": "matt"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "warm greige shell (ceiling, plaster, rug, upholstery)",
+    "hex_material": "#D8D0C6",
+    "hex_sampled": "#B1A89F",
+    "share_pct": 60,
+    "material": "matt emulsion / bouclé / wool-viscose rug",
+    "finish": "matt"
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "greige",
+    "hex_material": "#E0D8CE",
+    "hex_sampled": "#A99788",
+    "share_pct": 60,
+    "material": "bouclé, wool rug",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "oak panels",
+    "hex_material": "#B59C7E",
+    "hex_sampled": "#9D9690",
+    "share_pct": 20,
+    "material": "oak veneer with LED",
+    "finish": "satin"
+   },
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "taupe curtains & cushions",
+    "hex_material": "#8C7766",
+    "hex_sampled": "#786D65",
+    "share_pct": 15,
+    "material": "linen, velvet",
+    "finish": "matt"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "dark walnut",
+    "hex_material": "#4A3527",
+    "hex_sampled": "#2F221A",
+    "share_pct": 25,
+    "material": "walnut veneer on MDF, armchairs in chocolate velvet/bouclé",
+    "finish": "satin (veneer), matt (fabric)"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "white relief / white sofas",
+    "hex_material": "#EDE8E2",
+    "hex_sampled": "#CFCAC6",
+    "share_pct": 10,
+    "material": "gypsum/GRG relief in matt white; ivory bouclé",
+    "finish": "matt"
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "brown wood/fabric wall panels",
+    "hex_material": "#6E5A48",
+    "hex_sampled": "#615145",
+    "share_pct": 20,
+    "material": "wood veneer, fabric",
+    "finish": "satin"
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "white TV wall + marble",
+    "hex_material": "#EFECE8",
+    "hex_sampled": "#C2B2A2",
+    "share_pct": 15,
+    "material": "lacquer, Calacatta-type marble",
+    "finish": "matt / polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "marble & black",
+    "hex_material": "#EAE6E0",
+    "hex_sampled": "#4E443E",
+    "share_pct": 5,
+    "material": "marble block tables, black floor lamps",
+    "finish": "polished"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "bronze / champagne metal",
+    "hex_material": "#8C6A4A",
+    "hex_sampled": "#5D4634",
+    "share_pct": 3,
+    "material": "PVD bronze stainless steel",
+    "finish": "brushed satin"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "white-grey veined marble",
+    "hex_material": "#E9E6E2",
+    "hex_sampled": "#ACA39A",
+    "share_pct": 2,
+    "material": "Calacatta-type marble (or porcelain slab)",
+    "finish": "polished"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "warm light 2700-3000 K",
+    "hex_material": null,
+    "hex_sampled": "#CEB79C",
+    "share_pct": null,
+    "material": "LED",
+    "finish": null
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "bronze",
+    "hex_material": "#8C6A4A",
+    "hex_sampled": "#44372E",
+    "share_pct": 5,
+    "material": "bronze table bases",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 3,
+  "layers_used": {
+   "general": 3,
+   "task": 2,
+   "accent": 3,
+   "decorative": 3
+  },
+  "cct_k": {
+   "3000": 2,
+   "2700-3000": 1
+  },
+  "target_lux": {
+   "200.0": 2,
+   "null": 1
+  },
+  "power_density_w_m2": {
+   "min": 5.26,
+   "median": 5.32,
+   "max": 5.38,
+   "n": 2
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.58,
+   "median": 0.59,
+   "max": 0.6,
+   "n": 2
+  }
+ },
+ "furniture_types": [
+  "3-seat sofa",
+  "area rug",
+  "block coffee table",
+  "curved sofas",
+  "floating marble console",
+  "long sofa",
+  "marble block tables",
+  "organic coffee tables",
+  "round pouf",
+  "round side table with table lamp",
+  "sculptural glass chandelier",
+  "tub armchair",
+  "tufted modular sofas"
+ ],
+ "profiles": {
+  "recessed linear light slot": 2,
+  "ceiling band with cove and recessed track": 1,
+  "reed (one flute of the fluted strip)": 1,
+  "shadow joint between walnut panels (the 10 × 18 mm void)": 1
+ },
+ "materials": [
+  "Calacatta-type marble (or porcelain slab)",
+  "LED",
+  "PVD bronze stainless steel",
+  "bouclé, plaster, rug",
+  "bouclé, wool rug",
+  "bronze table bases",
+  "gypsum/GRG relief in matt white; ivory bouclé",
+  "lacquer, Calacatta-type marble",
+  "linen, velvet",
+  "marble block tables, black floor lamps",
+  "matt emulsion / bouclé / wool-viscose rug",
+  "oak veneer with LED",
+  "walnut veneer on MDF, armchairs in chocolate velvet/bouclé",
+  "wood veneer, fabric"
+ ]
+}

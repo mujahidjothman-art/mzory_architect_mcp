@@ -121,6 +121,33 @@ class TestMcpEndToEnd(unittest.TestCase):
         r = self.call("read_skill", {"name": "../secrets"})
         self.assertTrue(r["isError"])
 
+    def test_06b_design_dna_tools_reach_the_ruby_builders(self):
+        """The parameters the Python tools send are the ones the Ruby builders accept."""
+        try:
+            import pydantic  # noqa: F401
+        except ImportError:
+            self.skipTest("pydantic is not installed")
+        image = "l07_majlis_wave_wall_chandelier"
+        square = [[0, 0], [5000, 0], [5000, 4000], [0, 4000]]
+        for name, args in [
+            ("create_column", {"order": "ionic", "diameter_mm": 400, "positions": [[9000, 0, 0]]}),
+            ("create_molding", {"from_image": image, "profile_name": "cove", "path": square, "z_mm": 3200}),
+            ("create_molding", {"preset": "corinthian_cornice", "module_mm": 200, "path": square, "z_mm": 3000, "side": "inside"}),
+            ("apply_palette", {"image": image, "textures": False}),
+            ("place_furniture", {"type": "sofa", "x": 2500, "y": 3400, "w": 2400, "d": 950, "h": 880, "rotation_deg": 180, "lod": 3,
+                                 "material": "DNA l07 secondary dark walnut", "source_image": image, "tag": "inferred", "confidence": 0.5}),
+            ("place_furniture", {"type": "coffee_table", "x": 2500, "y": 2100, "w": 1200, "d": 700, "h": 380}),
+        ]:
+            r = self.call(name, args)
+            self.assertFalse(r["isError"], (name, r["content"][0]["text"]))
+        r = self.text(self.call("check_layout", {"room": {"length_mm": 5000, "width_mm": 4000}, "from_model": True}))
+        self.assertEqual(r["items"], 2)
+        gap = [m["mm"] for m in r["measurements"] if m["measure"] == "front_clearance"]
+        self.assertEqual(gap, [475])  # (3400 - 950 / 2) - (2100 + 700 / 2), read back from the model
+        bad = self.call("place_furniture", {"type": "sofa", "x": 0, "y": 0, "w": 2400, "d": 950, "h": 880, "material": "no_such"})
+        self.assertTrue(bad["isError"])
+        self.assertIn("رفض سكتش أب", bad["content"][0]["text"])
+
     def test_07_unknown_method(self):
         r = self.rpc("does/not/exist")
         self.assertEqual(r["error"]["code"], -32601)

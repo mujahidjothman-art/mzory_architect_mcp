@@ -1,0 +1,679 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "kitchens",
+  "id": "k06_arched_open_plan",
+  "file": "design_refs/kitchens/k06_arched_open_plan.jpg",
+  "size_px": [
+   736,
+   1307
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "open-plan kitchen + living + dining"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "worktop height as reference",
+  "reference": {
+   "value": {
+    "element": "worktop height",
+    "assumed_mm": 900
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "front edge of the counter above the plinth"
+  },
+  "warning": "one-point perspective; depths ±20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 4000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "kitchen zone behind the arch"
+  },
+  "width_mm": {
+   "value": 3500,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "kitchen zone behind the arch"
+  },
+  "ceiling_height_mm": {
+   "value": 3000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "wall units run to the ceiling"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "soft modern (arches + warm wood)",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "lit arches, curved peninsula"
+  },
+  "style_key": "soft_modern_arches",
+  "concept": {
+   "value": "the kitchen is framed by a big lit arch; a curved peninsula with stools links it to the living room",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "arches as frames and light lines",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "visible"
+   },
+   {
+    "value": "all-curved language: arches, peninsula, round table",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "warm monochrome beige + walnut",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "warm beige plaster & floor",
+   "hex_sampled": "#C49975",
+   "hex_material": "#E5D6C3",
+   "share_pct": 60,
+   "material": "matt plaster, polished porcelain",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "walls/floor"
+  },
+  {
+   "role": "secondary",
+   "name": "walnut",
+   "hex_sampled": "#7E5332",
+   "hex_material": "#7A5636",
+   "share_pct": 20,
+   "material": "walnut veneer, fluted column",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "lower fronts, column"
+  },
+  {
+   "role": "secondary",
+   "name": "white fronts",
+   "hex_sampled": "#DCB791",
+   "hex_material": "#EDE8E2",
+   "share_pct": 15,
+   "material": "white matt lacquer",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "uppers"
+  },
+  {
+   "role": "accent",
+   "name": "black / brass",
+   "hex_sampled": "#4A270F",
+   "hex_material": "#1E1E1E",
+   "share_pct": 5,
+   "material": "black stool legs, brass foot rings",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "stools"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   736,
+   1307
+  ],
+  "colours": [
+   {
+    "hex": "#C49975",
+    "share_pct": 18.1,
+    "luminance": 160
+   },
+   {
+    "hex": "#AF8564",
+    "share_pct": 16.0,
+    "luminance": 140
+   },
+   {
+    "hex": "#996F4F",
+    "share_pct": 12.7,
+    "luminance": 118
+   },
+   {
+    "hex": "#AD7B52",
+    "share_pct": 11.8,
+    "luminance": 131
+   },
+   {
+    "hex": "#4A270F",
+    "share_pct": 11.7,
+    "luminance": 45
+   },
+   {
+    "hex": "#7E5332",
+    "share_pct": 11.4,
+    "luminance": 90
+   },
+   {
+    "hex": "#BD8C63",
+    "share_pct": 9.3,
+    "luminance": 147
+   },
+   {
+    "hex": "#DCB791",
+    "share_pct": 8.9,
+    "luminance": 188
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "arches",
+    "material": "gypsum board on curved studs with recessed LED channel"
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "lit edge line"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "stools",
+   "type": "counter stools",
+   "count": 2,
+   "style": "quilted upholstered counter stools on black/brass frame",
+   "dims_mm": {
+    "value": {
+     "seat_h": 650,
+     "w": 450,
+     "d": 480
+    },
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: counter 900 mm -> seat 600-650 mm; 610 mm (24 in) width per seat"
+   },
+   "details": {
+    "value": "quilted upholstered counter stools on black/brass frame",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "quilted beige fabric, black metal",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "sofa",
+   "type": "sectional sofa",
+   "count": 1,
+   "style": "low modern",
+   "dims_mm": {
+    "value": {
+     "w": 2800,
+     "d": 950,
+     "h": 780
+    },
+    "tag": "assumed",
+    "confidence": 0.4,
+    "source": "partly visible"
+   },
+   "details": {
+    "value": "beige fabric, knit cushions",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "boucle/fabric",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "coffee_table",
+   "type": "round coffee table",
+   "count": 1,
+   "style": "marble top on fluted wood drum",
+   "dims_mm": {
+    "value": {
+     "d": 900,
+     "h": 400
+    },
+    "tag": "assumed",
+    "confidence": 0.45,
+    "source": "proportion"
+   },
+   "details": {
+    "value": "fluted walnut base",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "marble, walnut",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "kitchen cabinets",
+    "carcass": {
+     "value": "18 mm moisture-resistant MDF/chipboard (V313), 8 mm back in a groove, 100-150 mm plinth on adjustable legs",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 14749 practice"
+    },
+    "fronts": {
+     "value": "lacquer + walnut veneer",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "front finish in the image"
+    },
+    "hardware": {
+     "value": "concealed soft-close hinges, full-extension drawer runners (e.g. Blum/Hettich), 2-3 mm front gaps",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "worktop": {
+     "value": "20 mm quartz, curved",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "edge thickness and veining in the image"
+    },
+    "sequence": [
+     "survey",
+     "shop drawings",
+     "carcasses",
+     "install & level",
+     "worktop template",
+     "worktop",
+     "fronts & adjust",
+     "appliances",
+     "LED"
+    ]
+   },
+   {
+    "piece": "gypsum ceiling",
+    "frame": {
+     "value": "12.5 mm gypsum board on galvanised C/U channels at 400-600 mm, hangers at ≤1200 mm; arched portals 100 mm deep with LED channel",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 13964 / manufacturer systems (Knauf, Gyproc)"
+    },
+    "sequence": [
+     "levels & setting out",
+     "hangers",
+     "main/cross channels",
+     "board",
+     "LED profiles",
+     "joint tape",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "linear LED coves in the ceiling + downlights",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "task": [
+    {
+     "value": "under-cabinet LED",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible"
+    }
+   ],
+   "accent": [
+    {
+     "value": "LED in arches, niches, peninsula base",
+     "tag": "visible",
+     "confidence": 0.9,
+     "evidence": "visible"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "globe linear pendant over dining",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "2700",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 4000,
+    "W_mm": 3500,
+    "H_mm": 3000,
+    "room_type": "kitchen",
+    "work_plane_mm": 900,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 300.0,
+   "room_index_K": 0.889,
+   "UF": 0.433,
+   "required_lm": 12125,
+   "fixtures": 14,
+   "grid": "2 x 7",
+   "spacing_mm": [
+    571,
+    1750
+   ],
+   "achieved_lux": 311.9,
+   "power_density_w_m2": 9.0,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": {
+     "name": "perimeter dropped ceiling / raft",
+     "drop_mm": 150,
+     "finish": "gypsum board, matt white"
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "linear cove slots, arched gypsum portals with edge LED"
+   }
+  ],
+  "details": [
+   {
+    "value": "linear cove slots, arched gypsum portals with edge LED",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible glow"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "clean edges"
+  }
+ },
+ "kitchen": {
+  "layout": {
+   "value": "straight run + L corner, curved peninsula with seating",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible"
+  },
+  "work_triangle": {
+   "calculator": "kitchen_work_triangle",
+   "inputs": {
+    "sink": [
+     2200,
+     2200
+    ],
+    "cooktop": [
+     1200,
+     3400
+    ],
+    "fridge": [
+     300,
+     3000
+    ],
+    "island_blocks_leg": false,
+    "aisle_width": 1100
+   },
+   "result": {
+    "legs_mm": {
+     "sink_cooktop": 1562,
+     "cooktop_fridge": 985,
+     "fridge_sink": 2062
+    },
+    "legs_ft": {
+     "sink_cooktop": 5.12,
+     "cooktop_fridge": 3.23,
+     "fridge_sink": 6.76
+    },
+    "total_mm": 4608,
+    "total_ft": 15.12,
+    "ok": false
+   },
+   "checks": [
+    {
+     "rule": "Triangle leg sink_cooktop",
+     "value": 1562,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg cooktop_fridge",
+     "value": 985,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": false
+    },
+    {
+     "rule": "Triangle leg fridge_sink",
+     "value": 2062,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle total",
+     "value": 4608,
+     "limit": "<= 7925 mm (26 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Work aisle (one cook)",
+     "value": 1100,
+     "limit": ">= 1067 mm",
+     "ok": true
+    },
+    {
+     "rule": "Island/peninsula intersects a leg",
+     "value": "no",
+     "limit": "no leg cut by more than 12 in (305 mm)",
+     "ok": true
+    }
+   ],
+   "tag": "inferred",
+   "confidence": 0.4,
+   "note": "positions estimated from the image (plan not visible); NKBA Kitchen Planning Guidelines 2012+"
+  },
+  "dimensions": {
+   "worktop_height_mm": {
+    "value": 900,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "NKBA: 36 in (914 mm) standard; EN 1116: 850-950"
+   },
+   "base_depth_mm": {
+    "value": 600,
+    "tag": "assumed",
+    "confidence": 0.65,
+    "source": "EN 1116 / common practice"
+   },
+   "wall_unit_depth_mm": {
+    "value": 350,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "common practice"
+   },
+   "wall_unit_bottom_mm": {
+    "value": 1450,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: 15-18 in (380-460 mm) above the worktop"
+   },
+   "plinth_mm": {
+    "value": 100,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "100-150 mm"
+   },
+   "peninsula_mm": {
+    "value": {
+     "l": 2000,
+     "w": 700,
+     "h": 900,
+     "radius": 500
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "curved end"
+   }
+  },
+  "materials": [
+   {
+    "value": "white matt uppers, walnut lowers, cream quartz top",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "appliances": [
+   {
+    "value": "black fridge, built-in oven, gas hob, black hood",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ],
+  "storage": [
+   {
+    "value": "lit side shelves, fluted column with lit niches",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "facade": null,
+ "columns_ornament": null,
+ "profiles": [
+  {
+   "name": "gypsum cove (perimeter raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -15
+    ],
+    [
+     40,
+     -15
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     -8
+    ],
+    [
+     1.2,
+     -8
+    ],
+    [
+     1.2,
+     -4
+    ],
+    [
+     0,
+     -4
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "typical raft with cove; drop 15 cm, lip 4 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size and where the door is",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "the 4th wall (behind the camera) and the fridge position when not visible",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "out of frame"
+  },
+  {
+   "value": "appliance models and sizes",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  },
+  {
+   "value": "worktop and front materials (real product)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "services: sink drain, gas/electric hob, extraction route",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  }
+ ],
+ "to_raise_accuracy": [
+  "kitchen plan with dimensions, door and window",
+  "ceiling height and beams",
+  "chosen appliances (fridge, oven, hob, hood)",
+  "front / worktop samples"
+ ]
+}

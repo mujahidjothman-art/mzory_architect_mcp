@@ -102,14 +102,17 @@ module MzoryArchitect
       g
     end
 
-    def nightstand(ents, cx, y, mat, handle_mat)
+    def nightstand(ents, cx, y, mat, handle_mat, width = 500)
       g = K.sub(ents, 'Nightstand')
       e = g.entities
-      K.box(e, cx - 250, y, 150, 500, 400, 400, mat, 'Nightstand body')
-      K.box(e, cx - 245, y + 400, 360, 490, 18, 180, mat, 'Drawer front')
-      K.box(e, cx - 245, y + 400, 160, 490, 18, 190, mat, 'Drawer front')
-      [360 + 160, 160 + 165].each { |hz| K.handle(e, 'bar', cx, y + 418, hz, 128, :h, handle_mat) }
-      [[-220, 30], [220, 30], [220, 370], [-220, 370]].each { |dx, dy| K.leg(e, cx + dx, y + dy, 0, 150, 10, 13, handle_mat, 'Nightstand leg') }
+      hw = width / 2.0
+      K.box(e, cx - hw, y, 150, width, 400, 400, mat, 'Nightstand body')
+      K.box(e, cx - hw + 5, y + 400, 360, width - 10, 18, 180, mat, 'Drawer front')
+      K.box(e, cx - hw + 5, y + 400, 160, width - 10, 18, 190, mat, 'Drawer front')
+      bar = width >= 400 ? 128 : 96
+      [360 + 160, 160 + 165].each { |hz| K.handle(e, 'bar', cx, y + 418, hz, bar, :h, handle_mat) }
+      lx = hw - 30
+      [[-lx, 30], [lx, 30], [lx, 370], [-lx, 370]].each { |dx, dy| K.leg(e, cx + dx, y + dy, 0, 150, 10, 13, handle_mat, 'Nightstand leg') }
       lamp(e, cx, y + 200, 550)
       g
     end
@@ -344,6 +347,8 @@ module MzoryArchitect
             throw_material: { type: :string, default: 'fabric_velvet_green' },
             wood_material: { type: :string, default: 'walnut' },
             nightstands: { type: :boolean, default: true },
+            nightstand_width: { type: :number, default: 500, min: 300, max: 700,
+                                desc: 'width of each nightstand, mm (narrow rooms: 350-400)' },
             metal_material: { type: :string, default: 'brass_brushed' }
           }) do |p, ctx|
     # Every soft part is a smoothed RealKit mesh (no visible facets), the parts never share a plane
@@ -405,7 +410,10 @@ module MzoryArchitect
       soft.call('Throw drop', p[:throw_material], [sx * (bw / 2.0 + 52), ty, top - 60], [16, 440, 250], 6)
     end
     if p[:nightstands]
-      [-1, 1].each { |sx| FurnKit.nightstand(e, sx * (hw / 2.0 + 300), 0, p[:wood_material], p[:metal_material]) }
+      nsw = p[:nightstand_width]
+      [-1, 1].each do |sx|
+        FurnKit.nightstand(e, sx * (hw / 2.0 + 50 + nsw / 2.0), 0, p[:wood_material], p[:metal_material], nsw)
+      end
     end
     Geo.place(g, p[:origin], p[:rotation])
     ctx.note("Bed #{bw.round}x#{bl.round}, top of mattress #{top.round} mm. Keep 600-700 mm at the sides and " \

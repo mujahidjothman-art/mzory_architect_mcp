@@ -1,6 +1,6 @@
 ---
 name: interior-design
-description: Furnishes and decorates rooms in SketchUp with realistic, correctly sized furniture and soft furnishings – sofas (2/3-seat, L with chaise) with cushions and pillows, armchairs, coffee tables, dining sets with chair components, beds with headboard, mattress, duvet, pillows and nightstands with lamps, wardrobes, TV walls with slat panels, bookshelves, rugs, curtains with sheers, slatted or classical boiserie wall panelling – using furniture clearances and style palettes. Load it for living rooms, bedrooms, dining rooms, majlis, furniture layout or interior decor. Arabic triggers – أثاث، كنبة، قنفة، صالة، غرفة نوم، سرير، دولاب، خزانة ملابس، طاولة طعام، ديكور داخلي، ستائر، سجادة، مكتبة، تلفزيون، بديل خشب، فوم بانل، تجليد جدران.
+description: Furnishes and decorates rooms in SketchUp with realistic, correctly sized furniture and soft furnishings – sofas (2/3-seat, L with chaise) with cushions and pillows, armchairs, coffee tables, dining sets with chair components, beds with headboard, mattress, duvet, pillows and nightstands with lamps, wardrobes, TV walls with slat panels, bookshelves, rugs, curtains with sheers, slatted or classical boiserie wall panelling – using furniture clearances and style palettes. Load it for living rooms, bedrooms, dining rooms, majlis, furniture layout or interior decor. Arabic triggers – أثاث، كنبة، قنفة، صالة، غرفة نوم، سرير، دولاب، خزانة ملابس، طاولة طعام، ديكور داخلي، ستائر، سجادة، مكتبة، تلفزيون، بديل خشب، فوم بانل، تجليد جدران. Also: Design DNA from reference images (furniture layout / Design DNA).
 ---
 # Interior design and furniture (التصميم الداخلي والأثاث)
 
@@ -150,8 +150,41 @@ Floors and skirting for the room: see the floors-and-finishes skill (`floor_fini
 - Bed with no access on one side; wardrobe doors hitting the bed.
 - Every surface in the same wood or the same white – no contrast or texture.
 
+## Design DNA: furniture layout (furniture-layout)
+**When:** placing furniture in a real room in the style of a reference, or checking a layout. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules (Neufert, Architects' Data, and practice)**
+1. Distances: sofa to coffee table 400-450 mm (reach); walkway 600-900 mm; main route ≥ 900 mm (≥ 915 mm,
+   ADA 2010 403.5.1, when someone uses a wheelchair); conversation distance ≤ 3.0-3.5 m across;
+   TV viewing distance ≈ 1.5-2.5 × the screen diagonal; dining chair pull-out ≥ 900 mm behind the table edge.
+2. Seats: 600-700 mm of sofa per person; a majlis seats along the walls (count the guests the user expects).
+3. Doors and windows first: no furniture in a door swing or in the 600 mm approach in front of a door, no tall
+   unit in front of a window; then run `qc_check` (with the plan JSON from `import_dxf_plan` when there is one) and
+   fix every issue before showing an image.
+4. Focal point: the seating faces the feature wall or the TV wall; the entrance looks at the focal wall
+   (l07, l06, l14 majlis).
+5. Layout types in the references: symmetric majlis rectangle with tables in tandem (3), L-sofa + 2 chairs (4),
+   U-sofa (1), sofa + chair facing TV (3), curved group around drum tables (2).
+6. Translate image sizes to the real room: scale the group to the room, keep the distances of rule 1, not the pixels.
+
+**Examples from the analyses**
+- l07 majlis: gap sofa-table ≈ 900 mm (walkway, not reach) - poufs and side tables compensate.
+- Villa from the DWG (2026-12): the first layout put a sofa in front of a door; `qc_check` with the plan JSON
+  found it and 6 other clashes; after moving: 0 issues.
+
+**Tools**
+| Tool | Use |
+|---|---|
+| `check_layout` | before building (`items`) and after (`from_model: true`): doors, routes, distances, windows. `qc_check` stays the whole-building check with the plan's door arcs |
+| `place_furniture` | same coordinates as `check_layout` (centre, rotation 0 = front toward +Y); realistic by default (skill `lifelike-furniture`); `lod` 1 = quick box study. Each piece is fixed to the ceiling, wall or floor by itself |
+| `qc_check` | after every furniture change |
+
 ## Sources
 - Neufert, *Architects' Data*, 4th ed., Wiley-Blackwell 2012 – furniture dimensions and space allowances (typical practice).
 - NKBA Kitchen Planning Guidelines (2022), G7–G8 seating clearances – https://kb.nkba.org/uploads/2022/05/Kitchen-Planning-Guidelines.pdf
 - 2010 ADA Standards §304.3 turning space, §403.5.1 clear width – https://www.access-board.gov/ada/
 - Local rule: Iraqi / Kurdistan Region codes (egress, fire rating of finishes) take precedence.
+- Neufert, Architects' Data, 4th ed. (Wiley-Blackwell 2012) - furniture and circulation spaces.
+- 2010 ADA Standards for Accessible Design, 403.5.1 and 404.2.4.

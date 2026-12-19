@@ -1,0 +1,102 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_grey_wood_kitchen",
+ "names": [
+  "contemporary grey luxury kitchen"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k04_open_island_dropped_ceiling"
+  }
+ ],
+ "concepts": [
+  "grey and dark-wood island under a dropped square raft with cove; linear pendant; lit glass display"
+ ],
+ "why_it_works": [
+  "ceiling raft frames the island",
+  "dark fluted wood end panel vs. light grey",
+  "plinth LED makes the island float"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "light grey fronts",
+    "hex_material": "#C9C6C0",
+    "hex_sampled": "#B6A797",
+    "share_pct": 50,
+    "material": "matt lacquer",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "dark smoked oak",
+    "hex_material": "#3D2F25",
+    "hex_sampled": "#362A20",
+    "share_pct": 20,
+    "material": "smoked oak veneer, fluted",
+    "finish": "satin"
+   },
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "grey porcelain floor + marble inlay",
+    "hex_material": "#B8B2AA",
+    "hex_sampled": "#A19587",
+    "share_pct": 25,
+    "material": "600×1200 porcelain, marble rug inlay",
+    "finish": "polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k04_open_island_dropped_ceiling",
+    "name": "warm LED",
+    "hex_material": null,
+    "hex_sampled": "#D4C4B1",
+    "share_pct": 5,
+    "material": "3000 K",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "3000": 1
+  },
+  "target_lux": {
+   "300.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 7.8,
+   "median": 7.8,
+   "max": 7.8,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.87,
+   "median": 0.87,
+   "max": 0.87,
+   "n": 1
+  }
+ },
+ "furniture_types": [],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 1
+ },
+ "materials": [
+  "3000 K",
+  "600×1200 porcelain, marble rug inlay",
+  "matt lacquer",
+  "smoked oak veneer, fluted"
+ ]
+}

@@ -1,0 +1,552 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f05_classical_hip_roof_gate",
+  "file": "design_refs/villa_facades/f05_classical_hip_roof_gate.jpg",
+  "size_px": [
+   1152,
+   1440
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "classical villa with gatehouse (aerial)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "car and gate",
+  "reference": {
+   "value": {
+    "element": "car length",
+    "assumed_mm": 4500
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "sports car in the court"
+  },
+  "warning": "aerial oblique view: heights foreshortened"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "neoclassical villa with hipped tile roofs (Gulf / Asian neoclassical)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "hip roofs, balustrades, arched windows, pilasters"
+  },
+  "style_key": "neoclassical_hip_roof",
+  "concept": {
+   "value": "white symmetric body with a projecting arched portico, grey tiled hips repeated on the gatehouse; enclosed by a white wall with pierced panels",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "white walls vs. dark roofs give a crisp silhouette",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "value contrast"
+   },
+   {
+    "value": "repetition of hip roofs on house, portico and gatehouse unifies the composition",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "balustrades and pilasters add classical rhythm",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "white render",
+   "hex_sampled": "#CDCAC4",
+   "hex_material": "#F2EFEA",
+   "share_pct": 60,
+   "material": "smooth render / GRC",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "walls"
+  },
+  {
+   "role": "secondary",
+   "name": "slate grey roof tiles",
+   "hex_sampled": "#4F554E",
+   "hex_material": "#4A4F55",
+   "share_pct": 20,
+   "material": "concrete/clay tiles",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "roofs"
+  },
+  {
+   "role": "secondary",
+   "name": "black wrought iron",
+   "hex_sampled": "#333630",
+   "hex_material": "#2A2A2A",
+   "share_pct": 5,
+   "material": "wrought iron gates/windows",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "gate"
+  },
+  {
+   "role": "accent",
+   "name": "green topiary",
+   "hex_sampled": "#60685F",
+   "hex_material": null,
+   "share_pct": 15,
+   "material": "cloud-pruned trees, hedges",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "garden"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1152,
+   1440
+  ],
+  "colours": [
+   {
+    "hex": "#ADB4BB",
+    "share_pct": 19.2,
+    "luminance": 179
+   },
+   {
+    "hex": "#4F554E",
+    "share_pct": 13.2,
+    "luminance": 83
+   },
+   {
+    "hex": "#8A8E8C",
+    "share_pct": 12.8,
+    "luminance": 141
+   },
+   {
+    "hex": "#60685F",
+    "share_pct": 12.7,
+    "luminance": 102
+   },
+   {
+    "hex": "#78766C",
+    "share_pct": 12.0,
+    "luminance": 118
+   },
+   {
+    "hex": "#333630",
+    "share_pct": 11.2,
+    "luminance": 53
+   },
+   {
+    "hex": "#CDCAC4",
+    "share_pct": 10.0,
+    "luminance": 202
+   },
+   {
+    "hex": "#A6A4A1",
+    "share_pct": 8.9,
+    "luminance": 164
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "mouldings",
+    "material": "GRC cornices, pilasters, balusters"
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "crisp white profiles"
+  },
+  {
+   "value": {
+    "surface": "boundary wall",
+    "material": "rendered wall with pierced GRC panels and lantern piers"
+   },
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "render with GRC mouldings; tiled timber/steel hip roofs",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "3 storeys; central projecting portico with arch and small hip roof; tall arched windows each side",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "near-symmetric about the entrance axis",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 3,
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "window levels"
+  },
+  "storey_height_mm": {
+   "value": 3600,
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "car scale"
+  },
+  "proportions": {
+   "value": "arched windows ≈1:2.5, roof pitch ≈30°",
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "measured"
+  },
+  "openings": {
+   "value": "tall arched windows with keystones, French windows behind balustrades",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "massing": {
+   "value": "main block + projecting portico + side wing with arcade; terrace with balustrade",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": {
+   "value": {
+    "type": "pilasters (Tuscan-like plain capitals)",
+    "D_mm": 400,
+    "ratio": "≈ 1:9"
+   },
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "small in the image"
+  },
+  "ornament": [
+   {
+    "value": "balustrades with ball finials, keystones, cornices at each floor, pierced wall panels",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "eaves cornice",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "neoclassical_stepped_cornice",
+   "module_mm": null,
+   "height_cm": 33.6,
+   "projection_cm": 28.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.8,
+     0.0
+    ],
+    [
+     2.8,
+     4.2
+    ],
+    [
+     2.88,
+     5.29
+    ],
+    [
+     3.12,
+     6.34
+    ],
+    [
+     3.51,
+     7.31
+    ],
+    [
+     4.03,
+     8.16
+    ],
+    [
+     4.67,
+     8.86
+    ],
+    [
+     5.39,
+     9.37
+    ],
+    [
+     6.18,
+     9.69
+    ],
+    [
+     7.0,
+     9.8
+    ],
+    [
+     15.4,
+     9.8
+    ],
+    [
+     15.4,
+     16.8
+    ],
+    [
+     16.8,
+     16.8
+    ],
+    [
+     16.8,
+     18.2
+    ],
+    [
+     17.76,
+     18.29
+    ],
+    [
+     18.68,
+     18.57
+    ],
+    [
+     19.52,
+     19.03
+    ],
+    [
+     20.27,
+     19.63
+    ],
+    [
+     20.87,
+     20.38
+    ],
+    [
+     21.33,
+     21.23
+    ],
+    [
+     21.61,
+     22.14
+    ],
+    [
+     21.79,
+     24.06
+    ],
+    [
+     22.07,
+     24.98
+    ],
+    [
+     22.53,
+     25.82
+    ],
+    [
+     23.13,
+     26.56
+    ],
+    [
+     23.88,
+     27.17
+    ],
+    [
+     24.73,
+     27.63
+    ],
+    [
+     25.64,
+     27.91
+    ],
+    [
+     26.6,
+     28.0
+    ],
+    [
+     28.0,
+     28.0
+    ],
+    [
+     28.0,
+     33.6
+    ],
+    [
+     0.0,
+     33.6
+    ]
+   ],
+   "path": "under the roof eaves",
+   "evidence": "white stepped cornice under the tiles"
+  },
+  {
+   "name": "string course",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "modern_shadow_band",
+   "module_mm": null,
+   "height_cm": 20.0,
+   "projection_cm": 6.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     8.0
+    ],
+    [
+     2.0,
+     8.0
+    ],
+    [
+     2.0,
+     11.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     6.0,
+     20.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "path": "between storeys",
+   "evidence": "flat bands between floors"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "arched portico with steps and potted topiary",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "white boundary wall with pierced panels, lantern piers, gatehouse with hip roof and black wrought-iron double gate",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "landscape": {
+   "value": "cloud-pruned trees, boxwood hedges, flower beds, gravel court",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "lanterns on piers and gatehouse",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "exact moulding profiles (cornices drawn from proportion, not measured)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "resolution"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations"
+ ]
+}

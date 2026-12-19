@@ -1,0 +1,602 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "living_rooms",
+  "id": "l05_rock_wall_u_sofa",
+  "file": "design_refs/living_rooms/l05_rock_wall_u_sofa.jpg",
+  "size_px": [
+   736,
+   917
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "living room (Japandi luxe)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "sofa seat height as reference",
+  "reference": {
+   "value": {
+    "element": "sofa seat height",
+    "assumed_mm": 450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seat top above the floor line"
+  },
+  "warning": "one reference only: sizes ±15-20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 6000,
+   "tag": "inferred",
+   "confidence": 0.4,
+   "evidence": "U sofa ≈4 m"
+  },
+  "width_mm": {
+   "value": 5000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "U sofa ≈4 m"
+  },
+  "ceiling_height_mm": {
+   "value": 2900,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to the sofa / wall panels"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "Japandi luxe / wabi-sabi",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "overall character"
+  },
+  "style_key": "japandi_wabi_sabi",
+  "concept": {
+   "value": "a rough rock-texture wall against fine vertical slats and smooth panels; deep modular U-sofa around a dark round table",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "composition"
+  },
+  "why_it_works": [
+   {
+    "value": "texture contrast: rock vs. smooth bouclé",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "muted monochrome greige",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "one sculptural light line as art",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "greige / ivory",
+   "hex_sampled": "#AFA094",
+   "hex_material": "#E6DFD4",
+   "share_pct": 60,
+   "material": "bouclé, wool rug, plaster",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "sofa, rug"
+  },
+  {
+   "role": "secondary",
+   "name": "rock texture",
+   "hex_sampled": "#857467",
+   "hex_material": "#B5ADA3",
+   "share_pct": 20,
+   "material": "3D plaster rock / stone",
+   "finish": "rough",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "wall"
+  },
+  {
+   "role": "secondary",
+   "name": "oak slats with black lines",
+   "hex_sampled": "#746255",
+   "hex_material": "#A08668",
+   "share_pct": 15,
+   "material": "oak veneer, black metal",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "slats"
+  },
+  {
+   "role": "accent",
+   "name": "dark wood",
+   "hex_sampled": "#43342C",
+   "hex_material": "#3B2E25",
+   "share_pct": 5,
+   "material": "smoked wood",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "table"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   736,
+   917
+  ],
+  "colours": [
+   {
+    "hex": "#AFA094",
+    "share_pct": 15.9,
+    "luminance": 162
+   },
+   {
+    "hex": "#857467",
+    "share_pct": 13.7,
+    "luminance": 119
+   },
+   {
+    "hex": "#746255",
+    "share_pct": 12.6,
+    "luminance": 101
+   },
+   {
+    "hex": "#A59487",
+    "share_pct": 12.6,
+    "luminance": 151
+   },
+   {
+    "hex": "#907D6E",
+    "share_pct": 12.2,
+    "luminance": 128
+   },
+   {
+    "hex": "#998A7F",
+    "share_pct": 12.2,
+    "luminance": 140
+   },
+   {
+    "hex": "#43342C",
+    "share_pct": 10.4,
+    "luminance": 55
+   },
+   {
+    "hex": "#BFB4AA",
+    "share_pct": 10.4,
+    "luminance": 182
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "feature wall",
+    "material": "3D rock-texture plaster (sculpted) or stone veneer"
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "texture"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "sofa",
+   "type": "modular U-sofa",
+   "count": 1,
+   "style": "deep, low, square",
+   "dims_mm": {
+    "value": {
+     "w": 4000,
+     "d": 2600,
+     "h": 700,
+     "seat_depth": 1000
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "loose cushions, throws",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "ivory bouclé",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "coffee_table",
+   "type": "round coffee table (two halves)",
+   "count": 1,
+   "style": "split round top on dark base",
+   "dims_mm": {
+    "value": {
+     "d": 1000,
+     "h": 380
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "smoked wood",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "wood",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "modular sofa",
+    "frame": {
+     "value": "kiln-dried beech/pine 25-30 mm + 18 mm birch plywood; curves in laminated plywood",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard upholstery practice"
+    },
+    "suspension": {
+     "value": "elastic webbing or no-sag springs at 100-120 mm",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "padding": {
+     "value": "seat HR foam 35-40 kg/m3 120-150 mm, back 25-30 kg/m3 + polyester wadding",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "joints": {
+     "value": "dowels + glue + corner blocks; staples for webbing",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "sequence": [
+     "frame",
+     "suspension",
+     "foam",
+     "wadding",
+     "cut & sew cover",
+     "upholster",
+     "base/legs",
+     "cushions"
+    ]
+   },
+   {
+    "piece": "wall panelling",
+    "frame": {
+     "value": "oak veneer slats on black backing; French cleats or battens; 8-10 mm shadow joints",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "joints visible"
+    },
+    "sequence": [
+     "battens",
+     "cleats",
+     "panels",
+     "LED channels",
+     "edging"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "U-sofa around a central table; window on the left",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "plan reading of the image"
+  },
+  "zones": [
+   {
+    "value": "conversation / TV-less lounge",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   }
+  ],
+  "circulation": {
+   "value": "open front side",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "free floor in the image"
+  },
+  "clearances_mm": {
+   "sofa_to_coffee_table": {
+    "value": 450,
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "visible gap"
+   },
+   "across_seating": {
+    "value": 2400,
+    "tag": "inferred",
+    "confidence": 0.4,
+    "evidence": "front edge to front edge"
+   },
+   "neufert_check": "Neufert: sofa-to-coffee-table 400-450 mm (reach); walkways 600-900 mm; conversation distance ≤ 3.0-3.5 m; TV viewing distance ≈ 1.5-2.5 × screen diagonal"
+  },
+  "doors_windows": {
+   "value": "floor-to-ceiling window left",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "visible openings"
+  }
+ },
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "black magnetic track with spots, recessed spots",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "task": [
+    {
+     "value": "-",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "accent": [
+    {
+     "value": "cove on top of the rock wall",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "LED line sculpture sconce",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "2700-3000",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm glow of the sources"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 6000,
+    "W_mm": 5000,
+    "H_mm": 2900,
+    "room_type": "living",
+    "work_plane_mm": 750,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 150.0,
+   "room_index_K": 1.268,
+   "UF": 0.504,
+   "required_lm": 11161,
+   "fixtures": 14,
+   "grid": "2 x 7",
+   "spacing_mm": [
+    857,
+    2500
+   ],
+   "achieved_lux": 169.4,
+   "power_density_w_m2": 4.2,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": "flat with recessed magnetic track",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "steps and glow lines"
+   }
+  ],
+  "details": [
+   {
+    "value": "black track",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   },
+   {
+    "value": "cove at the rock wall",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "edges"
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "rock texture, slats",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "recessed linear light slot",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "ceiling face; x across the slot, y up into the void",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1.25
+    ],
+    [
+     -1.5,
+     -1.25
+    ],
+    [
+     -1.5,
+     -8
+    ],
+    [
+     6.5,
+     -8
+    ],
+    [
+     6.5,
+     -1.25
+    ],
+    [
+     5,
+     -1.25
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "path": "straight runs in the ceiling",
+   "evidence": "black 50 mm slot, 80 mm deep (typical linear/magnetic profile)"
+  },
+  {
+   "name": "reed / flute (one module)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "back of the board",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1.8
+    ],
+    [
+     0.2,
+     2.55
+    ],
+    [
+     0.75,
+     3.1
+    ],
+    [
+     1.5,
+     3.3
+    ],
+    [
+     2.25,
+     3.1
+    ],
+    [
+     2.8,
+     2.55
+    ],
+    [
+     3.0,
+     1.8
+    ],
+    [
+     3.0,
+     0
+    ]
+   ],
+   "path": "vertical, floor to ceiling; repeat every 3.0 cm",
+   "evidence": "convex reeds ≈3 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size (all sizes from one furniture reference)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no door/tile visible"
+  },
+  {
+   "value": "entrance and window positions outside the frame",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "floor under the rug, HVAC grilles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "real fabrics, veneers and stone",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "light fittings' models, lumens and beam angles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  }
+ ],
+ "to_raise_accuracy": [
+  "room plan with dimensions, door and windows",
+  "clear ceiling height and beams",
+  "chosen furniture sizes/models",
+  "material samples"
+ ]
+}

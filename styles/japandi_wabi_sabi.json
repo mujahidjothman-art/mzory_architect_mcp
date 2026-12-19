@@ -1,0 +1,211 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "japandi_wabi_sabi",
+ "names": [
+  "Japandi (wabi-sabi beige)",
+  "Japandi luxe / wabi-sabi",
+  "Japandi luxe bedroom (slats + stone wave)"
+ ],
+ "images": [
+  {
+   "project": "bedrooms",
+   "id": "b01_wave_stone_bedroom"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l05_rock_wall_u_sofa"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l09_japandi_twin_living"
+  }
+ ],
+ "concepts": [
+  "a floating rough stone/plaster wave crosses a fully slatted cream wall above a low soft bed; paper lantern pendants",
+  "a rough rock-texture wall against fine vertical slats and smooth panels; deep modular U-sofa around a dark round table",
+  "beige panelled walls with arch reliefs and slatted inserts, curved bouclé sofas, rattan pendants, low wood tables"
+ ],
+ "why_it_works": [
+  "muted monochrome greige",
+  "natural materials: rattan, oak, bouclé",
+  "one sculptural gesture (the wave) over calm repetition (slats)",
+  "one sculptural light line as art",
+  "soft arches and rounded furniture",
+  "symmetry of nightstands, lanterns and trees",
+  "texture contrast: rock vs. smooth bouclé",
+  "tone-on-tone beige",
+  "warm dark floor anchors the light room"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "cream slats & bedding",
+    "hex_material": "#ECE6DC",
+    "hex_sampled": "#C8BDAF",
+    "share_pct": 60,
+    "material": "painted MDF slats, linen bedding",
+    "finish": "matt"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "greige / ivory",
+    "hex_material": "#E6DFD4",
+    "hex_sampled": "#AFA094",
+    "share_pct": 60,
+    "material": "bouclé, wool rug, plaster",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "beige plaster panels",
+    "hex_material": "#E2D7C6",
+    "hex_sampled": "#BAAD9B",
+    "share_pct": 60,
+    "material": "lime plaster, painted MDF",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "stone wave",
+    "hex_material": "#D8D0C3",
+    "hex_sampled": "#9D9286",
+    "share_pct": 15,
+    "material": "sculpted plaster / GRG stone texture",
+    "finish": "rough"
+   },
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "dark oak floor & nightstands",
+    "hex_material": "#4A3A2E",
+    "hex_sampled": "#3E322A",
+    "share_pct": 20,
+    "material": "smoked oak planks, dark lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "rock texture",
+    "hex_material": "#B5ADA3",
+    "hex_sampled": "#857467",
+    "share_pct": 20,
+    "material": "3D plaster rock / stone",
+    "finish": "rough"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "oak slats with black lines",
+    "hex_material": "#A08668",
+    "hex_sampled": "#746255",
+    "share_pct": 15,
+    "material": "oak veneer, black metal",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "oak",
+    "hex_material": "#A88660",
+    "hex_sampled": "#806E55",
+    "share_pct": 20,
+    "material": "oak, rattan",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "ivory bouclé",
+    "hex_material": "#EEE8DE",
+    "hex_sampled": "#D0C8BC",
+    "share_pct": 15,
+    "material": "bouclé",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "b01_wave_stone_bedroom",
+    "name": "olive green & warm light",
+    "hex_material": null,
+    "hex_sampled": "#635548",
+    "share_pct": 5,
+    "material": "olive trees, 2700 K",
+    "finish": null
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "dark wood",
+    "hex_material": "#3B2E25",
+    "hex_sampled": "#43342C",
+    "share_pct": 5,
+    "material": "smoked wood",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "dried grasses / dark wood",
+    "hex_material": "#4A3A2A",
+    "hex_sampled": "#4D3623",
+    "share_pct": 5,
+    "material": "pampas, dark wood beams",
+    "finish": "matt"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 3,
+  "layers_used": {
+   "general": 3,
+   "task": 1,
+   "accent": 3,
+   "decorative": 3
+  },
+  "cct_k": {
+   "2700": 2,
+   "2700-3000": 1
+  },
+  "target_lux": {
+   "100.0": 1,
+   "150.0": 2
+  },
+  "power_density_w_m2": {
+   "min": 3.2,
+   "median": 4.2,
+   "max": 4.36,
+   "n": 3
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.36,
+   "median": 0.47,
+   "max": 0.48,
+   "n": 3
+  }
+ },
+ "furniture_types": [
+  "curved bouclé sofas",
+  "modular U-sofa",
+  "nightstands",
+  "paper lanterns",
+  "round coffee table (two halves)",
+  "upholstered bed"
+ ],
+ "profiles": {
+  "gypsum cove (raft edge)": 1,
+  "reed / flute (one module)": 3,
+  "recessed linear light slot": 1
+ },
+ "materials": [
+  "3D plaster rock / stone",
+  "bouclé",
+  "bouclé, wool rug, plaster",
+  "lime plaster, painted MDF",
+  "oak veneer, black metal",
+  "oak, rattan",
+  "olive trees, 2700 K",
+  "painted MDF slats, linen bedding",
+  "pampas, dark wood beams",
+  "sculpted plaster / GRG stone texture",
+  "smoked oak planks, dark lacquer",
+  "smoked wood"
+ ]
+}

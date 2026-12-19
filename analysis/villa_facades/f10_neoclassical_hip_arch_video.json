@@ -1,0 +1,605 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f10_neoclassical_hip_arch_video",
+  "file": "design_refs/villa_facades/f10_neoclassical_hip_arch_video.jpg",
+  "size_px": [
+   1080,
+   1920
+  ],
+  "source": "Pinterest collage video by Cihad Jamal (user supplied); render",
+  "space_type": "villa facade (2 storeys), frame from a video"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "entrance door",
+  "reference": {
+   "value": {
+    "element": "double front door",
+    "assumed_mm": {
+     "w": 1500,
+     "h": 2500
+    }
+   },
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "black double door"
+  },
+  "warning": "video frame, compressed; small details uncertain"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "modern neoclassical with hip roof",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "f06 language + tiled hip roof"
+  },
+  "style_key": "modern_neoclassical",
+  "concept": {
+   "value": "cream body, one double-height arched window, balcony over a canopied entrance, dark tiled hip roofs",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "arch as single focal element",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "dark roof caps the cream body",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "warm up/down lights and lit steps",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "cream render",
+   "hex_sampled": "#A99685",
+   "hex_material": "#E9DFD0",
+   "share_pct": 60,
+   "material": "render + GRC cornices",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "walls"
+  },
+  {
+   "role": "secondary",
+   "name": "dark roof tiles",
+   "hex_sampled": "#1D1812",
+   "hex_material": "#2E2E30",
+   "share_pct": 15,
+   "material": "concrete tiles",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "roof"
+  },
+  {
+   "role": "secondary",
+   "name": "black frames & railings",
+   "hex_sampled": "#554536",
+   "hex_material": "#222222",
+   "share_pct": 15,
+   "material": "aluminium",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "frames"
+  },
+  {
+   "role": "accent",
+   "name": "timber deck",
+   "hex_sampled": "#745D49",
+   "hex_material": "#8B6A4F",
+   "share_pct": 10,
+   "material": "WPC deck",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "deck"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1080,
+   1920
+  ],
+  "colours": [
+   {
+    "hex": "#CAD0D8",
+    "share_pct": 19.0,
+    "luminance": 207
+   },
+   {
+    "hex": "#745D49",
+    "share_pct": 16.5,
+    "luminance": 96
+   },
+   {
+    "hex": "#A99685",
+    "share_pct": 16.2,
+    "luminance": 153
+   },
+   {
+    "hex": "#D6D9DE",
+    "share_pct": 13.5,
+    "luminance": 217
+   },
+   {
+    "hex": "#1D1812",
+    "share_pct": 11.8,
+    "luminance": 25
+   },
+   {
+    "hex": "#554536",
+    "share_pct": 10.8,
+    "luminance": 71
+   },
+   {
+    "hex": "#8F775E",
+    "share_pct": 9.1,
+    "luminance": 122
+   },
+   {
+    "hex": "#BDBCBE",
+    "share_pct": 3.1,
+    "luminance": 188
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "cornices",
+    "material": "GRC/EPS mouldings"
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "profiles"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "render; GRC; tiled hip roof",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "tall arch bay (left) + two-storey bay with balcony over the entrance (right)",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "asymmetric",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 2,
+   "tag": "visible",
+   "confidence": 0.9,
+   "evidence": "visible"
+  },
+  "storey_height_mm": {
+   "value": 3600,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "door 2.5 m"
+  },
+  "proportions": {
+   "value": "arch ≈1:3.5",
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "measured"
+  },
+  "openings": {
+   "value": "arched window with radial glazing bars; French windows behind a black railing",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "massing": {
+   "value": "hip roofs over two blocks; balcony slab on the entrance canopy",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "archivolt, cornices, string course",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "eaves / balcony cornice",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "neoclassical_stepped_cornice",
+   "module_mm": null,
+   "height_cm": 33.6,
+   "projection_cm": 28.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.8,
+     0.0
+    ],
+    [
+     2.8,
+     4.2
+    ],
+    [
+     2.88,
+     5.29
+    ],
+    [
+     3.12,
+     6.34
+    ],
+    [
+     3.51,
+     7.31
+    ],
+    [
+     4.03,
+     8.16
+    ],
+    [
+     4.67,
+     8.86
+    ],
+    [
+     5.39,
+     9.37
+    ],
+    [
+     6.18,
+     9.69
+    ],
+    [
+     7.0,
+     9.8
+    ],
+    [
+     15.4,
+     9.8
+    ],
+    [
+     15.4,
+     16.8
+    ],
+    [
+     16.8,
+     16.8
+    ],
+    [
+     16.8,
+     18.2
+    ],
+    [
+     17.76,
+     18.29
+    ],
+    [
+     18.68,
+     18.57
+    ],
+    [
+     19.52,
+     19.03
+    ],
+    [
+     20.27,
+     19.63
+    ],
+    [
+     20.87,
+     20.38
+    ],
+    [
+     21.33,
+     21.23
+    ],
+    [
+     21.61,
+     22.14
+    ],
+    [
+     21.79,
+     24.06
+    ],
+    [
+     22.07,
+     24.98
+    ],
+    [
+     22.53,
+     25.82
+    ],
+    [
+     23.13,
+     26.56
+    ],
+    [
+     23.88,
+     27.17
+    ],
+    [
+     24.73,
+     27.63
+    ],
+    [
+     25.64,
+     27.91
+    ],
+    [
+     26.6,
+     28.0
+    ],
+    [
+     28.0,
+     28.0
+    ],
+    [
+     28.0,
+     33.6
+    ],
+    [
+     0.0,
+     33.6
+    ]
+   ],
+   "path": "eaves and balcony slab",
+   "evidence": "stepped cornice"
+  },
+  {
+   "name": "archivolt",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "three_fascia_architrave",
+   "module_mm": 110,
+   "height_cm": 16.5,
+   "projection_cm": 5.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.62,
+     0.0
+    ],
+    [
+     0.62,
+     3.3
+    ],
+    [
+     1.36,
+     3.3
+    ],
+    [
+     1.36,
+     7.48
+    ],
+    [
+     2.23,
+     7.48
+    ],
+    [
+     2.23,
+     12.65
+    ],
+    [
+     2.24,
+     12.81
+    ],
+    [
+     2.29,
+     12.97
+    ],
+    [
+     2.37,
+     13.11
+    ],
+    [
+     2.48,
+     13.23
+    ],
+    [
+     2.61,
+     13.34
+    ],
+    [
+     2.76,
+     13.41
+    ],
+    [
+     2.92,
+     13.46
+    ],
+    [
+     3.26,
+     13.49
+    ],
+    [
+     3.43,
+     13.54
+    ],
+    [
+     3.58,
+     13.61
+    ],
+    [
+     3.71,
+     13.72
+    ],
+    [
+     3.81,
+     13.84
+    ],
+    [
+     3.89,
+     13.98
+    ],
+    [
+     3.94,
+     14.14
+    ],
+    [
+     3.96,
+     14.3
+    ],
+    [
+     4.95,
+     14.3
+    ],
+    [
+     4.95,
+     16.5
+    ],
+    [
+     0.0,
+     16.5
+    ]
+   ],
+   "path": "around the tall arch",
+   "evidence": "stepped arch frame"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "wide steps with planters, black double door, sconces",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "not visible",
+   "tag": "visible",
+   "confidence": 0.6,
+   "evidence": "frame"
+  },
+  "landscape": {
+   "value": "planters, low shrubs, timber deck with lit edges",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "up/down sconces, step lights, deck edge LED",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "exact moulding profiles (cornices drawn from proportion, not measured)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "resolution"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations"
+ ]
+}

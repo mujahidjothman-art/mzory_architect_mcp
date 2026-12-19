@@ -72,6 +72,10 @@ module Geom
       end
     end
 
+    def set_uv(_index, _uv, _front)
+      nil
+    end
+
     def add_polygon(*idx)
       @polygons << idx.flatten
       @polygons.size
@@ -469,8 +473,15 @@ end
 module Sketchup
   @next_pid = 1000
 
+  # Observers are accepted and never called.
+  class ModelObserver; end
+
   class << self
     attr_accessor :mock_model
+
+    def extensions
+      @extensions ||= []
+    end
 
     def next_pid
       @next_pid += 1
@@ -591,6 +602,10 @@ module Sketchup
 
   class Drawingelement < Entity
     attr_accessor :material, :hidden, :visible, :casts_shadows, :receives_shadows
+
+    def visible?
+      @visible != false
+    end
 
     def initialize
       super
@@ -860,6 +875,13 @@ module Sketchup
     end
 
     def add_faces_from_mesh(mesh, _flags = 0, front = nil, _back = nil)
+      # A soft mesh of thousands of triangles would take minutes here: it stands in as its box diagonal.
+      if mesh.polygons.size > 400
+        pts = mesh.polygons.flatten.uniq.map { |i| mesh.point_at(i).to_a }
+        lo, hi = %i[min max].map { |m| Geom::Point3d.new(*(0..2).map { |k| pts.map { |q| q[k] }.public_send(m) }) }
+        add_line(lo, hi)
+        return mesh.polygons.size
+      end
       mesh.polygons.each do |poly|
         f = add_face(poly.map { |i| mesh.point_at(i) })
         f.material = front if front && f.respond_to?(:material=)
@@ -946,6 +968,18 @@ module Sketchup
 
     def add_dimension_linear(*_a)
       adopt(Drawingelement.new)
+    end
+
+    # Real API: moves/scales the given entities (here: groups and components).
+    def transform_entities(tr, *list)
+      list.flatten.each { |e| e.transform!(tr) if e.respond_to?(:transform!) }
+      true
+    end
+
+    # Real API: erases everything in this collection.
+    def clear!
+      to_a.each(&:erase!)
+      true
     end
 
     def erase_entities(*ents)
@@ -1667,6 +1701,18 @@ module Sketchup
       @entities.mock_bounds
     end
 
+    # Planes a test puts round its pieces: [[axis 0..2, position in mm], ...]; a ray returns the nearest one ahead.
+    attr_writer :ray_planes
+
+    def raytest(ray, _wysiwyg = true)
+      p, v = ray
+      o = p.to_a
+      d = v.to_a
+      far = (@ray_planes || []).map { |axis, mm| d[axis].abs < 1e-9 ? nil : (mm / 25.4 - o[axis]) / d[axis] }
+                               .compact.select { |t| t > 1e-6 }.min
+      far && [Geom::Point3d.new(*(0..2).map { |i| o[i] + d[i] * far }), []]
+    end
+
     def find_entity_by_persistent_id(*ids)
       ids = ids.flatten
       found = ids.map { |id| deep_find(@entities, id) }
@@ -1791,7 +1837,41 @@ module UI
     def add_context_menu_handler
       true
     end
+
+    def openURL(url)
+      @messages << url
+      true
+    end
+
+    def openpanel(*_a)
+      nil
+    end
+
+    def savepanel(*_a)
+      nil
+    end
+
+    def select_directory(*_a)
+      nil
+    end
   end
+
+  # Windows only remember that they were shown.
+  class HtmlDialog
+    attr_reader :shown
+
+    def initialize(*_a); end
+
+    def show
+      @shown = true
+    end
+
+    def show_modal
+      @shown = :modal
+    end
+  end
+
+  class WebDialog < HtmlDialog; end
 
   class Menu
     attr_reader :items
@@ -1825,7 +1905,12 @@ module UI
 
     def initialize(name, &blk)
       @name = name
+      @menu_text = name
       @blk = blk
+    end
+
+    def proc
+      @blk
     end
 
     def set_validation_proc(*_a)
@@ -1862,3 +1947,33 @@ MF_CHECKED = 8
 MF_UNCHECKED = 0
 TB_VISIBLE = 1
 MB_OK = 0
+MB_OKCANCEL = 1
+MB_YESNOCANCEL = 3
+MB_YESNO = 4
+MB_RETRYCANCEL = 5
+IDOK = 1
+IDCANCEL = 2
+IDYES = 6
+IDNO = 7
+
+# Lengths: inches, as in SketchUp.
+class Length < Numeric
+  def initialize(inches)
+    @inches = inches.to_f
+    super()
+  end
+
+  def to_f
+    @inches
+  end
+
+  def ==(other)
+    other.respond_to?(:to_f) && other.to_f == @inches
+  end
+end
+
+class Numeric
+  def to_l
+    Length.new(self)
+  end
+end

@@ -1,6 +1,6 @@
 ---
 name: gypsum-ceilings
-description: Designs and builds realistic suspended gypsum-board (drywall) false ceilings in SketchUp – flat with shadow gap, perimeter bulkhead, LED cove (indirect light) with lip and wash, double tray, floating panel with hidden LED, coffered ceilings with stepped mouldings and gold bead, and classical cornices – with plenum checks for downlights and AC ducts, clear-height checks, downlight layout and framing guidance. Load it for any false ceiling, suspended ceiling, cove light, bulkhead, coffer or cornice request. Arabic triggers – جبس بورد، جبسن بورد، سقف ثانوي، سقف مستعار، سقف معلق، ديكور جبس، إنارة مخفية، كوف لايت، بلكهيد، سقف بطبقتين، كورنيش، كرانيش، سبوت لايت.
+description: Designs and builds realistic suspended gypsum-board (drywall) false ceilings in SketchUp – flat with shadow gap, perimeter bulkhead, LED cove (indirect light) with lip and wash, double tray, floating panel with hidden LED, coffered ceilings with stepped mouldings and gold bead, and classical cornices – with plenum checks for downlights and AC ducts, clear-height checks, downlight layout and framing guidance. Load it for any false ceiling, suspended ceiling, cove light, bulkhead, coffer or cornice request. Arabic triggers – جبس بورد، جبسن بورد، سقف ثانوي، سقف مستعار، سقف معلق، ديكور جبس، إنارة مخفية، كوف لايت، بلكهيد، سقف بطبقتين، كورنيش، كرانيش، سبوت لايت. Also: Design DNA from reference images (ceiling / Design DNA).
 ---
 # Gypsum-board ceilings (أسقف الجبس بورد)
 
@@ -147,8 +147,35 @@ Coffered ceiling and cornice:
 - Ordinary board in bathrooms; no access panels under AC units and valves.
 - Forgetting the curtain box: rods end up screwed to the gypsum fascia.
 
+## Design DNA: ceilings from reference images (ceiling-design)
+**When:** reproducing the ceiling of a reference: levels, coves, linear light slots, rafts. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules**
+1. The references use three ceiling types: perimeter raft (band) with a cove at the edge of the central tray
+   (most living rooms, majlis); floating raft over an island or a seating group (kitchens k04, k08); flat ceiling
+   with recessed black linear slots or magnetic track (l05, l06, l12, l14).
+2. Cove geometry: drop 150-350 mm; lip 40-60 mm high; free gap between the lip and the ceiling ≥ 100-150 mm so the
+   light spreads (smaller gaps make a hard line); LED 10-14 W/m aimed up and inward.
+3. Linear slot: 50 mm wide, 80 mm deep profile, flush with the board; keep 300-600 mm from walls.
+4. Board on galvanised channels (EN 13964 / manufacturer systems): hangers ≤ 1200 mm, channels 400-600 mm.
+5. Save the section as a closed profile in cm (it is validated: no self-crossing, no spurs) and sweep it.
+
+**Example section (l07, cm, origin at the tray soffit):**
+`(0,-35) (28.5,-35) (28.5,-28) (33.5,-28) (33.5,-35) (100,-35) (100,-18) (1.2,-18) (1.2,-14) (0,-14)`
+- band 1.0 m wide, 35 cm drop, recessed track at 28.5-33.5, cove lip at x 0-1.2.
+
+**Tools**
+| Tool | Use |
+|---|---|
+| `create_molding` | `points_cm`, a `preset` + `module_mm`, or `from_image` + `profile_name`; `side` = inside for a room cornice, outside for a facade |
+| `build` | gypsum ceiling builders of this skill (raft, cove, bulkhead) |
+| `calculate_lighting` | gives the count, the exact positions, the cove + linear alternative, and checks a `scheme`; works without SketchUp (same tables as `calculate` → `lighting_lumen_method`) |
+
 ## Sources
 - IRC 2021 §R305.1 Minimum ceiling height – https://codes.iccsafe.org/content/IRC2021P2/chapter-3-building-planning
 - EN 520:2004+A1:2009 Gypsum plasterboards – definitions and requirements (board types A, F, H, …).
 - Knauf D112 and Saint-Gobain Gyproc MF ceiling system guides – framing and hanger spacings (typical practice; use the current manufacturer tables for the actual product).
 - Local rule: Iraqi / Kurdistan Region codes, the fire authority and the structural engineer (anchors to the slab) take precedence.
+- EN 13964:2014 Suspended ceilings - requirements and test methods.

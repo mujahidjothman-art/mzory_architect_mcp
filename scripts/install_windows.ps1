@@ -50,6 +50,7 @@ if (-not $py) {
     Write-Host "Python 3 was not found. Install it from https://www.python.org/downloads/windows/ (tick 'Add python.exe to PATH')." -ForegroundColor Yellow
 } else {
     Write-Host "[3/3] Python found: $($py.Source)" -ForegroundColor Green
+    Write-Host "      For the Design DNA tools (styles, layout and lighting checks):  python -m pip install pydantic"
 }
 
 $json = $Server.Replace("\", "\\")

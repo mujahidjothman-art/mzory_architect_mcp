@@ -1,0 +1,83 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_organic_curves",
+ "names": [
+  "organic modernism (rounded slab bands)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f02_modern_curved_concrete"
+  }
+ ],
+ "concepts": [
+  "two thick rounded concrete bands float over recessed glass, lit from their soffits"
+ ],
+ "why_it_works": [
+  "LED cove following the curves draws the form at dusk",
+  "dark recessed glazing and black cladding make the light bands float",
+  "strong horizontals with soft radii feel calm and expensive"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "warm grey micro-cement",
+    "hex_material": "#B9B4AC",
+    "hex_sampled": "#7E7E7E",
+    "share_pct": 60,
+    "material": "micro-cement / acrylic render over EPS radii",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "black cladding & frames",
+    "hex_material": "#232323",
+    "hex_sampled": "#262016",
+    "share_pct": 25,
+    "material": "black aluminium panels, black frames",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "warm interior & LED",
+    "hex_material": null,
+    "hex_sampled": "#605A51",
+    "share_pct": 10,
+    "material": "2700 K LED cove",
+    "finish": null
+   },
+   {
+    "image": "f02_modern_curved_concrete",
+    "name": "green landscape",
+    "hex_material": null,
+    "hex_sampled": "#353224",
+    "share_pct": 5,
+    "material": "agave, hedges, lawn",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "rounded slab band edge (half section)": 1
+ },
+ "materials": [
+  "2700 K LED cove",
+  "agave, hedges, lawn",
+  "black aluminium panels, black frames",
+  "micro-cement / acrylic render over EPS radii"
+ ]
+}

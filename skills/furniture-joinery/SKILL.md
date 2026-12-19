@@ -1,6 +1,6 @@
 ---
 name: furniture-joinery
-description: Built-in joinery and furniture made like a carpenter would make it - board materials and thicknesses (MDF, chipboard, plywood, solid wood, veneer), shelf spans that do not sag, carcass construction, backs, plinths and scribes, edge banding, hinges (35 mm cup, overlay, opening angle), drawer runners, handles and push-to-open, wardrobe interiors (hanging heights, shelves, drawers), TV walls, bookcases, vanity units and dressing tables, plus the modelling rules that make them read as real (gaps, reveals, bevels, separate parts). Uses wardrobe, tv_unit, bookshelf, kitchen_run, basin_vanity, generic_box, furniture_clearances and wall_panelling. Triggers - joinery, carpentry, cabinet, built-in, wardrobe interior, closet, dressing room, TV wall, bookcase, shelves, hinge, drawer, MDF, veneer, edge banding, نجارة، خزانة، دولاب، غرفة ملابس، رفوف، مكتبة، جدار تلفزيون، مفصلات، أدراج، خشب، ام دي اف، قشرة، كناري.
+description: Built-in joinery and furniture made like a carpenter would make it - board materials and thicknesses (MDF, chipboard, plywood, solid wood, veneer), shelf spans that do not sag, carcass construction, backs, plinths and scribes, edge banding, hinges (35 mm cup, overlay, opening angle), drawer runners, handles and push-to-open, wardrobe interiors (hanging heights, shelves, drawers), TV walls, bookcases, vanity units and dressing tables, plus the modelling rules that make them read as real (gaps, reveals, bevels, separate parts). Uses wardrobe, tv_unit, bookshelf, kitchen_run, basin_vanity, generic_box, furniture_clearances and wall_panelling. Triggers - joinery, carpentry, cabinet, built-in, wardrobe interior, closet, dressing room, TV wall, bookcase, shelves, hinge, drawer, MDF, veneer, edge banding, نجارة، خزانة، دولاب، غرفة ملابس، رفوف، مكتبة، جدار تلفزيون، مفصلات، أدراج، خشب، ام دي اف، قشرة، كناري. Also: Design DNA from reference images (furniture construction / Design DNA).
 ---
 # Furniture and joinery (النجارة والأثاث المصنوع حسب الطلب)
 
@@ -82,9 +82,34 @@ needs **4–5 hinges**. A 900 mm oak bookshelf with 25 mm shelves is within span
 - Doors 3 m tall in one leaf; no filler against an out-of-square wall.
 - Furniture modelled as solid blocks with no reveals: it renders like a box.
 
+## Design DNA: how the furniture of the references is made (furniture-construction)
+**When:** the user asks how a piece from a reference image is built, or for shop notes. Fabrication is never
+visible in a render: everything here is **[inferred]** or **[assumed]** - say so every time.
+
+**Upholstered seating (sofas, armchairs, beds)**
+- Frame kiln-dried beech or pine 25-30 mm + 18 mm birch plywood rails; curved arms and backs in laminated (bent)
+  plywood; joints dowelled and glued with corner blocks, webbing stapled.
+- Suspension: elastic webbing or no-sag springs at 100-120 mm centres.
+- Foam: seat HR 35-40 kg/m³, 120-150 mm; back 25-30 kg/m³; wrapped in polyester wadding.
+- Sequence: frame → suspension → foam → wadding → cut and sew the cover → upholster → base / legs → cushions.
+- Strength and durability of domestic seating: EN 12520 (safety, strength), EN 1728 (test methods).
+
+**Stone-clad tables (marble block tables, waterfall islands)**
+- 18 mm MDF or plywood carcass, 20 mm slabs mitred at 45° and bonded with epoxy; recessed plinth in 1.5 mm
+  stainless steel with PVD bronze finish, set back 50 mm (the shadow line that makes the block float).
+
+**Wall panelling and slats**
+- Veneer on 18 mm MDF, French cleats or battens, 8-10 mm shadow joints that can hide an LED channel;
+  slats 20 × 40 mm at 30-50 mm pitch on a black backing.
+
+**Examples:** l07 (sofas, marble blocks, walnut panels, GRG wave), k08 (waterfall island), l10 (travertine slab
+TV wall on a plywood carcass).
+
 ## Sources
 - Blum – hinge application and number of hinges by door height (planning data) – https://www.blum.com/
 - Hettich – drawer runner and hinge technical catalogue – https://www.hettich.com/
 - Neufert, *Architects' Data*, 4th ed., Wiley-Blackwell (wardrobes, storage, human dimensions)
 - Julius Panero & Martin Zelnik, *Human Dimension & Interior Space*, Watson-Guptill
 - zinin/sketchup-mcp2 (MIT License) – joinery defaults in the modelling-strategy prompt – https://github.com/zinin/sketchup-mcp2
+- EN 12520:2015 Furniture - Strength, durability and safety - Requirements for domestic seating.
+- EN 1728:2012 Furniture - Seating - Test methods for strength and durability.

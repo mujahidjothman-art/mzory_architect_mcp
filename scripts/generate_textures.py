@@ -222,6 +222,56 @@ def boucle(name, base):
     save(name, a)
 
 
+def emboss(height, strength):
+    """Light from the upper left on a seamless height map: 1.0 = flat."""
+    gx = np.roll(height, -1, 1) - np.roll(height, 1, 1)
+    gy = np.roll(height, -1, 0) - np.roll(height, 1, 0)
+    return 1.0 - strength * (gx + gy)
+
+
+def band(lo, hi, seed, stretch=(1.0, 1.0)):
+    """Seamless noise with features between 1/hi and 1/lo of the image (cycles), in [0,1]."""
+    rng = np.random.default_rng(seed)
+    f = np.hypot(np.fft.fftfreq(N)[:, None] * N * stretch[1], np.fft.fftfreq(N)[None, :] * N * stretch[0])
+    keep = np.exp(-((f - (lo + hi) / 2) / ((hi - lo) / 2)) ** 2)
+    out = np.real(np.fft.ifft2(np.fft.fft2(rng.standard_normal((N, N))) * keep))
+    return (out - out.min()) / (out.max() - out.min())
+
+
+def neutral(name, shade):
+    """Grey-white cloth, mean 205, so SketchUp can tint it to any colour (materials 'velvet #2F4F3F' ...)."""
+    v = 205.0 * shade / shade.mean()
+    save(name, np.repeat(v[..., None], 3, axis=2))
+
+
+def soft_fabrics():
+    y, x = np.mgrid[0:N, 0:N].astype(float)
+    cloud = smooth_noise(3, seed=41) - 0.5
+    # velvet: the pile lies in soft patches that catch the light
+    neutral("cloth_velvet.png", 1 + 0.075 * (band(2, 6, 1, (1, 2.2)) - 0.5) * 2 + 0.05 * (band(60, 160, 2) - 0.5) + 0.04 * cloud)
+    # boucle: raised loops with dark gaps between them
+    loops = np.abs(band(26, 44, 3) - 0.5) * 2
+    h = np.sqrt(np.clip(loops, 0, 1))
+    neutral("cloth_boucle.png", np.clip((0.66 + 0.42 * h) * emboss(h, 0.9), 0.45, 1.35) + 0.05 * cloud)
+    # linen: plain weave with thicker threads (slubs)
+    n = 64
+    warp, weft = np.sin(2 * np.pi * x * n / N), np.sin(2 * np.pi * y * n / N)
+    over = np.where(((x * n / N).astype(int) + (y * n / N).astype(int)) % 2 == 0, np.abs(warp), np.abs(weft))
+    slub = 0.5 * band(10, 60, 5, (8, 0.6)) + 0.5 * band(10, 60, 6, (0.6, 8))
+    neutral("cloth_linen.png", 0.80 + 0.16 * over + 0.42 * (slub - 0.5) + 0.05 * cloud)
+    # cotton / percale: almost plain, very soft creases
+    neutral("cloth_cotton.png", 1 + 0.075 * (band(2, 5, 8) - 0.5) + 0.03 * (band(90, 200, 9) - 0.5))
+    # leather: pebble grain and a worn, cloudy tone
+    cells = band(34, 60, 11)
+    g = np.clip(np.abs(cells - 0.5) * 5, 0, 1)
+    neutral("cloth_leather.png", (0.84 + 0.16 * g) * emboss(g, 0.16) + 0.22 * (smooth_noise(4, seed=12) - 0.5))
+    # chunky knit: rows of V stitches
+    c, r = x * 16 / N, y * 22 / N
+    v = np.abs((c % 1) - 0.5) * 2
+    st = np.abs(((r + 0.5 * v) % 1) - 0.5) * 2
+    neutral("cloth_knit.png", 0.62 + 0.46 * np.sqrt(np.clip(1 - st ** 2, 0, 1)) * (0.6 + 0.4 * np.sin(np.pi * np.clip(v, 0, 1)) ** 0.5) + 0.05 * cloud)
+
+
 def rug(name, field, border, accent):
     """Soft wool with a faint lattice (seamless: 4 repeats across)."""
     y, x = np.mgrid[0:N, 0:N] / N
@@ -270,6 +320,8 @@ def mosaic(name, cols_list):
 
 
 def main():
+    if "--fabrics" in sys.argv:  # only the tintable cloths
+        return soft_fabrics()
     os.makedirs(OUT, exist_ok=True)
     print("writing textures to", os.path.abspath(OUT))
     concrete("concrete.png", (176, 174, 168), (132, 130, 124))

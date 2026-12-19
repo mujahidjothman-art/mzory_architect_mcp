@@ -1,0 +1,83 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_travertine_monolith",
+ "names": [
+  "contemporary monolithic (travertine)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f03_modern_travertine_light_slits"
+  }
+ ],
+ "concepts": [
+  "heavy travertine blades and a floating box frame a double-height glass entrance; light lives in the gaps"
+ ],
+ "why_it_works": [
+  "dark stacked stone base and timber soffit add warmth and weight",
+  "double-height glazing with fluted glass/curtains shows warm light",
+  "monolithic blades with light slits create drama with one material"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "travertine",
+    "hex_material": "#E3D9CC",
+    "hex_sampled": "#D7CFC7",
+    "share_pct": 60,
+    "material": "honed travertine panels, large format",
+    "finish": "honed"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "dark stacked stone / bronze",
+    "hex_material": "#4A423C",
+    "hex_sampled": "#413937",
+    "share_pct": 20,
+    "material": "split-face slate ledgestone, bronze frames",
+    "finish": "natural / satin"
+   },
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "warm timber soffit",
+    "hex_material": "#8B6A4F",
+    "hex_sampled": "#7B6657",
+    "share_pct": 10,
+    "material": "timber/wood-look soffit",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f03_modern_travertine_light_slits",
+    "name": "2700 K light",
+    "hex_material": null,
+    "hex_sampled": "#958780",
+    "share_pct": 10,
+    "material": "LED slits, step lights",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "light slit between blades (plan section)": 1
+ },
+ "materials": [
+  "LED slits, step lights",
+  "honed travertine panels, large format",
+  "split-face slate ledgestone, bronze frames",
+  "timber/wood-look soffit"
+ ]
+}

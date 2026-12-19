@@ -1,0 +1,104 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_taupe_handleless",
+ "names": [
+  "modern taupe handleless kitchen with waterfall marble"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k08_taupe_island_brass_pendants"
+  }
+ ],
+ "concepts": [
+  "one long handleless taupe run, a waterfall marble island under a floating lit raft with three brass pendants"
+ ],
+ "why_it_works": [
+  "monochrome taupe/grey with brass as the only accent",
+  "raft and plinth light make volumes float",
+  "waterfall marble gives weight to the island"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "taupe fronts",
+    "hex_material": "#A69A8C",
+    "hex_sampled": "#98785F",
+    "share_pct": 55,
+    "material": "super-matt laminate/lacquer",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "grey Pietra marble",
+    "hex_material": "#8C8682",
+    "hex_sampled": "#8B705C",
+    "share_pct": 25,
+    "material": "Pietra grey marble/porcelain",
+    "finish": "polished"
+   },
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "white quartz top",
+    "hex_material": "#ECEAE6",
+    "hex_sampled": "#E3CBAC",
+    "share_pct": 10,
+    "material": "quartz",
+    "finish": "polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k08_taupe_island_brass_pendants",
+    "name": "brushed brass",
+    "hex_material": "#B08D57",
+    "hex_sampled": "#C5A994",
+    "share_pct": 10,
+    "material": "brushed brass pendants",
+    "finish": "satin"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "2700": 1
+  },
+  "target_lux": {
+   "300.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 8.57,
+   "median": 8.57,
+   "max": 8.57,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.95,
+   "median": 0.95,
+   "max": 0.95,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "cylinder pendants"
+ ],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 1
+ },
+ "materials": [
+  "Pietra grey marble/porcelain",
+  "brushed brass pendants",
+  "quartz",
+  "super-matt laminate/lacquer"
+ ]
+}

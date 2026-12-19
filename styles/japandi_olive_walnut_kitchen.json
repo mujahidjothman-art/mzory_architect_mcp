@@ -1,0 +1,101 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "japandi_olive_walnut_kitchen",
+ "names": [
+  "warm modern / Japandi small kitchen"
+ ],
+ "images": [
+  {
+   "project": "kitchens",
+   "id": "k05_small_u_olive_walnut"
+  }
+ ],
+ "concepts": [
+  "olive base units, light taupe uppers and a walnut tall wall with an integrated black fridge; a curved terrazzo end with lit niches"
+ ],
+ "why_it_works": [
+  "curves soften a narrow room",
+  "lit open niches break the walnut wall",
+  "three-tone vertical layering (olive / taupe / walnut)"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "walnut",
+    "hex_material": "#6E4A2E",
+    "hex_sampled": "#6F4B2C",
+    "share_pct": 35,
+    "material": "walnut veneer",
+    "finish": "satin"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "olive green",
+    "hex_material": "#4F5639",
+    "hex_sampled": "#3D3425",
+    "share_pct": 25,
+    "material": "matt lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "taupe uppers / cream tiles",
+    "hex_material": "#C8BBA9",
+    "hex_sampled": "#BC9F7F",
+    "share_pct": 25,
+    "material": "matt lacquer, vertical zellige-type tiles",
+    "finish": "matt / gloss"
+   }
+  ],
+  "accent": [
+   {
+    "image": "k05_small_u_olive_walnut",
+    "name": "terrazzo & black",
+    "hex_material": "#BDB2A3",
+    "hex_sampled": "#261B0D",
+    "share_pct": 15,
+    "material": "terrazzo worktop, black tap/fridge",
+    "finish": "honed"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "task": 1,
+   "accent": 1
+  },
+  "cct_k": {
+   "2700": 1
+  },
+  "target_lux": {
+   "300.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 9.38,
+   "median": 9.38,
+   "max": 9.38,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 1.04,
+   "median": 1.04,
+   "max": 1.04,
+   "n": 1
+  }
+ },
+ "furniture_types": [],
+ "profiles": {
+  "gypsum cove (perimeter raft edge)": 1
+ },
+ "materials": [
+  "matt lacquer",
+  "matt lacquer, vertical zellige-type tiles",
+  "terrazzo worktop, black tap/fridge",
+  "walnut veneer"
+ ]
+}

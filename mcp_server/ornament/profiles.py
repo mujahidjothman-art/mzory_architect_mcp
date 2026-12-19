@@ -122,7 +122,26 @@ def build(elements, close_top=True):
             out.append(q)
     if len(out) > 2 and out[0] == out[-1]:
         out.pop()
-    return out
+    return remove_spurs(out)
+
+
+def remove_spurs(poly):
+    """Drop points where the outline doubles back on itself along a straight line (a spur), e.g.
+    (0,0) -> (90,0) -> (76.8,0): the edge to 90 and back overlaps, which makes followme faces wrong.
+    Also drops points that lie in the middle of a straight run. Repeats until nothing changes."""
+    pts = list(poly)
+    changed = True
+    while changed and len(pts) > 3:
+        changed = False
+        n = len(pts)
+        for i in range(n):
+            a, b, c = pts[i - 1], pts[i], pts[(i + 1) % n]
+            cr = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+            if abs(cr) < 1e-6:  # a, b, c on one line: b is a spur or a redundant middle point
+                pts.pop(i)
+                changed = True
+                break
+    return pts
 
 
 # Presets: element lists in fractions of the module M (= lower column radius). Totals follow Vignola's order

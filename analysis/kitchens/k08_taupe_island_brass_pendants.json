@@ -1,0 +1,623 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "kitchens",
+  "id": "k08_taupe_island_brass_pendants",
+  "file": "design_refs/kitchens/k08_taupe_island_brass_pendants.jpg",
+  "size_px": [
+   1199,
+   1312
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "kitchen (straight + island)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "worktop height as reference",
+  "reference": {
+   "value": {
+    "element": "worktop height",
+    "assumed_mm": 900
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "front edge of the counter above the plinth"
+  },
+  "warning": "one-point perspective; depths ±20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 5000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "straight run ≈4.5 m"
+  },
+  "width_mm": {
+   "value": 4200,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "straight run ≈4.5 m"
+  },
+  "ceiling_height_mm": {
+   "value": 3000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "wall units run to the ceiling"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "modern taupe handleless kitchen with waterfall marble",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "taupe, Pietra grey, brass"
+  },
+  "style_key": "modern_taupe_handleless",
+  "concept": {
+   "value": "one long handleless taupe run, a waterfall marble island under a floating lit raft with three brass pendants",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "monochrome taupe/grey with brass as the only accent",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "raft and plinth light make volumes float",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "visible"
+   },
+   {
+    "value": "waterfall marble gives weight to the island",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "taupe fronts",
+   "hex_sampled": "#98785F",
+   "hex_material": "#A69A8C",
+   "share_pct": 55,
+   "material": "super-matt laminate/lacquer",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "fronts"
+  },
+  {
+   "role": "secondary",
+   "name": "grey Pietra marble",
+   "hex_sampled": "#8B705C",
+   "hex_material": "#8C8682",
+   "share_pct": 25,
+   "material": "Pietra grey marble/porcelain",
+   "finish": "polished",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "splash, island"
+  },
+  {
+   "role": "secondary",
+   "name": "white quartz top",
+   "hex_sampled": "#E3CBAC",
+   "hex_material": "#ECEAE6",
+   "share_pct": 10,
+   "material": "quartz",
+   "finish": "polished",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "back top"
+  },
+  {
+   "role": "accent",
+   "name": "brushed brass",
+   "hex_sampled": "#C5A994",
+   "hex_material": "#B08D57",
+   "share_pct": 10,
+   "material": "brushed brass pendants",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "pendants"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1199,
+   1312
+  ],
+  "colours": [
+   {
+    "hex": "#C5A994",
+    "share_pct": 15.6,
+    "luminance": 173
+   },
+   {
+    "hex": "#98785F",
+    "share_pct": 13.7,
+    "luminance": 125
+   },
+   {
+    "hex": "#8B705C",
+    "share_pct": 13.6,
+    "luminance": 116
+   },
+   {
+    "hex": "#7D5F45",
+    "share_pct": 13.0,
+    "luminance": 100
+   },
+   {
+    "hex": "#B7967C",
+    "share_pct": 12.6,
+    "luminance": 155
+   },
+   {
+    "hex": "#A38975",
+    "share_pct": 12.1,
+    "luminance": 141
+   },
+   {
+    "hex": "#523B25",
+    "share_pct": 9.8,
+    "luminance": 62
+   },
+   {
+    "hex": "#E3CBAC",
+    "share_pct": 9.7,
+    "luminance": 206
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "floor",
+    "material": "polished grey marble 600×1200"
+   },
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "veining"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "pendants",
+   "type": "cylinder pendants",
+   "count": 3,
+   "style": "brass tube",
+   "dims_mm": {
+    "value": {
+     "d": 70,
+     "h": 400,
+     "drop_mm": 800
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "brushed brass",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "brass",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "kitchen cabinets",
+    "carcass": {
+     "value": "18 mm moisture-resistant MDF/chipboard (V313), 8 mm back in a groove, 100-150 mm plinth on adjustable legs",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 14749 practice"
+    },
+    "fronts": {
+     "value": "super-matt laminate, gola black",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "front finish in the image"
+    },
+    "hardware": {
+     "value": "concealed soft-close hinges, full-extension drawer runners (e.g. Blum/Hettich), 2-3 mm front gaps",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "worktop": {
+     "value": "marble 20 mm, mitred waterfall",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "edge thickness and veining in the image"
+    },
+    "sequence": [
+     "survey",
+     "shop drawings",
+     "carcasses",
+     "install & level",
+     "worktop template",
+     "worktop",
+     "fronts & adjust",
+     "appliances",
+     "LED"
+    ]
+   },
+   {
+    "piece": "gypsum ceiling",
+    "frame": {
+     "value": "12.5 mm gypsum board on galvanised C/U channels at 400-600 mm, hangers at ≤1200 mm; floating raft 150 mm with cove",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 13964 / manufacturer systems (Knauf, Gyproc)"
+    },
+    "sequence": [
+     "levels & setting out",
+     "hangers",
+     "main/cross channels",
+     "board",
+     "LED profiles",
+     "joint tape",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "cove of the floating raft",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "task": [
+    {
+     "value": "3 brass pendants over the island, under-cabinet LED",
+     "tag": "visible",
+     "confidence": 0.9,
+     "evidence": "visible"
+    }
+   ],
+   "accent": [
+    {
+     "value": "shelf LED, plinth LED",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "brass pendants",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "2700",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 5000,
+    "W_mm": 4200,
+    "H_mm": 3000,
+    "room_type": "kitchen",
+    "work_plane_mm": 900,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 300.0,
+   "room_index_K": 1.087,
+   "UF": 0.473,
+   "required_lm": 16649,
+   "fixtures": 20,
+   "grid": "4 x 5",
+   "spacing_mm": [
+    1000,
+    1050
+   ],
+   "achieved_lux": 324.3,
+   "power_density_w_m2": 8.57,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": {
+     "name": "perimeter dropped ceiling / raft",
+     "drop_mm": 150,
+     "finish": "gypsum board, matt white"
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "floating rectangular raft with cove over the island"
+   }
+  ],
+  "details": [
+   {
+    "value": "floating rectangular raft with cove over the island",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible glow"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "clean edges"
+  }
+ },
+ "kitchen": {
+  "layout": {
+   "value": "straight run + island (sink assumed on the island, not visible)",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "sink not visible"
+  },
+  "work_triangle": {
+   "calculator": "kitchen_work_triangle",
+   "inputs": {
+    "sink": [
+     2400,
+     1800
+    ],
+    "cooktop": [
+     2000,
+     3700
+    ],
+    "fridge": [
+     4300,
+     3500
+    ],
+    "island_blocks_leg": false,
+    "aisle_width": 1100
+   },
+   "result": {
+    "legs_mm": {
+     "sink_cooktop": 1942,
+     "cooktop_fridge": 2309,
+     "fridge_sink": 2550
+    },
+    "legs_ft": {
+     "sink_cooktop": 6.37,
+     "cooktop_fridge": 7.57,
+     "fridge_sink": 8.36
+    },
+    "total_mm": 6800,
+    "total_ft": 22.31,
+    "ok": true
+   },
+   "checks": [
+    {
+     "rule": "Triangle leg sink_cooktop",
+     "value": 1942,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg cooktop_fridge",
+     "value": 2309,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg fridge_sink",
+     "value": 2550,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle total",
+     "value": 6800,
+     "limit": "<= 7925 mm (26 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Work aisle (one cook)",
+     "value": 1100,
+     "limit": ">= 1067 mm",
+     "ok": true
+    },
+    {
+     "rule": "Island/peninsula intersects a leg",
+     "value": "no",
+     "limit": "no leg cut by more than 12 in (305 mm)",
+     "ok": true
+    }
+   ],
+   "tag": "inferred",
+   "confidence": 0.4,
+   "note": "positions estimated from the image (plan not visible); NKBA Kitchen Planning Guidelines 2012+"
+  },
+  "dimensions": {
+   "worktop_height_mm": {
+    "value": 900,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "NKBA: 36 in (914 mm) standard; EN 1116: 850-950"
+   },
+   "base_depth_mm": {
+    "value": 600,
+    "tag": "assumed",
+    "confidence": 0.65,
+    "source": "EN 1116 / common practice"
+   },
+   "wall_unit_depth_mm": {
+    "value": 350,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "common practice"
+   },
+   "wall_unit_bottom_mm": {
+    "value": 1450,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: 15-18 in (380-460 mm) above the worktop"
+   },
+   "plinth_mm": {
+    "value": 100,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "100-150 mm"
+   },
+   "island_mm": {
+    "value": {
+     "l": 2600,
+     "w": 1000,
+     "h": 900
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   }
+  },
+  "materials": [
+   {
+    "value": "taupe handleless with black gola lines, waterfall marble island",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ],
+  "appliances": [
+   {
+    "value": "gas hob; integrated fridge/oven assumed in tall units",
+    "tag": "assumed",
+    "confidence": 0.4,
+    "source": "not visible"
+   }
+  ],
+  "storage": [
+   {
+    "value": "tall lit open shelving unit, lit niche in the uppers",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "facade": null,
+ "columns_ornament": null,
+ "profiles": [
+  {
+   "name": "gypsum cove (perimeter raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -15
+    ],
+    [
+     40,
+     -15
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     -8
+    ],
+    [
+     1.2,
+     -8
+    ],
+    [
+     1.2,
+     -4
+    ],
+    [
+     0,
+     -4
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "typical raft with cove; drop 15 cm, lip 4 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size and where the door is",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "the 4th wall (behind the camera) and the fridge position when not visible",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "out of frame"
+  },
+  {
+   "value": "appliance models and sizes",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  },
+  {
+   "value": "worktop and front materials (real product)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "services: sink drain, gas/electric hob, extraction route",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  }
+ ],
+ "to_raise_accuracy": [
+  "kitchen plan with dimensions, door and window",
+  "ceiling height and beams",
+  "chosen appliances (fridge, oven, hob, hood)",
+  "front / worktop samples"
+ ]
+}

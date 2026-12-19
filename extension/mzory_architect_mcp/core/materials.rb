@@ -87,11 +87,11 @@ module MzoryArchitect
       'glass_frosted'      => { color: [228, 234, 236], alpha: 0.7, cat: 'glass' },
       'mirror'             => { color: [200, 210, 214], cat: 'glass' },
       # --- fabrics & leather --------------------------------------------
-      'fabric_linen'       => { color: [214, 204, 186], texture: 'linen.png', size: [300, 300], cat: 'fabric' },
-      'fabric_boucle'      => { color: [236, 230, 218], texture: 'boucle.png', size: [250, 250], cat: 'fabric' },
-      'fabric_velvet_green' => { color: [52, 84, 68], cat: 'fabric' },
-      'fabric_velvet_blue' => { color: [42, 62, 100], cat: 'fabric' },
-      'leather_cognac'     => { color: [146, 84, 46], cat: 'fabric' },
+      'fabric_linen'       => { color: [214, 204, 186], texture: 'cloth_linen.png', size: [240, 240], tint: true, cat: 'fabric' },
+      'fabric_boucle'      => { color: [236, 230, 218], texture: 'cloth_boucle.png', size: [260, 260], tint: true, cat: 'fabric' },
+      'fabric_velvet_green' => { color: [52, 84, 68], texture: 'cloth_velvet.png', size: [700, 700], tint: true, cat: 'fabric' },
+      'fabric_velvet_blue' => { color: [42, 62, 100], texture: 'cloth_velvet.png', size: [700, 700], tint: true, cat: 'fabric' },
+      'leather_cognac'     => { color: [146, 84, 46], texture: 'cloth_leather.png', size: [320, 320], tint: true, cat: 'fabric' },
       'rug_wool'           => { color: [196, 182, 160], texture: 'rug.png', size: [1000, 1000], cat: 'fabric' },
       # --- roof ---------------------------------------------------------
       'roof_tile_terracotta' => { color: [168, 86, 58], texture: 'roof_tile.png', size: [900, 900], cat: 'roof' },
@@ -115,12 +115,20 @@ module MzoryArchitect
       'steel_white'        => { color: [232, 232, 228], cat: 'metal' },
       'granite_grey'       => { color: [128, 128, 126], texture: 'granite.png', size: [600, 600], cat: 'stone' },
       'fabric_sheer'       => { color: [244, 241, 234], alpha: 0.45, cat: 'fabric' },
-      'cotton_white'       => { color: [242, 239, 232], cat: 'fabric' },
+      'cotton_white'       => { color: [242, 239, 232], texture: 'cloth_cotton.png', size: [900, 900], tint: true, cat: 'fabric' },
       'felt_black'         => { color: [43, 43, 43], cat: 'fabric' },
       'rubber_black'       => { color: [20, 20, 20], cat: 'misc' }
     }.freeze
 
     module_function
+
+    # Neutral cloths that take any colour: material 'velvet #2F4F3F', 'boucle #EDE6DA' ...
+    CLOTHS = {
+      'velvet' => { texture: 'cloth_velvet.png', size: [700, 700] }, 'boucle' => { texture: 'cloth_boucle.png', size: [260, 260] },
+      'linen' => { texture: 'cloth_linen.png', size: [240, 240] }, 'cotton' => { texture: 'cloth_cotton.png', size: [900, 900] },
+      'leather' => { texture: 'cloth_leather.png', size: [320, 320] }, 'knit' => { texture: 'cloth_knit.png', size: [260, 260] }
+    }.freeze
+    CLOTH_NAME = /\A(velvet|boucle|linen|cotton|leather|knit)[\s:_-]*#?([0-9a-fA-F]{6})\z/i.freeze
 
     def keys
       LIBRARY.keys
@@ -150,19 +158,29 @@ module MzoryArchitect
         return create(model, "##{hex.upcase}", color: hex.scan(/../).map { |c| c.to_i(16) })
       end
 
+      if name =~ CLOTH_NAME
+        cloth = Regexp.last_match(1).downcase
+        hex = Regexp.last_match(2).upcase
+        tidy = "#{cloth} ##{hex}"
+        return model.materials[tidy] ||
+               create(model, tidy, CLOTHS[cloth].merge(color: hex.scan(/../).map { |c| c.to_i(16) }, tint: true))
+      end
+
       raise ArgumentError, "Unknown material '#{name}'. Use a library key (see list_materials), " \
-                           'an existing model material name, or a hex colour like #C8B89A.'
+                           'an existing model material name, a hex colour like #C8B89A, or a cloth with a colour like ' \
+                           "'velvet #2F4F3F' (#{CLOTHS.keys.join(', ')})."
     end
 
     def create(model, name, spec)
       mat = model.materials.add(name)
       file = spec[:texture] ? File.join(TEXTURE_DIR, spec[:texture]) : nil
       if file && File.exist?(file)
-        # The texture already carries the right colours; setting .color after
-        # it would colourise (tint) the image, so we do not.
+        # Most textures already carry the right colours; setting .color after one colourises (tints) the image,
+        # which is wanted only for the neutral cloths (tint: true).
         mat.texture = file
         w, h = spec[:size] || [1000, 1000]
         mat.texture.size = [Units.mm(w), Units.mm(h)] if mat.texture
+        mat.color = Sketchup::Color.new(*spec[:color]) if spec[:tint]
       else
         mat.color = Sketchup::Color.new(*spec[:color])
       end

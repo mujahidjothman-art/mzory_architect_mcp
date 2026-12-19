@@ -73,6 +73,17 @@ class TestPerformance < Minitest::Test
     assert_equal detail_faces, faces(inst.definition.entities), 'full detail back'
   end
 
+  def test_interior_look_and_back
+    m = Sketchup.active_model
+    m.rendering_options['EdgeDisplayMode'] = 1
+    m.shadow_info['Dark'] = 30
+    m.shadow_info['DisplayShadows'] = true
+    2.times { build('display_mode', 'mode' => 'interior') }
+    assert_equal [0, 50, false], [m.rendering_options['EdgeDisplayMode'], m.shadow_info['Dark'], m.shadow_info['DisplayShadows']]
+    build('display_mode', 'mode' => 'presentation')
+    assert_equal [1, 30, true], [m.rendering_options['EdgeDisplayMode'], m.shadow_info['Dark'], m.shadow_info['DisplayShadows']]
+  end
+
   def test_display_mode_round_trip
     model.shadow_info['DisplayShadows'] = true
     model.rendering_options['DrawSilhouettes'] = true

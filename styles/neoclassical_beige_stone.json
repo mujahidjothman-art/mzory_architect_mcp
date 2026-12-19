@@ -1,0 +1,84 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "neoclassical_beige_stone",
+ "names": [
+  "neoclassical beige (Gulf / Iraq town villa)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f08_classical_beige_carport"
+  }
+ ],
+ "concepts": [
+  "beige stone body with fluted pilasters and stacked cornices; a tall portal marks the entrance, carport to the side"
+ ],
+ "why_it_works": [
+  "black circle-pattern railings add a fine contrast",
+  "one material and colour with depth from mouldings only",
+  "vertical fluted pilasters and the tall portal counter the wide carport"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "beige limestone",
+    "hex_material": "#E6DCCB",
+    "hex_sampled": "#CCC0B3",
+    "share_pct": 75,
+    "material": "Jordanian/Egyptian limestone or beige GRC",
+    "finish": "honed"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "black ironwork & frames",
+    "hex_material": "#222222",
+    "hex_sampled": "#2B2714",
+    "share_pct": 10,
+    "material": "black aluminium frames, iron railings",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "walnut door",
+    "hex_material": "#5A3E2B",
+    "hex_sampled": "#635C46",
+    "share_pct": 5,
+    "material": "solid walnut door",
+    "finish": "satin"
+   },
+   {
+    "image": "f08_classical_beige_carport",
+    "name": "palms & planting",
+    "hex_material": null,
+    "hex_sampled": "#464223",
+    "share_pct": 10,
+    "material": "date palms, agave",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "corinthian_cornice": 1,
+  "pilaster fluting (one flute)": 1
+ },
+ "materials": [
+  "Jordanian/Egyptian limestone or beige GRC",
+  "black aluminium frames, iron railings",
+  "date palms, agave",
+  "solid walnut door"
+ ]
+}

@@ -1,0 +1,559 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "living_rooms",
+  "id": "l14_majlis_tv_glass_chandelier_gd",
+  "file": "design_refs/living_rooms/l14_majlis_tv_glass_chandelier_gd.jpg",
+  "size_px": [
+   1179,
+   1069
+  ],
+  "source": "Pinterest (GD studio; user supplied); render",
+  "space_type": "majlis with TV wall"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "sofa seat height as reference",
+  "reference": {
+   "value": {
+    "element": "sofa seat height",
+    "assumed_mm": 450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "seat top above the floor line"
+  },
+  "warning": "one reference only: sizes ±15-20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 9000,
+   "tag": "assumed",
+   "confidence": 0.4,
+   "source": "4 modular sofas"
+  },
+  "width_mm": {
+   "value": 6500,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "4 modular sofas"
+  },
+  "ceiling_height_mm": {
+   "value": 4200,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "relative to the sofa / wall panels"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "contemporary Gulf majlis (tufted modular)",
+   "tag": "inferred",
+   "confidence": 0.8,
+   "evidence": "overall character"
+  },
+  "style_key": "gulf_modern_majlis",
+  "concept": {
+   "value": "long symmetric majlis toward a white TV wall with a marble console; tufted modular sofas; butterfly glass chandelier; linear ceiling lights",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "composition"
+  },
+  "why_it_works": [
+   {
+    "value": "symmetry and a strong axis",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "tone-on-tone greige with marble and bronze",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   },
+   {
+    "value": "chandelier as the only exuberant element",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible in the image"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "greige",
+   "hex_sampled": "#A99788",
+   "hex_material": "#E0D8CE",
+   "share_pct": 60,
+   "material": "bouclé, wool rug",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "sofas, rug"
+  },
+  {
+   "role": "secondary",
+   "name": "brown wood/fabric wall panels",
+   "hex_sampled": "#615145",
+   "hex_material": "#6E5A48",
+   "share_pct": 20,
+   "material": "wood veneer, fabric",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "walls"
+  },
+  {
+   "role": "secondary",
+   "name": "white TV wall + marble",
+   "hex_sampled": "#C2B2A2",
+   "hex_material": "#EFECE8",
+   "share_pct": 15,
+   "material": "lacquer, Calacatta-type marble",
+   "finish": "matt / polished",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "TV wall"
+  },
+  {
+   "role": "accent",
+   "name": "bronze",
+   "hex_sampled": "#44372E",
+   "hex_material": "#8C6A4A",
+   "share_pct": 5,
+   "material": "bronze table bases",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "tables"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1179,
+   1069
+  ],
+  "colours": [
+   {
+    "hex": "#A99788",
+    "share_pct": 16.3,
+    "luminance": 154
+   },
+   {
+    "hex": "#615145",
+    "share_pct": 15.6,
+    "luminance": 84
+   },
+   {
+    "hex": "#A38F7F",
+    "share_pct": 14.1,
+    "luminance": 146
+   },
+   {
+    "hex": "#9B8A7D",
+    "share_pct": 12.3,
+    "luminance": 141
+   },
+   {
+    "hex": "#948173",
+    "share_pct": 12.0,
+    "luminance": 132
+   },
+   {
+    "hex": "#44372E",
+    "share_pct": 10.2,
+    "luminance": 57
+   },
+   {
+    "hex": "#7D6D5F",
+    "share_pct": 9.8,
+    "luminance": 111
+   },
+   {
+    "hex": "#C2B2A2",
+    "share_pct": 9.7,
+    "luminance": 180
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [],
+ "furniture": [
+  {
+   "id": "sofas",
+   "type": "tufted modular sofas",
+   "count": 4,
+   "style": "biscuit-tufted",
+   "dims_mm": {
+    "value": {
+     "w": 2600,
+     "d": 1000,
+     "h": 750
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "cushions",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "bouclé",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "tables",
+   "type": "organic coffee tables",
+   "count": 2,
+   "style": "marble top on bronze drum",
+   "dims_mm": {
+    "value": {
+     "w": 1100,
+     "d": 700,
+     "h": 380
+    },
+    "tag": "assumed",
+    "confidence": 0.45,
+    "source": "relative"
+   },
+   "details": {
+    "value": "-",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "marble, bronze",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  },
+  {
+   "id": "tv_console",
+   "type": "floating marble console",
+   "count": 1,
+   "style": "low",
+   "dims_mm": {
+    "value": {
+     "w": 3500,
+     "d": 450,
+     "h": 300
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   },
+   "details": {
+    "value": "-",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "marble",
+    "tag": "visible",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "modular tufted sofas",
+    "frame": {
+     "value": "kiln-dried beech/pine 25-30 mm + 18 mm birch plywood; curves in laminated plywood",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard upholstery practice"
+    },
+    "suspension": {
+     "value": "elastic webbing or no-sag springs at 100-120 mm",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "padding": {
+     "value": "seat HR foam 35-40 kg/m3 120-150 mm, back 25-30 kg/m3 + polyester wadding",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "joints": {
+     "value": "dowels + glue + corner blocks; staples for webbing",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "sequence": [
+     "frame",
+     "suspension",
+     "foam",
+     "wadding",
+     "cut & sew cover",
+     "upholster",
+     "base/legs",
+     "cushions"
+    ]
+   },
+   {
+    "piece": "wall panelling",
+    "frame": {
+     "value": "veneer and fabric panels; French cleats or battens; 8-10 mm shadow joints",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "joints visible"
+    },
+    "sequence": [
+     "battens",
+     "cleats",
+     "panels",
+     "LED channels",
+     "edging"
+    ]
+   }
+  ]
+ },
+ "layout": {
+  "type": {
+   "value": "two rows of sofas facing across the axis toward the TV wall",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "plan reading of the image"
+  },
+  "zones": [
+   {
+    "value": "majlis / TV",
+    "tag": "inferred",
+    "confidence": 0.65,
+    "evidence": "furniture groups"
+   }
+  ],
+  "circulation": {
+   "value": "central axis",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "free floor in the image"
+  },
+  "clearances_mm": {
+   "sofa_to_coffee_table": {
+    "value": 600,
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "visible gap"
+   },
+   "across_seating": {
+    "value": 3200,
+    "tag": "inferred",
+    "confidence": 0.4,
+    "evidence": "front edge to front edge"
+   },
+   "neufert_check": "Neufert: sofa-to-coffee-table 400-450 mm (reach); walkways 600-900 mm; conversation distance ≤ 3.0-3.5 m; TV viewing distance ≈ 1.5-2.5 × screen diagonal"
+  },
+  "doors_windows": {
+   "value": "window and door on the left",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "visible openings"
+  }
+ },
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "4 recessed linear slots",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "task": [
+    {
+     "value": "-",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "accent": [
+    {
+     "value": "LED reveals, lit niche",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ],
+   "decorative": [
+    {
+     "value": "butterfly glass chandelier",
+     "tag": "visible",
+     "confidence": 0.8,
+     "evidence": "visible fitting / glow"
+    }
+   ]
+  },
+  "cct_k": {
+   "value": "3000",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm glow of the sources"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 9000,
+    "W_mm": 6500,
+    "H_mm": 4200,
+    "room_type": "reception",
+    "work_plane_mm": 750,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 200.0,
+   "room_index_K": 1.094,
+   "UF": 0.474,
+   "required_lm": 30854,
+   "fixtures": 35,
+   "grid": "5 x 7",
+   "spacing_mm": [
+    1286,
+    1300
+   ],
+   "achieved_lux": 204.2,
+   "power_density_w_m2": 5.38,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": "flat with recessed linear slots",
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "steps and glow lines"
+   }
+  ],
+  "details": [
+   {
+    "value": "linear slots",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "edges"
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": []
+ },
+ "profiles": [
+  {
+   "name": "recessed linear light slot",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "ceiling face; x across the slot, y up into the void",
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -1.25
+    ],
+    [
+     -1.5,
+     -1.25
+    ],
+    [
+     -1.5,
+     -8
+    ],
+    [
+     6.5,
+     -8
+    ],
+    [
+     6.5,
+     -1.25
+    ],
+    [
+     5,
+     -1.25
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "path": "straight runs in the ceiling",
+   "evidence": "black 50 mm slot, 80 mm deep (typical linear/magnetic profile)"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size (all sizes from one furniture reference)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "no door/tile visible"
+  },
+  {
+   "value": "entrance and window positions outside the frame",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "floor under the rug, HVAC grilles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "real fabrics, veneers and stone",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "light fittings' models, lumens and beam angles",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  }
+ ],
+ "to_raise_accuracy": [
+  "room plan with dimensions, door and windows",
+  "clear ceiling height and beams",
+  "chosen furniture sizes/models",
+  "material samples"
+ ]
+}

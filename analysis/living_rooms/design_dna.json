@@ -1,0 +1,1309 @@
+{
+ "schema": "mzory.design_dna/0.1-draft",
+ "project": "living_rooms",
+ "images": [
+  "l01_wood_panels_orange_chairs",
+  "l02_sage_beige_gold_sofas",
+  "l03_curved_cream_grey_sofas",
+  "l04_navy_chairs_glass_pendants",
+  "l05_rock_wall_u_sofa",
+  "l06_majlis_symmetric_noura_faris",
+  "l07_majlis_wave_wall_chandelier",
+  "l08_arched_niche_slat_panel",
+  "l09_japandi_twin_living",
+  "l10_travertine_tv_wall",
+  "l11_grey_sofas_ring_pendant",
+  "l12_minimal_linear_ceiling",
+  "l13_living_dining_rings",
+  "l14_majlis_tv_glass_chandelier_gd"
+ ],
+ "styles": {
+  "contemporary_walnut_luxe": 2,
+  "classic_modern_brass": 1,
+  "soft_modern_curved": 1,
+  "modern_classic_mouldings": 1,
+  "japandi_wabi_sabi": 2,
+  "gulf_modern_majlis": 3,
+  "soft_modern_arches": 1,
+  "warm_contemporary_grey_walnut": 1,
+  "minimal_contemporary": 2
+ },
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "walnut panels",
+    "hex_material": "#5E4430",
+    "hex_sampled": "#65472E",
+    "share_pct": 45,
+    "material": "walnut veneer panels",
+    "finish": "satin"
+   },
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "beige velvet / cream marble",
+    "hex_material": "#DCCFBF",
+    "hex_sampled": "#D1BEAB",
+    "share_pct": 60,
+    "material": "velvet, polished marble",
+    "finish": "velvet / polished"
+   },
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "cream",
+    "hex_material": "#EDE6DC",
+    "hex_sampled": "#EBDCCE",
+    "share_pct": 55,
+    "material": "bouclé / velvet",
+    "finish": "matt"
+   },
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "ivory walls & sofas",
+    "hex_material": "#EEEAE3",
+    "hex_sampled": "#C8C1B8",
+    "share_pct": 60,
+    "material": "paint, bouclé",
+    "finish": "matt"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "greige / ivory",
+    "hex_material": "#E6DFD4",
+    "hex_sampled": "#AFA094",
+    "share_pct": 60,
+    "material": "bouclé, wool rug, plaster",
+    "finish": "matt"
+   },
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "light grey-beige",
+    "hex_material": "#E3DFD9",
+    "hex_sampled": "#ABA8A4",
+    "share_pct": 60,
+    "material": "bouclé, plaster, rug",
+    "finish": "matt"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "warm greige shell (ceiling, plaster, rug, upholstery)",
+    "hex_material": "#D8D0C6",
+    "hex_sampled": "#B1A89F",
+    "share_pct": 60,
+    "material": "matt emulsion / bouclé / wool-viscose rug",
+    "finish": "matt"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "warm white walls",
+    "hex_material": "#EDE8E1",
+    "hex_sampled": "#E5E5E5",
+    "share_pct": 55,
+    "material": "paint",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "beige plaster panels",
+    "hex_material": "#E2D7C6",
+    "hex_sampled": "#BAAD9B",
+    "share_pct": 60,
+    "material": "lime plaster, painted MDF",
+    "finish": "matt"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "travertine",
+    "hex_material": "#E6DBC9",
+    "hex_sampled": "#DDD1BF",
+    "share_pct": 50,
+    "material": "vein-cut travertine",
+    "finish": "honed"
+   },
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "beige walls & floor",
+    "hex_material": "#E4D8C8",
+    "hex_sampled": "#CEAC95",
+    "share_pct": 55,
+    "material": "paint, polished porcelain",
+    "finish": "matt"
+   },
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "beige",
+    "hex_material": "#E3DACD",
+    "hex_sampled": "#BCB1A3",
+    "share_pct": 65,
+    "material": "paint, porcelain, fabric",
+    "finish": "matt"
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "beige",
+    "hex_material": "#E3DACD",
+    "hex_sampled": "#B8A898",
+    "share_pct": 60,
+    "material": "paint, porcelain 600×1200",
+    "finish": "matt"
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "greige",
+    "hex_material": "#E0D8CE",
+    "hex_sampled": "#A99788",
+    "share_pct": 60,
+    "material": "bouclé, wool rug",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "cream sofa / white marble floor",
+    "hex_material": "#EDE8E2",
+    "hex_sampled": "#C7BCAE",
+    "share_pct": 30,
+    "material": "bouclé, polished marble",
+    "finish": "matt / polished"
+   },
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "taupe curtains",
+    "hex_material": "#8E7660",
+    "hex_sampled": "#82664C",
+    "share_pct": 15,
+    "material": "linen-look blackout + sheers",
+    "finish": "matt"
+   },
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "sage green velvet",
+    "hex_material": "#8F9A7F",
+    "hex_sampled": "#736852",
+    "share_pct": 25,
+    "material": "velvet",
+    "finish": "velvet"
+   },
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "taupe drapery & fluted panels",
+    "hex_material": "#A89884",
+    "hex_sampled": "#A69179",
+    "share_pct": 10,
+    "material": "linen, fluted MDF",
+    "finish": "matt"
+   },
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "charcoal grey",
+    "hex_material": "#4A4A4C",
+    "hex_sampled": "#422E20",
+    "share_pct": 25,
+    "material": "velvet shells",
+    "finish": "velvet"
+   },
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "dark wood slats / shelves",
+    "hex_material": "#4E3A2A",
+    "hex_sampled": "#67503D",
+    "share_pct": 10,
+    "material": "walnut veneer",
+    "finish": "satin"
+   },
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "taupe fabric panels / curtains",
+    "hex_material": "#9C8C78",
+    "hex_sampled": "#968876",
+    "share_pct": 20,
+    "material": "fabric wall panels, linen",
+    "finish": "matt"
+   },
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "white marble floor & rug",
+    "hex_material": "#ECE9E4",
+    "hex_sampled": "#B9B1A8",
+    "share_pct": 10,
+    "material": "polished marble, round rug",
+    "finish": "polished"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "rock texture",
+    "hex_material": "#B5ADA3",
+    "hex_sampled": "#857467",
+    "share_pct": 20,
+    "material": "3D plaster rock / stone",
+    "finish": "rough"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "oak slats with black lines",
+    "hex_material": "#A08668",
+    "hex_sampled": "#746255",
+    "share_pct": 15,
+    "material": "oak veneer, black metal",
+    "finish": "matt"
+   },
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "oak panels",
+    "hex_material": "#B59C7E",
+    "hex_sampled": "#9D9690",
+    "share_pct": 20,
+    "material": "oak veneer with LED",
+    "finish": "satin"
+   },
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "taupe curtains & cushions",
+    "hex_material": "#8C7766",
+    "hex_sampled": "#786D65",
+    "share_pct": 15,
+    "material": "linen, velvet",
+    "finish": "matt"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "dark walnut",
+    "hex_material": "#4A3527",
+    "hex_sampled": "#2F221A",
+    "share_pct": 25,
+    "material": "walnut veneer on MDF, armchairs in chocolate velvet/bouclé",
+    "finish": "satin (veneer), matt (fabric)"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "white relief / white sofas",
+    "hex_material": "#EDE8E2",
+    "hex_sampled": "#CFCAC6",
+    "share_pct": 10,
+    "material": "gypsum/GRG relief in matt white; ivory bouclé",
+    "finish": "matt"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "walnut slats",
+    "hex_material": "#5E4430",
+    "hex_sampled": "#513F2D",
+    "share_pct": 20,
+    "material": "walnut",
+    "finish": "satin"
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "grey sofa / beige rug",
+    "hex_material": "#BDB5AA",
+    "hex_sampled": "#A89886",
+    "share_pct": 20,
+    "material": "fabric, wool",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "oak",
+    "hex_material": "#A88660",
+    "hex_sampled": "#806E55",
+    "share_pct": 20,
+    "material": "oak, rattan",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "ivory bouclé",
+    "hex_material": "#EEE8DE",
+    "hex_sampled": "#D0C8BC",
+    "share_pct": 15,
+    "material": "bouclé",
+    "finish": "matt"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "walnut",
+    "hex_material": "#5E4430",
+    "hex_sampled": "#493629",
+    "share_pct": 30,
+    "material": "walnut veneer/slats",
+    "finish": "satin"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "cream walls / marble floor",
+    "hex_material": "#EAE3D8",
+    "hex_sampled": "#C5B5A0",
+    "share_pct": 15,
+    "material": "paint, polished marble",
+    "finish": "matt / polished"
+   },
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "blue-grey upholstery",
+    "hex_material": "#7C8590",
+    "hex_sampled": "#90725C",
+    "share_pct": 25,
+    "material": "wool/bouclé",
+    "finish": "matt"
+   },
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "walnut",
+    "hex_material": "#6A4A32",
+    "hex_sampled": "#614634",
+    "share_pct": 15,
+    "material": "walnut veneer",
+    "finish": "satin"
+   },
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "dark brown/black joinery",
+    "hex_material": "#2B2621",
+    "hex_sampled": "#302B22",
+    "share_pct": 20,
+    "material": "dark lacquer, smoked oak",
+    "finish": "matt"
+   },
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "marble-look TV wall",
+    "hex_material": "#E9E6E1",
+    "hex_sampled": "#D7D2C9",
+    "share_pct": 10,
+    "material": "porcelain slab",
+    "finish": "matt"
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "walnut",
+    "hex_material": "#6A4A32",
+    "hex_sampled": "#5A4736",
+    "share_pct": 15,
+    "material": "walnut slats",
+    "finish": "satin"
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "black",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#2C2118",
+    "share_pct": 15,
+    "material": "black metal, dark lacquer",
+    "finish": "matt"
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "brown wood/fabric wall panels",
+    "hex_material": "#6E5A48",
+    "hex_sampled": "#615145",
+    "share_pct": 20,
+    "material": "wood veneer, fabric",
+    "finish": "satin"
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "white TV wall + marble",
+    "hex_material": "#EFECE8",
+    "hex_sampled": "#C2B2A2",
+    "share_pct": 15,
+    "material": "lacquer, Calacatta-type marble",
+    "finish": "matt / polished"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l01_wood_panels_orange_chairs",
+    "name": "rust orange + leather brown",
+    "hex_material": "#B5562C",
+    "hex_sampled": "#A37D59",
+    "share_pct": 10,
+    "material": "velvet chairs, leather cushions",
+    "finish": "velvet / leather"
+   },
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "polished brass",
+    "hex_material": "#B08D57",
+    "hex_sampled": "#C7B199",
+    "share_pct": 5,
+    "material": "brass inlays and feet",
+    "finish": "polished"
+   },
+   {
+    "image": "l03_curved_cream_grey_sofas",
+    "name": "gold",
+    "hex_material": "#B8964E",
+    "hex_sampled": "#D0AE94",
+    "share_pct": 10,
+    "material": "brushed gold metal",
+    "finish": "satin"
+   },
+   {
+    "image": "l04_navy_chairs_glass_pendants",
+    "name": "navy velvet + brass",
+    "hex_material": "#1F2A44",
+    "hex_sampled": "#1D1D1B",
+    "share_pct": 10,
+    "material": "velvet, brushed brass",
+    "finish": "velvet / satin"
+   },
+   {
+    "image": "l05_rock_wall_u_sofa",
+    "name": "dark wood",
+    "hex_material": "#3B2E25",
+    "hex_sampled": "#43342C",
+    "share_pct": 5,
+    "material": "smoked wood",
+    "finish": "matt"
+   },
+   {
+    "image": "l06_majlis_symmetric_noura_faris",
+    "name": "marble & black",
+    "hex_material": "#EAE6E0",
+    "hex_sampled": "#4E443E",
+    "share_pct": 5,
+    "material": "marble block tables, black floor lamps",
+    "finish": "polished"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "bronze / champagne metal",
+    "hex_material": "#8C6A4A",
+    "hex_sampled": "#5D4634",
+    "share_pct": 3,
+    "material": "PVD bronze stainless steel",
+    "finish": "brushed satin"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "white-grey veined marble",
+    "hex_material": "#E9E6E2",
+    "hex_sampled": "#ACA39A",
+    "share_pct": 2,
+    "material": "Calacatta-type marble (or porcelain slab)",
+    "finish": "polished"
+   },
+   {
+    "image": "l07_majlis_wave_wall_chandelier",
+    "name": "warm light 2700-3000 K",
+    "hex_material": null,
+    "hex_sampled": "#CEB79C",
+    "share_pct": null,
+    "material": "LED",
+    "finish": null
+   },
+   {
+    "image": "l08_arched_niche_slat_panel",
+    "name": "palm green & black/gold art",
+    "hex_material": "#5E6B4E",
+    "hex_sampled": "#7D6B58",
+    "share_pct": 5,
+    "material": "mural, metal art",
+    "finish": "matt"
+   },
+   {
+    "image": "l09_japandi_twin_living",
+    "name": "dried grasses / dark wood",
+    "hex_material": "#4A3A2A",
+    "hex_sampled": "#4D3623",
+    "share_pct": 5,
+    "material": "pampas, dark wood beams",
+    "finish": "matt"
+   },
+   {
+    "image": "l10_travertine_tv_wall",
+    "name": "brass",
+    "hex_material": "#B08D57",
+    "hex_sampled": "#A99986",
+    "share_pct": 5,
+    "material": "brushed brass strip",
+    "finish": "satin"
+   },
+   {
+    "image": "l11_grey_sofas_ring_pendant",
+    "name": "navy art / brass ring",
+    "hex_material": "#1F2A44",
+    "hex_sampled": "#38271D",
+    "share_pct": 5,
+    "material": "art, brass",
+    "finish": "satin"
+   },
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "greenery",
+    "hex_material": null,
+    "hex_sampled": "#6E5F4E",
+    "share_pct": 5,
+    "material": "plant",
+    "finish": null
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "art colours",
+    "hex_material": null,
+    "hex_sampled": "#826D58",
+    "share_pct": 10,
+    "material": "art",
+    "finish": null
+   },
+   {
+    "image": "l14_majlis_tv_glass_chandelier_gd",
+    "name": "bronze",
+    "hex_material": "#8C6A4A",
+    "hex_sampled": "#44372E",
+    "share_pct": 5,
+    "material": "bronze table bases",
+    "finish": "satin"
+   }
+  ]
+ },
+ "frequent_words": {
+  "materials": [
+   "bouclé",
+   "veneer",
+   "velvet",
+   "walnut",
+   "marble",
+   "paint",
+   "polished",
+   "porcelain",
+   "brass",
+   "metal",
+   "fabric",
+   "wool"
+  ],
+  "concepts": [
+   "walnut",
+   "wall",
+   "dark",
+   "sofas",
+   "around",
+   "curved",
+   "chandelier",
+   "pendant",
+   "linear",
+   "cream",
+   "chairs",
+   "round"
+  ]
+ },
+ "room_mm": {
+  "length": {
+   "min": 5000,
+   "median": 6000,
+   "max": 10000,
+   "n": 13
+  },
+  "width": {
+   "min": 4000,
+   "median": 5000,
+   "max": 6500,
+   "n": 13
+  },
+  "ceiling_height": {
+   "min": 2900,
+   "median": 3000.0,
+   "max": 5000,
+   "n": 14
+  }
+ },
+ "lighting": {
+  "images_with_lighting": 14,
+  "layers_used": {
+   "general": 14,
+   "accent": 14,
+   "decorative": 10,
+   "task": 4
+  },
+  "cct_k": {
+   "2700-3000": 3,
+   "3000": 10,
+   "2700": 1
+  },
+  "target_lux": {
+   "150.0": 11,
+   "200.0": 2,
+   "null": 1
+  },
+  "power_density_w_m2": {
+   "min": 3.84,
+   "median": 4.5,
+   "max": 5.38,
+   "n": 13
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.43,
+   "median": 0.5,
+   "max": 0.6,
+   "n": 13
+  }
+ },
+ "furniture": {
+  "3-seat sofa": {
+   "images": 4,
+   "examples": [
+    {
+     "image": "l02_sage_beige_gold_sofas",
+     "count": 1,
+     "dims_mm": {
+      "w": 2300,
+      "d": 950,
+      "h": 850
+     },
+     "style": "channel-tufted back, scroll arms with brass strip"
+    },
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 1,
+     "dims_mm": {
+      "w": 2400,
+      "d": 950,
+      "h": 780,
+      "seat_h": 450
+     },
+     "style": "contemporary, rounded arms, low back"
+    },
+    {
+     "image": "l12_minimal_linear_ceiling",
+     "count": 1,
+     "dims_mm": {
+      "w": 2200,
+      "d": 900,
+      "h": 800
+     },
+     "style": "track arms, black legs"
+    },
+    {
+     "image": "l13_living_dining_rings",
+     "count": 1,
+     "dims_mm": {
+      "w": 2400,
+      "d": 950,
+      "h": 800
+     },
+     "style": "modern"
+    }
+   ]
+  },
+  "area rug": {
+   "images": 2,
+   "examples": [
+    {
+     "image": "l01_wood_panels_orange_chairs",
+     "count": 1,
+     "dims_mm": {
+      "w": 3000,
+      "d": 4000
+     },
+     "style": "abstract"
+    },
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 1,
+     "dims_mm": {
+      "w": 4000,
+      "d": 6000
+     },
+     "style": "abstract, low pile"
+    }
+   ]
+  },
+  "curved sofa": {
+   "images": 2,
+   "examples": [
+    {
+     "image": "l03_curved_cream_grey_sofas",
+     "count": 1,
+     "dims_mm": {
+      "w": 2800,
+      "d": 1000,
+      "h": 780
+     },
+     "style": "channel-tufted, curved"
+    },
+    {
+     "image": "l11_grey_sofas_ring_pendant",
+     "count": 1,
+     "dims_mm": {
+      "w": 2600,
+      "d": 950,
+      "h": 750
+     },
+     "style": "rounded, low"
+    }
+   ]
+  },
+  "curved sofas": {
+   "images": 2,
+   "examples": [
+    {
+     "image": "l04_navy_chairs_glass_pendants",
+     "count": 2,
+     "dims_mm": {
+      "w": 2400,
+      "d": 950,
+      "h": 780
+     },
+     "style": "curved back on brass base"
+    },
+    {
+     "image": "l06_majlis_symmetric_noura_faris",
+     "count": 4,
+     "dims_mm": {
+      "w": 2600,
+      "d": 1000,
+      "h": 750
+     },
+     "style": "soft rounded, low"
+    }
+   ]
+  },
+  "block coffee table": {
+   "images": 2,
+   "examples": [
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 2,
+     "dims_mm": {
+      "front": {
+       "w": 1500,
+       "d": 1100,
+       "h": 380
+      },
+      "back": {
+       "w": 1300,
+       "d": 800,
+       "h": 380
+      }
+     },
+     "style": "monolithic marble on recessed metal plinth"
+    },
+    {
+     "image": "l08_arched_niche_slat_panel",
+     "count": 1,
+     "dims_mm": {
+      "w": 1200,
+      "d": 700,
+      "h": 380
+     },
+     "style": "white + wood blocks"
+    }
+   ]
+  },
+  "L sectional": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l01_wood_panels_orange_chairs",
+     "count": 1,
+     "dims_mm": {
+      "w": 3200,
+      "d": 2600,
+      "h": 750
+     },
+     "style": "low modern, rounded"
+    }
+   ]
+  },
+  "tub armchairs": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l01_wood_panels_orange_chairs",
+     "count": 2,
+     "dims_mm": {
+      "w": 800,
+      "d": 800,
+      "h": 750
+     },
+     "style": "barrel back on plinth"
+    }
+   ]
+  },
+  "round coffee table": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l01_wood_panels_orange_chairs",
+     "count": 1,
+     "dims_mm": {
+      "d": 1100,
+      "h": 400
+     },
+     "style": "dark top on pedestal + thin legs"
+    }
+   ]
+  },
+  "loveseat": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l02_sage_beige_gold_sofas",
+     "count": 1,
+     "dims_mm": {
+      "w": 1700,
+      "d": 950,
+      "h": 850
+     },
+     "style": "same family"
+    }
+   ]
+  },
+  "scroll-arm armchair": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l02_sage_beige_gold_sofas",
+     "count": 2,
+     "dims_mm": {
+      "w": 900,
+      "d": 900,
+      "h": 800
+     },
+     "style": "rolled arms with brass strip"
+    }
+   ]
+  },
+  "swivel tub chairs": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l03_curved_cream_grey_sofas",
+     "count": 3,
+     "dims_mm": {
+      "w": 850,
+      "d": 850,
+      "h": 750
+     },
+     "style": "channel-tufted"
+    }
+   ]
+  },
+  "fluted drum coffee tables": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l03_curved_cream_grey_sofas",
+     "count": 2,
+     "dims_mm": {
+      "d": 700,
+      "h": 400
+     },
+     "style": "black and cream fluted drums with gold base"
+    }
+   ]
+  },
+  "double ring LED chandelier": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l03_curved_cream_grey_sofas",
+     "count": 1,
+     "dims_mm": {
+      "d": 1000
+     },
+     "style": "two gold rings"
+    }
+   ]
+  },
+  "armchairs": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l04_navy_chairs_glass_pendants",
+     "count": 2,
+     "dims_mm": {
+      "w": 800,
+      "d": 850,
+      "h": 800
+     },
+     "style": "brass frame, navy velvet"
+    }
+   ]
+  },
+  "round glass coffee table": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l04_navy_chairs_glass_pendants",
+     "count": 1,
+     "dims_mm": {
+      "d": 1100,
+      "h": 420
+     },
+     "style": "2-tier glass with brass ring"
+    }
+   ]
+  },
+  "cluster pendant of glass discs": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l04_navy_chairs_glass_pendants",
+     "count": 1,
+     "dims_mm": {
+      "d": 1600,
+      "h": 1800
+     },
+     "style": "12 glass discs on brass rods"
+    }
+   ]
+  },
+  "modular U-sofa": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l05_rock_wall_u_sofa",
+     "count": 1,
+     "dims_mm": {
+      "w": 4000,
+      "d": 2600,
+      "h": 700,
+      "seat_depth": 1000
+     },
+     "style": "deep, low, square"
+    }
+   ]
+  },
+  "round coffee table (two halves)": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l05_rock_wall_u_sofa",
+     "count": 1,
+     "dims_mm": {
+      "d": 1000,
+      "h": 380
+     },
+     "style": "split round top on dark base"
+    }
+   ]
+  },
+  "marble block tables": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l06_majlis_symmetric_noura_faris",
+     "count": 2,
+     "dims_mm": {
+      "w": 1100,
+      "d": 1100,
+      "h": 350
+     },
+     "style": "square/rect"
+    }
+   ]
+  },
+  "long sofa": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 2,
+     "dims_mm": {
+      "w": 2600,
+      "d": 950,
+      "h": 780
+     },
+     "style": "same family as sofa_back"
+    }
+   ]
+  },
+  "tub armchair": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 4,
+     "dims_mm": {
+      "w": 850,
+      "d": 850,
+      "h": 760
+     },
+     "style": "rounded shell, deep seat"
+    }
+   ]
+  },
+  "round pouf": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 2,
+     "dims_mm": {
+      "d": 500,
+      "h": 420
+     },
+     "style": "drum"
+    }
+   ]
+  },
+  "round side table with table lamp": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 2,
+     "dims_mm": {
+      "d": 450,
+      "h": 550
+     },
+     "style": "drum, dark"
+    }
+   ]
+  },
+  "sculptural glass chandelier": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l07_majlis_wave_wall_chandelier",
+     "count": 1,
+     "dims_mm": {
+      "w": 1800,
+      "h": 1400,
+      "drop_from_ceiling": 2000
+     },
+     "style": "flowing glass ribbons on thin rods"
+    }
+   ]
+  },
+  "L sofa": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l08_arched_niche_slat_panel",
+     "count": 1,
+     "dims_mm": {
+      "w": 3000,
+      "d": 1800,
+      "h": 750
+     },
+     "style": "low modern"
+    }
+   ]
+  },
+  "curved bouclé sofas": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l09_japandi_twin_living",
+     "count": 2,
+     "dims_mm": {
+      "w": 2400,
+      "d": 950,
+      "h": 750
+     },
+     "style": "rounded"
+    }
+   ]
+  },
+  "floating TV console": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l10_travertine_tv_wall",
+     "count": 1,
+     "dims_mm": {
+      "w": 3600,
+      "d": 450,
+      "h": 350,
+      "height_above_floor": 300
+     },
+     "style": "rounded ends, brass strip"
+    }
+   ]
+  },
+  "lit shelving column": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l10_travertine_tv_wall",
+     "count": 1,
+     "dims_mm": {
+      "w": 450,
+      "d": 300,
+      "h": 2400
+     },
+     "style": "walnut box with bronze shelves"
+    }
+   ]
+  },
+  "curved armchair with wood side": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l11_grey_sofas_ring_pendant",
+     "count": 1,
+     "dims_mm": {
+      "w": 900,
+      "d": 850,
+      "h": 700
+     },
+     "style": "round"
+    }
+   ]
+  },
+  "oval coffee table on drum legs": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l11_grey_sofas_ring_pendant",
+     "count": 1,
+     "dims_mm": {
+      "w": 1400,
+      "d": 750,
+      "h": 400
+     },
+     "style": "organic"
+    }
+   ]
+  },
+  "floating console": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l11_grey_sofas_ring_pendant",
+     "count": 1,
+     "dims_mm": {
+      "w": 3000,
+      "d": 450,
+      "h": 400
+     },
+     "style": "long low"
+    }
+   ]
+  },
+  "armchair": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l12_minimal_linear_ceiling",
+     "count": 1,
+     "dims_mm": {
+      "w": 800,
+      "d": 850,
+      "h": 800
+     },
+     "style": "same family"
+    }
+   ]
+  },
+  "round coffee table on black pedestal": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l12_minimal_linear_ceiling",
+     "count": 1,
+     "dims_mm": {
+      "d": 900,
+      "h": 420
+     },
+     "style": "pedestal"
+    }
+   ]
+  },
+  "black rectangular table": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l13_living_dining_rings",
+     "count": 1,
+     "dims_mm": {
+      "w": 1200,
+      "d": 700,
+      "h": 400
+     },
+     "style": "frame table"
+    }
+   ]
+  },
+  "dining table + 6 chairs": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l13_living_dining_rings",
+     "count": 1,
+     "dims_mm": {
+      "w": 1800,
+      "d": 900,
+      "h": 750
+     },
+     "style": "dark table, upholstered chairs"
+    }
+   ]
+  },
+  "tufted modular sofas": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l14_majlis_tv_glass_chandelier_gd",
+     "count": 4,
+     "dims_mm": {
+      "w": 2600,
+      "d": 1000,
+      "h": 750
+     },
+     "style": "biscuit-tufted"
+    }
+   ]
+  },
+  "organic coffee tables": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l14_majlis_tv_glass_chandelier_gd",
+     "count": 2,
+     "dims_mm": {
+      "w": 1100,
+      "d": 700,
+      "h": 380
+     },
+     "style": "marble top on bronze drum"
+    }
+   ]
+  },
+  "floating marble console": {
+   "images": 1,
+   "examples": [
+    {
+     "image": "l14_majlis_tv_glass_chandelier_gd",
+     "count": 1,
+     "dims_mm": {
+      "w": 3500,
+      "d": 450,
+      "h": 300
+     },
+     "style": "low"
+    }
+   ]
+  }
+ },
+ "kitchen": null,
+ "facade": null,
+ "profiles": {
+  "gypsum cove (raft edge)": 8,
+  "recessed linear light slot": 7,
+  "reed / flute (one module)": 5,
+  "picture-frame wall moulding": 1,
+  "ceiling band with cove and recessed track": 1,
+  "reed (one flute of the fluted strip)": 1,
+  "shadow joint between walnut panels (the 10 × 18 mm void)": 1
+ },
+ "honesty": {
+  "note": "every number above comes from per-image values that carry their own tag (visible / inferred / assumed) and confidence; read them in the image analyses before using a value as fact"
+ },
+ "patterns": {
+  "tag": "inferred",
+  "note": "hand-written synthesis across the images of the project; numbers come from the analyses",
+  "items": [
+   "Palette: warm greige ≈60 %, wood (walnut / oak) or a dark tone ≈25-30 %, one colour accent ≤10 % (rust, navy, sage, olive, chocolate) plus brass/bronze metal. [inferred from 14/14]",
+   "One feature wall is the focal point (opposite the entrance or behind the TV): vertical slats with lit reveals, a textured relief (wave, rock, stone), or backlit travertine / onyx.",
+   "Majlis (3 images): strict symmetry about a long axis, 4+ sofas facing across it, marble block tables in tandem, a sculptural glass chandelier on the axis.",
+   "Curves everywhere: curved or rounded sofas, tub/swivel chairs, drum tables, ring pendants; bouclé and velvet.",
+   "Ceilings: perimeter gypsum raft with a cove plus recessed black linear slots or magnetic tracks in ≈10/14; few or no round downlights.",
+   "Light at 3000 K (2700 K in Japandi); layers: general by slots/cove, accent by reveals and niches, decorative by the pendant; task lamps only in 3/14.",
+   "Furniture distances in the images are generous (sofa-table 450-900 mm): walkway rather than reach; check against Neufert and the doors with qc_check."
+  ]
+ }
+}

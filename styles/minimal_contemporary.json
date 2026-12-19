@@ -1,0 +1,158 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "minimal_contemporary",
+ "names": [
+  "minimal contemporary",
+  "modern contemporary (beige + black + walnut)"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l12_minimal_linear_ceiling"
+  },
+  {
+   "project": "living_rooms",
+   "id": "l13_living_dining_rings"
+  }
+ ],
+ "concepts": [
+  "plain beige room; the ceiling does the work: perimeter cove, two linear light slots and a dark shelving wall with TV",
+  "framed ceiling with linear slots, 3-ring pendant over the sofa zone, walnut-slat TV wall and a dark dining set with a linear pendant"
+ ],
+ "why_it_works": [
+  "black accents tie console, table, pendants",
+  "clear zoning by ceiling and pendants",
+  "dark shelving unit as the only contrast",
+  "linear lights lengthen the room",
+  "panel mouldings add a classic hint",
+  "restraint: few pieces, one palette"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "beige",
+    "hex_material": "#E3DACD",
+    "hex_sampled": "#BCB1A3",
+    "share_pct": 65,
+    "material": "paint, porcelain, fabric",
+    "finish": "matt"
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "beige",
+    "hex_material": "#E3DACD",
+    "hex_sampled": "#B8A898",
+    "share_pct": 60,
+    "material": "paint, porcelain 600×1200",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "dark brown/black joinery",
+    "hex_material": "#2B2621",
+    "hex_sampled": "#302B22",
+    "share_pct": 20,
+    "material": "dark lacquer, smoked oak",
+    "finish": "matt"
+   },
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "marble-look TV wall",
+    "hex_material": "#E9E6E1",
+    "hex_sampled": "#D7D2C9",
+    "share_pct": 10,
+    "material": "porcelain slab",
+    "finish": "matt"
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "walnut",
+    "hex_material": "#6A4A32",
+    "hex_sampled": "#5A4736",
+    "share_pct": 15,
+    "material": "walnut slats",
+    "finish": "satin"
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "black",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#2C2118",
+    "share_pct": 15,
+    "material": "black metal, dark lacquer",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l12_minimal_linear_ceiling",
+    "name": "greenery",
+    "hex_material": null,
+    "hex_sampled": "#6E5F4E",
+    "share_pct": 5,
+    "material": "plant",
+    "finish": null
+   },
+   {
+    "image": "l13_living_dining_rings",
+    "name": "art colours",
+    "hex_material": null,
+    "hex_sampled": "#826D58",
+    "share_pct": 10,
+    "material": "art",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 2,
+  "layers_used": {
+   "general": 2,
+   "accent": 2,
+   "task": 1,
+   "decorative": 1
+  },
+  "cct_k": {
+   "3000": 2
+  },
+  "target_lux": {
+   "150.0": 2
+  },
+  "power_density_w_m2": {
+   "min": 3.84,
+   "median": 4.17,
+   "max": 4.5,
+   "n": 2
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.43,
+   "median": 0.46499999999999997,
+   "max": 0.5,
+   "n": 2
+  }
+ },
+ "furniture_types": [
+  "3-seat sofa",
+  "armchair",
+  "black rectangular table",
+  "dining table + 6 chairs",
+  "round coffee table on black pedestal"
+ ],
+ "profiles": {
+  "gypsum cove (raft edge)": 2,
+  "recessed linear light slot": 2
+ },
+ "materials": [
+  "art",
+  "black metal, dark lacquer",
+  "dark lacquer, smoked oak",
+  "paint, porcelain 600×1200",
+  "paint, porcelain, fabric",
+  "plant",
+  "porcelain slab",
+  "walnut slats"
+ ]
+}

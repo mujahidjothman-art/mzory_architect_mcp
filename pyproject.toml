@@ -1,0 +1,22 @@
+[project]
+name = "mzory-architect-mcp"
+version = "1.3.0"
+description = "SketchUp 2022 MCP server for architects: builders, calculators, skills, plan import and QC"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []  # the MCP server itself needs only the Python standard library
+
+[project.optional-dependencies]
+dxf = ["ezdxf>=1.1"]
+dna = ["pydantic>=2.6"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ezdxf>=1.1", "pydantic>=2.6", "pillow>=10"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-q"

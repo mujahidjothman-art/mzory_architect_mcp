@@ -1,6 +1,6 @@
 ---
 name: ornament-classical
-description: Classical ornament (Greek / Roman / Renaissance / Beaux-Arts) for facades, porticoes and interiors - order-based (Vignola module) cornices, entablature enrichments (egg-and-dart, bead-and-reel, dentils, guilloche, Greek key, rinceau), acanthus, rosettes, festoons, laurel wreaths, shells, cartouches, keystones, eagle wings and doves, with depth hierarchy and placement rules. Part of the architectural-ornamentation engine. Triggers - classical ornament, Corinthian, Ionic, acanthus, egg and dart, rinceau, festoon, cartouche, keystone, eagle, زخرفة كلاسيكية، كورنثي، أيوني، أكانثوس، بيضة وسهم، إكليل، كارتوش، حجر القفل، نسر.
+description: Classical ornament (Greek / Roman / Renaissance / Beaux-Arts) for facades, porticoes and interiors - order-based (Vignola module) cornices, entablature enrichments (egg-and-dart, bead-and-reel, dentils, guilloche, Greek key, rinceau), acanthus, rosettes, festoons, laurel wreaths, shells, cartouches, keystones, eagle wings and doves, with depth hierarchy and placement rules. Part of the architectural-ornamentation engine. Triggers - classical ornament, Corinthian, Ionic, acanthus, egg and dart, rinceau, festoon, cartouche, keystone, eagle, زخرفة كلاسيكية، كورنثي، أيوني، أكانثوس، بيضة وسهم، إكليل، كارتوش، حجر القفل، نسر. Also: Design DNA from reference images (classical ornament / Design DNA).
 ---
 # Classical ornament (الزخرفة الكلاسيكية)
 
@@ -80,7 +80,35 @@ mouldings. 5. Crest. 6. Raking-light review; prototype approval; repetition; fab
 - Full-depth carving on every window - no hierarchy.
 - Leaves and eggs that do not land on the axes.
 
+## Design DNA: columns and classical ornament from reference images (classical-ornament)
+**When:** identifying the order and the mouldings of a classical facade or interior image and rebuilding them to
+proportion. Read the project's `analysis/<project>/design_dna.json` (shared patterns) and the style file `styles/<style_key>.json` first; open the per-image `analysis/<project>/<image>.json` for exact values.
+
+**Honesty rule (mandatory).** Every value taken from a reference image is tagged **[visible]**, **[inferred]** (give the evidence) or **[assumed]** (give the standard). Sizes read from an image carry ±15-20 % unless the user gave a real dimension, which always wins. Never present an assumption as a fact; say it to the user.
+
+**Rules (Vignola, Regola delli cinque ordini, 1562)**
+1. Identify the order by the capital: plain echinus + abacus = Tuscan or Doric (triglyphs = Doric); volutes = Ionic;
+   acanthus = Corinthian; volutes over acanthus = Composite. Shaft height ≈ 7 D Tuscan, 8 D Doric, 9 D Ionic,
+   10 D Corinthian and Composite; module M = D / 2.
+2. Estimate D from the image, then derive everything else from M - never measure mouldings in pixels.
+   Cornice by module (this repo's presets): Tuscan 4/3 M high × 4/3 M projection; Doric 1.5 × 2 M; Ionic 1.75 × 1.72 M;
+   Corinthian 2 × 2.1 M. Example f07 (D 450 → M 225): Tuscan cornice 30 cm high, 30 cm projection.
+3. Bases: Attic base 1 M high for Doric to Composite; Tuscan base simple torus + plinth.
+4. Fluted pilasters (f08, f09): 20 or 24 flutes, concave, width ≈ ¼ M, separated by fillets ≈ ⅓ of a flute.
+5. Ornament hierarchy: richest at the entrance and arch heads (keystones, cartouches, rococo onlays), plainer
+   elsewhere; repeat ornament with the rhythm of the bays.
+6. Every section is stored as a closed profile in cm and validated (no self-crossing, no spurs) before followme.
+
+**Tools**
+| Tool | Use |
+|---|---|
+| `create_column` | diameter OR height, the other by Vignola. Entablature and pediment: `build` → `colonnade` (`axis_positions` for paired columns) |
+| `create_molding` | `points_cm`, a `preset` + `module_mm`, or `from_image` + `profile_name`; `side` = inside for a room cornice, outside for a facade |
+| `save_analysis` | validates, writes JSON + report, rebuilds the project DNA and the style library |
+
 ## Sources
 - Vignola, *Regola delli cinque ordini* (1562); W. R. Ware, *The American Vignola* (1903).
 - Vitruvius, *De architectura* III.5 (dentils): https://lexundria.com/vitr/3.5/cf
 - R. Chitham, *The Classical Orders of Architecture* (2nd ed., Architectural Press, 2005).
+- Vignola, Regola delli cinque ordini d'architettura (1562).
+- Chitham, The Classical Orders of Architecture, 2nd ed. (2005).

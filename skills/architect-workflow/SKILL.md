@@ -77,6 +77,32 @@ and passages are clear, and `model-quality-control` passes before any render or 
 Interior-only jobs start at stage 5 (or 10) with the room's existing walls; facade-only jobs at stage 9.
 Skip stages the user does not need, but never skip the calculators of the stages you do.
 
+## Starting from an AutoCAD plan (DWG / DXF)
+1. Save the DWG as DXF (AutoCAD SAVEAS, or the AutoCAD MCP `drawing_export_dxf`).
+2. `import_dxf_plan` with the wall / door / window / text layer names and, when both floors are in one
+   drawing, a `floors` window + offset per floor. Check the summary (walls, openings, door swings, room
+   names) against the drawing before building; then run it again with `build: true`, `origin`, `levels`
+   and `heights`. Opening heights and sills are assumptions (plans have none): say so to the user.
+3. Keep the plan JSON it writes: `qc_check` uses its door arcs for exact swing checks.
+4. Furnish room by room from the room names it read, then `qc_check` with `plan_json`.
+
+## Designing in the style of a reference ("design a 5 x 6 m living room in the style of X")
+1. `list_styles`, then `get_style_dna` (the style, the project, or one image). Tell the user which image you follow.
+2. Ask only for what changes the design: the room size, the door and window positions, the ceiling height.
+3. Plan on paper first: list the furniture (sizes from the DNA, scaled to the room), then `check_layout` with the
+   doors, windows and focal point. Move pieces until it reports no error; keep the list, its coordinates are the ones
+   `place_furniture` uses.
+4. `calculate_lighting`, first for the target, then with the `scheme` you will really build (slots + cove).
+5. `apply_palette` from the same image and note the material names it returns.
+6. Build: floor, walls with openings, ceiling, `create_molding` (`from_image` for the ceiling or cornice section),
+   lights at the calculated positions, the feature wall (`ornament_generate`, `wall_panelling`), then
+   `place_furniture` for every item (realistic by default; skill `lifelike-furniture`). Ceiling before lamps:
+   lamps reach up to it, curtains go back to the wall, the rest stands on the floor by itself.
+7. `check_layout` with `from_model: true` and `qc_check` (also lists pieces that touch nothing), then
+   `build display_mode {"mode": "interior"}` and `capture_view`: look at the images and fix what looks wrong.
+   The user's own extensions can build parts of it: skill `sketchup-plugins`.
+8. Report every value with its reason and its tag [visible] / [inferred] / [assumed].
+
 ## Procedure (a full villa)
 1. `sketchup_status` → `setup_project` (units mm, standard tags, site location Duhok unless told).
 2. Brief: confirm storeys, bedrooms, majlis/reception, kitchen type, style, plot size. `space_program`

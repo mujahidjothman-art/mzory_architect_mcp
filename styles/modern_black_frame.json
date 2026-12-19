@@ -1,0 +1,84 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "modern_black_frame",
+ "names": [
+  "modern prairie / contemporary (black frame + stone + wood)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f04_modern_black_stone_wood"
+  }
+ ],
+ "concepts": [
+  "deep black roof plates over a mix of glass, stacked stone and vertical wood slats"
+ ],
+ "why_it_works": [
+  "big black-framed glazing reflects the sky",
+  "deep overhangs create strong horizontal shadow lines",
+  "stone piers anchor the corners; wood slats warm the centre"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "black fascia & frames",
+    "hex_material": "#1F1F1F",
+    "hex_sampled": "#24221F",
+    "share_pct": 35,
+    "material": "black aluminium fascia, black frames",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "cream ledgestone",
+    "hex_material": "#D9C9A8",
+    "hex_sampled": "#A6A6AA",
+    "share_pct": 25,
+    "material": "stacked ledgestone",
+    "finish": "natural"
+   },
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "light stucco",
+    "hex_material": "#E6E2DA",
+    "hex_sampled": "#E4E8F3",
+    "share_pct": 25,
+    "material": "acrylic render",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f04_modern_black_stone_wood",
+    "name": "cedar slats & door",
+    "hex_material": "#9C6B3C",
+    "hex_sampled": "#8A6A4A",
+    "share_pct": 15,
+    "material": "cedar / thermo-wood slats",
+    "finish": "oiled"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "drip_sill": 1,
+  "parapet_coping": 1
+ },
+ "materials": [
+  "acrylic render",
+  "black aluminium fascia, black frames",
+  "cedar / thermo-wood slats",
+  "stacked ledgestone"
+ ]
+}

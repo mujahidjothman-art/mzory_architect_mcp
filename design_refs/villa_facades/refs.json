@@ -1,0 +1,75 @@
+{
+ "project": "villa_facades",
+ "images": [
+  {
+   "id": "f01_modern_wood_cladding",
+   "file": "f01_modern_wood_cladding.jpg",
+   "description": "Modern 3-storey villa, wood-clad box, cream stone, cars",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f02_modern_curved_concrete",
+   "file": "f02_modern_curved_concrete.jpg",
+   "description": "Modern villa, curved concrete slabs with cove LED",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f03_modern_travertine_light_slits",
+   "file": "f03_modern_travertine_light_slits.jpg",
+   "description": "Modern travertine villa, vertical light slits, lit steps",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f04_modern_black_stone_wood",
+   "file": "f04_modern_black_stone_wood.jpg",
+   "description": "Modern black frame, stacked stone, wood slats, garage",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f05_classical_hip_roof_gate",
+   "file": "f05_classical_hip_roof_gate.jpg",
+   "description": "Classical villa, hip roof, balustrades, gate house (aerial)",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f06_neoclassical_tall_arch",
+   "file": "f06_neoclassical_tall_arch.jpg",
+   "description": "Neoclassical modern villa, tall arched window, black railings",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f07_classical_portico_hip_roof",
+   "file": "f07_classical_portico_hip_roof.jpg",
+   "description": "Classical symmetric villa, 2-column portico, pediment, hip roof",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f08_classical_beige_carport",
+   "file": "f08_classical_beige_carport.jpg",
+   "description": "Classical beige villa, fluted pilasters, carport",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f09_classical_corner_villa_plans",
+   "file": "f09_classical_corner_villa_plans.jpg",
+   "description": "Classical corner villa with GF/FF furnished plans",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "f10_neoclassical_hip_arch_video",
+   "file": "f10_neoclassical_hip_arch_video.jpg",
+   "description": "Neoclassical villa, hip roof, tall arched window (video frame)",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  }
+ ]
+}

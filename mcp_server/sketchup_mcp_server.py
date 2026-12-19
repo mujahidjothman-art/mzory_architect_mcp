@@ -24,10 +24,11 @@ import os
 import re
 import socket
 import sys
+import time
 import traceback
 
 SERVER_NAME = "sketchup-architect"
-SERVER_VERSION = "1.1.0"
+SERVER_VERSION = "1.3.0"
 SUPPORTED_PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"]
 
 HOST = os.environ.get("SKETCHUP_MCP_HOST", "127.0.0.1")
@@ -310,11 +311,43 @@ TOOLS = [
           "in_modules": {"type": "boolean"}, "module_mm": {"type": "number"}, "scale": {"type": "number"},
           "name": {"type": "string"}, "dxf": {"type": "boolean"}, "out_dir": {"type": "string"},
           "sweep": {"type": "object", "description": "sweep_moulding params (shape, path, opening, origin, z, ...)"}}),
+    tool("qc_check", "Quality control after placing furniture (run it before showing the user any interior): "
+         "every furniture piece is checked against door swing areas and the 600 mm approach zone in front of each "
+         "door, and against the other furniture on its level. Door swings come from the model (both sides, "
+         "conservative) or, exact, from the plan JSON written by import_dxf_plan. Returns issues with Arabic messages.",
+         {"plan_json": {"type": "string", "description": "door swings from import_dxf_plan (exact swing side)"},
+          "approach_mm": {"type": "number", "description": "clear zone in front of doors, default 600 (Neufert); "
+                          "1220-1525 for wheelchair users (ADA 404.2.4)"},
+          "furniture_tags": {"type": "array", "items": {"type": "string"}},
+          "overlaps": {"type": "boolean", "description": "also check furniture against furniture (default true)"}},
+         read_only=True),
+    tool("import_dxf_plan", "Read an AutoCAD plan saved as DXF: walls drawn as double lines become wall runs with "
+         "thickness, gaps become doors / windows / openings (door arcs and window symbols decide), door arcs give "
+         "the swing side, room names are read from text. Writes a plan JSON (mm) used by qc_check and, with "
+         "build=true, builds every wall with its openings. Opening heights are assumptions (plans have none).",
+         {"path": {"type": "string", "description": "DXF file (save DWG as DXF in AutoCAD first)"},
+          "floors": {"type": "array", "description": "[{name, window:[x0,y0,x1,y1] drawing units, offset:[dx,dy]}] "
+                     "when several floors are drawn in one file; default one floor"},
+          "layers": {"type": "object", "description": "{ext, int, door, window, text} layer names; "
+                     "default A-WALL-EXT, A-WALL-INT, A-DOOR, A-WIND, A-TEXT"},
+          "unit_mm": {"type": "number", "description": "mm per drawing unit (default from $INSUNITS)"},
+          "origin": PT, "levels": {"type": "object", "description": "{floor: base z mm}"},
+          "heights": {"type": "object", "description": "{floor: wall height mm}"},
+          "wall_height": {"type": "number"}, "rules": {"type": "object", "description": "override OPENING_RULES"},
+          "build": {"type": "boolean"}, "out_json": {"type": "string"}},
+         ["path"]),
     tool("run_ruby", "Run a short Ruby snippet in SketchUp (one undo step). Helpers: model, ents, mm(v), "
          "pt(x,y,z) in mm, mat(key), tag(key), build(name, params). File/system/network calls are blocked. "
-         "Prefer builders; use this only for what no builder covers.",
+         "Prefer builders; use this only for what no builder covers. Ids returned by the tools are "
+         "PERSISTENT ids: use model.find_entity_by_persistent_id(id), not find_entity_by_id.",
          {"code": {"type": "string"}}, ["code"]),
 ]
+
+sys.path.insert(0, HERE)
+import plugin_tools  # noqa: E402 - standard-library only
+from design_dna import tool_defs as dna_tools  # noqa: E402 - standard-library only
+
+TOOLS[-1:-1] = [dict(tool(t["name"], t["description"], read_only=t["read_only"]), inputSchema=t["schema"]) for t in plugin_tools.TOOLS + dna_tools.TOOLS]
 
 TOOL_TO_COMMAND = {
     "sketchup_status": "ping", "model_info": "model_info", "set_units": "set_units",
@@ -335,6 +368,18 @@ def text_content(obj) -> list[dict]:
     if isinstance(obj, str):
         return [{"type": "text", "text": obj}]
     return [{"type": "text", "text": json.dumps(obj, ensure_ascii=False, indent=1)}]
+
+
+def wait_for_file(path: str, seconds: float = 20.0) -> dict:
+    """SketchUp writes the .skp in the background: wait until it is there and has stopped growing."""
+    last, end = -1, time.monotonic() + seconds
+    while time.monotonic() < end:
+        size = os.path.getsize(path) if os.path.isfile(path) else 0
+        if size > 0 and size == last:
+            return {"size_mb": round(size / 1e6, 2)}
+        last = size
+        time.sleep(0.3)
+    return {"warning": "SketchUp accepted the save but the file is still being written: check %s before using it." % path}
 
 
 def make_texture_tool(args: dict) -> dict:
@@ -376,6 +421,29 @@ def call_tool(name: str, args: dict) -> dict:
                 return {"content": text_content(mcp_tools.profile(args, call_sketchup)), "isError": False}
             res, images = mcp_tools.generate(args, call_sketchup)
             return {"content": images + text_content(res), "isError": False}
+        if name in dna_tools.NAMES:
+            try:
+                from design_dna import tools as dna  # needs pydantic
+            except ImportError as e:
+                if (e.name or "").split(".")[0] not in ("pydantic", "pydantic_core"):
+                    raise
+                return {"content": text_content("أدوات Design DNA تحتاج مكتبة pydantic: نفّذ  %s -m pip install pydantic  ثم أعد "
+                                                "تشغيل Claude." % os.path.basename(sys.executable)), "isError": True}
+            result, failed = dna.handle(name, args, call_sketchup)
+            return {"content": text_content(result), "isError": failed}
+        if name in plugin_tools.NAMES:
+            return {"content": text_content(plugin_tools.handle(name, args, call_sketchup)), "isError": False}
+        if name == "qc_check":
+            sys.path.insert(0, HERE)
+            import qc  # standard-library only
+            return {"content": text_content(qc.run(args, call_sketchup)), "isError": False}
+        if name == "import_dxf_plan":
+            sys.path.insert(0, HERE)
+            import dxf_plan  # needs the optional package ezdxf
+            try:
+                return {"content": text_content(dxf_plan.import_plan(args, call_sketchup)), "isError": False}
+            except dxf_plan.PlanError as e:
+                return {"content": text_content(str(e)), "isError": True}
         if name not in TOOL_TO_COMMAND:
             return {"content": text_content("Unknown tool: %s" % name), "isError": True}
         command = TOOL_TO_COMMAND[name]
@@ -386,6 +454,8 @@ def call_tool(name: str, args: dict) -> dict:
         else:
             params = args
         result = call_sketchup(command, params)
+        if name == "save_model" and isinstance(result, dict) and result.get("saved"):
+            result.update(wait_for_file(result["saved"]))
         if name == "capture_view" and isinstance(result, dict) and result.get("png_base64"):
             b64 = result.pop("png_base64")
             return {"content": [{"type": "image", "data": b64, "mimeType": "image/png"}] + text_content(result),

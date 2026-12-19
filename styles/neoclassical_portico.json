@@ -1,0 +1,85 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "neoclassical_portico",
+ "names": [
+  "French / American neoclassical (Palladian centre)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f07_classical_portico_hip_roof"
+  }
+ ],
+ "concepts": [
+  "strict symmetry: a two-storey columned portico with a pediment and cartouche on the axis, arched windows below, French windows with Juliet balconies above"
+ ],
+ "why_it_works": [
+  "hierarchy: arched GF (heavier) vs. rectangular FF (lighter)",
+  "perfect bilateral symmetry and a clear central axis",
+  "quoins/pilaster strips frame the corners; slate hip roof caps the block"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "white stone / render",
+    "hex_material": "#F1EFEA",
+    "hex_sampled": "#B2B6B8",
+    "share_pct": 65,
+    "material": "smooth limestone-look render, GRC",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "slate roof",
+    "hex_material": "#2F3440",
+    "hex_sampled": "#2B3D19",
+    "share_pct": 15,
+    "material": "natural slate",
+    "finish": "matt"
+   },
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "black steel windows & railings",
+    "hex_material": "#1E1E1E",
+    "hex_sampled": "#1C2710",
+    "share_pct": 10,
+    "material": "black steel/aluminium",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f07_classical_portico_hip_roof",
+    "name": "warm interior light & brass lanterns",
+    "hex_material": null,
+    "hex_sampled": "#828886",
+    "share_pct": 10,
+    "material": "2700 K",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "tuscan_cornice": 1,
+  "attic_base": 1,
+  "neoclassical_stepped_cornice": 1
+ },
+ "materials": [
+  "2700 K",
+  "black steel/aluminium",
+  "natural slate",
+  "smooth limestone-look render, GRC"
+ ]
+}

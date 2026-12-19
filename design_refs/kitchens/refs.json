@@ -1,0 +1,75 @@
+{
+ "project": "kitchens",
+ "images": [
+  {
+   "id": "k01_u_beige_glass_cabinets",
+   "file": "k01_u_beige_glass_cabinets.jpg",
+   "description": "U kitchen, beige matt, fluted glass lit cabinets",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k02_sage_island_curved_shelves",
+   "file": "k02_sage_island_curved_shelves.jpg",
+   "description": "Sage green kitchen, fluted island with curved niches",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k03_black_marble_island",
+   "file": "k03_black_marble_island.jpg",
+   "description": "Taupe kitchen, Nero marble, fluted island",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k04_open_island_dropped_ceiling",
+   "file": "k04_open_island_dropped_ceiling.jpg",
+   "description": "Grey kitchen, island, dropped ceiling with cove",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k05_small_u_olive_walnut",
+   "file": "k05_small_u_olive_walnut.jpg",
+   "description": "Small U kitchen, olive fronts, walnut tall units",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k06_arched_open_plan",
+   "file": "k06_arched_open_plan.jpg",
+   "description": "Open-plan kitchen behind lit arches, curved peninsula",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k07_arched_island_green_stools",
+   "file": "k07_arched_island_green_stools.jpg",
+   "description": "Kitchen inside a lit arch, curved island, green stools",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k08_taupe_island_brass_pendants",
+   "file": "k08_taupe_island_brass_pendants.jpg",
+   "description": "Taupe handleless kitchen, waterfall island, brass pendants",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k09_beige_gloss_l_island",
+   "file": "k09_beige_gloss_l_island.jpg",
+   "description": "Beige gloss L kitchen with island and plinth LED",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  },
+  {
+   "id": "k10_grey_oak_island",
+   "file": "k10_grey_oak_island.jpg",
+   "description": "Grey and oak kitchen, island with 3 stools",
+   "source": "Pinterest / social media (user supplied)",
+   "status": "analysed (phase 2)"
+  }
+ ]
+}

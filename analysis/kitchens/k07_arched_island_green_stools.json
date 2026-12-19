@@ -1,0 +1,617 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "kitchens",
+  "id": "k07_arched_island_green_stools",
+  "file": "design_refs/kitchens/k07_arched_island_green_stools.jpg",
+  "size_px": [
+   1000,
+   1500
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "kitchen (L + island) inside an arch"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "worktop height as reference",
+  "reference": {
+   "value": {
+    "element": "worktop height",
+    "assumed_mm": 900
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "front edge of the counter above the plinth"
+  },
+  "warning": "one-point perspective; depths ±20 %"
+ },
+ "room": {
+  "length_mm": {
+   "value": 5000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "arched portal ≈4 m"
+  },
+  "width_mm": {
+   "value": 4000,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "evidence": "arched portal ≈4 m"
+  },
+  "ceiling_height_mm": {
+   "value": 3000,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "wall units run to the ceiling"
+  }
+ },
+ "style": {
+  "name": {
+   "value": "soft modern / Mediterranean warm",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "lit arch, limestone curves, green velvet"
+  },
+  "style_key": "soft_modern_arches",
+  "concept": {
+   "value": "a lit plaster arch frames a greige handleless kitchen; a curved limestone island with walnut fluting and green velvet stools",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "why_it_works": [
+   {
+    "value": "arch + curved island = one soft language",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "visible"
+   },
+   {
+    "value": "green velvet stools are the accent (10 %)",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   },
+   {
+    "value": "geometric floor inlay marks the kitchen zone",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "warm limestone/plaster",
+   "hex_sampled": "#BF956A",
+   "hex_material": "#E6D5BE",
+   "share_pct": 55,
+   "material": "limestone-look plaster, limestone",
+   "finish": "matt / honed",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "walls, island"
+  },
+  {
+   "role": "secondary",
+   "name": "greige fronts",
+   "hex_sampled": "#A7815B",
+   "hex_material": "#B7AA98",
+   "share_pct": 20,
+   "material": "matt lacquer",
+   "finish": "matt",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "fronts"
+  },
+  {
+   "role": "secondary",
+   "name": "walnut fluting",
+   "hex_sampled": "#7A542E",
+   "hex_material": "#7A5636",
+   "share_pct": 15,
+   "material": "walnut",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "island back"
+  },
+  {
+   "role": "accent",
+   "name": "olive velvet + brass",
+   "hex_sampled": "#482C0F",
+   "hex_material": "#6B7048",
+   "share_pct": 10,
+   "material": "velvet, brushed brass frames",
+   "finish": "satin",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "stools"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   1000,
+   1500
+  ],
+  "colours": [
+   {
+    "hex": "#BF956A",
+    "share_pct": 15.6,
+    "luminance": 155
+   },
+   {
+    "hex": "#A17143",
+    "share_pct": 13.6,
+    "luminance": 120
+   },
+   {
+    "hex": "#A7815B",
+    "share_pct": 13.0,
+    "luminance": 134
+   },
+   {
+    "hex": "#B78758",
+    "share_pct": 12.6,
+    "luminance": 142
+   },
+   {
+    "hex": "#7A542E",
+    "share_pct": 12.4,
+    "luminance": 89
+   },
+   {
+    "hex": "#8E673F",
+    "share_pct": 12.4,
+    "luminance": 108
+   },
+   {
+    "hex": "#482C0F",
+    "share_pct": 10.8,
+    "luminance": 48
+   },
+   {
+    "hex": "#DAB890",
+    "share_pct": 9.6,
+    "luminance": 188
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "floor",
+    "material": "triangle-pattern porcelain inlay in a beige stone floor"
+   },
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "pattern"
+  }
+ ],
+ "furniture": [
+  {
+   "id": "stools",
+   "type": "counter stools",
+   "count": 2,
+   "style": "round-back velvet stools on brass frames",
+   "dims_mm": {
+    "value": {
+     "seat_h": 650,
+     "w": 450,
+     "d": 480
+    },
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: counter 900 mm -> seat 600-650 mm; 610 mm (24 in) width per seat"
+   },
+   "details": {
+    "value": "round-back velvet stools on brass frames",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible in the image"
+   },
+   "materials": {
+    "value": "olive velvet, brushed brass",
+    "tag": "inferred",
+    "confidence": 0.55,
+    "evidence": "colour and texture in the image"
+   }
+  }
+ ],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "kitchen cabinets",
+    "carcass": {
+     "value": "18 mm moisture-resistant MDF/chipboard (V313), 8 mm back in a groove, 100-150 mm plinth on adjustable legs",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 14749 practice"
+    },
+    "fronts": {
+     "value": "lacquer, gola handleless; walnut fluting",
+     "tag": "inferred",
+     "confidence": 0.55,
+     "evidence": "front finish in the image"
+    },
+    "hardware": {
+     "value": "concealed soft-close hinges, full-extension drawer runners (e.g. Blum/Hettich), 2-3 mm front gaps",
+     "tag": "assumed",
+     "confidence": 0.5,
+     "source": "standard"
+    },
+    "worktop": {
+     "value": "limestone 30 mm with radiused end",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "edge thickness and veining in the image"
+    },
+    "sequence": [
+     "survey",
+     "shop drawings",
+     "carcasses",
+     "install & level",
+     "worktop template",
+     "worktop",
+     "fronts & adjust",
+     "appliances",
+     "LED"
+    ]
+   },
+   {
+    "piece": "gypsum ceiling",
+    "frame": {
+     "value": "12.5 mm gypsum board on galvanised C/U channels at 400-600 mm, hangers at ≤1200 mm; arch on curved studs with LED channel",
+     "tag": "assumed",
+     "confidence": 0.55,
+     "source": "EN 13964 / manufacturer systems (Knauf, Gyproc)"
+    },
+    "sequence": [
+     "levels & setting out",
+     "hangers",
+     "main/cross channels",
+     "board",
+     "LED profiles",
+     "joint tape",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": {
+  "layers": {
+   "general": [
+    {
+     "value": "downlights + linear cove",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "task": [
+    {
+     "value": "under-cabinet LED",
+     "tag": "visible",
+     "confidence": 0.85,
+     "evidence": "visible"
+    }
+   ],
+   "accent": [
+    {
+     "value": "arch edge LED, niche LED, island plinth LED",
+     "tag": "visible",
+     "confidence": 0.9,
+     "evidence": "visible"
+    }
+   ],
+   "decorative": []
+  },
+  "cct_k": {
+   "value": "2700",
+   "tag": "inferred",
+   "confidence": 0.7,
+   "evidence": "warm"
+  },
+  "lumen_method": {
+   "calculator": "lighting_lumen_method",
+   "inputs": {
+    "L_mm": 5000,
+    "W_mm": 4000,
+    "H_mm": 3000,
+    "room_type": "kitchen",
+    "work_plane_mm": 900,
+    "reflectance": "medium",
+    "MF": 0.8,
+    "luminaire_lm": 900
+   },
+   "target_lux": 300.0,
+   "room_index_K": 1.058,
+   "UF": 0.468,
+   "required_lm": 16026,
+   "fixtures": 18,
+   "grid": "3 x 6",
+   "spacing_mm": [
+    833,
+    1333
+   ],
+   "achieved_lux": 303.2,
+   "power_density_w_m2": 8.1,
+   "source": "lighting_targets / CIBSE-SLL Code for Lighting 2022; EN 12464-1:2021 covers workplaces, residential values are design recommendations",
+   "tag": "assumed",
+   "confidence": 0.6
+  }
+ },
+ "ceiling": {
+  "levels": [
+   {
+    "value": {
+     "name": "perimeter dropped ceiling / raft",
+     "drop_mm": 150,
+     "finish": "gypsum board, matt white"
+    },
+    "tag": "inferred",
+    "confidence": 0.5,
+    "evidence": "lit arch portal with cove line following the arch"
+   }
+  ],
+  "details": [
+   {
+    "value": "lit arch portal with cove line following the arch",
+    "tag": "visible",
+    "confidence": 0.75,
+    "evidence": "visible glow"
+   }
+  ],
+  "cornices": {
+   "value": "none (shadow gaps / coves)",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "clean edges"
+  }
+ },
+ "kitchen": {
+  "layout": {
+   "value": "L along back and right wall + curved island",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible"
+  },
+  "work_triangle": {
+   "calculator": "kitchen_work_triangle",
+   "inputs": {
+    "sink": [
+     3800,
+     3000
+    ],
+    "cooktop": [
+     2000,
+     3600
+    ],
+    "fridge": [
+     500,
+     3400
+    ],
+    "island_blocks_leg": false,
+    "aisle_width": 1100
+   },
+   "result": {
+    "legs_mm": {
+     "sink_cooktop": 1897,
+     "cooktop_fridge": 1513,
+     "fridge_sink": 3324
+    },
+    "legs_ft": {
+     "sink_cooktop": 6.22,
+     "cooktop_fridge": 4.96,
+     "fridge_sink": 10.91
+    },
+    "total_mm": 6735,
+    "total_ft": 22.1,
+    "ok": false
+   },
+   "checks": [
+    {
+     "rule": "Triangle leg sink_cooktop",
+     "value": 1897,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg cooktop_fridge",
+     "value": 1513,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Triangle leg fridge_sink",
+     "value": 3324,
+     "limit": "1219-2743 mm (4-9 ft)",
+     "ok": false
+    },
+    {
+     "rule": "Triangle total",
+     "value": 6735,
+     "limit": "<= 7925 mm (26 ft)",
+     "ok": true
+    },
+    {
+     "rule": "Work aisle (one cook)",
+     "value": 1100,
+     "limit": ">= 1067 mm",
+     "ok": true
+    },
+    {
+     "rule": "Island/peninsula intersects a leg",
+     "value": "no",
+     "limit": "no leg cut by more than 12 in (305 mm)",
+     "ok": true
+    }
+   ],
+   "tag": "inferred",
+   "confidence": 0.4,
+   "note": "positions estimated from the image (plan not visible); NKBA Kitchen Planning Guidelines 2012+"
+  },
+  "dimensions": {
+   "worktop_height_mm": {
+    "value": 900,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "NKBA: 36 in (914 mm) standard; EN 1116: 850-950"
+   },
+   "base_depth_mm": {
+    "value": 600,
+    "tag": "assumed",
+    "confidence": 0.65,
+    "source": "EN 1116 / common practice"
+   },
+   "wall_unit_depth_mm": {
+    "value": 350,
+    "tag": "assumed",
+    "confidence": 0.6,
+    "source": "common practice"
+   },
+   "wall_unit_bottom_mm": {
+    "value": 1450,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "NKBA: 15-18 in (380-460 mm) above the worktop"
+   },
+   "plinth_mm": {
+    "value": 100,
+    "tag": "assumed",
+    "confidence": 0.5,
+    "source": "100-150 mm"
+   },
+   "island_mm": {
+    "value": {
+     "l": 2600,
+     "w": 1000,
+     "h": 900,
+     "end_radius": 500
+    },
+    "tag": "inferred",
+    "confidence": 0.45,
+    "evidence": "relative"
+   }
+  },
+  "materials": [
+   {
+    "value": "greige handleless, fluted base panel, beige stone worktop",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ],
+  "appliances": [
+   {
+    "value": "gas hob, black hood, sink under the window",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ],
+  "storage": [
+   {
+    "value": "tall handleless uppers to the ceiling, lit arched niche shelves",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "facade": null,
+ "columns_ornament": null,
+ "profiles": [
+  {
+   "name": "gypsum cove (perimeter raft edge)",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.45,
+   "origin": "slab soffit at the raft edge; x toward the wall, y up",
+   "points": [
+    [
+     0,
+     -15
+    ],
+    [
+     40,
+     -15
+    ],
+    [
+     40,
+     0
+    ],
+    [
+     38,
+     0
+    ],
+    [
+     38,
+     -8
+    ],
+    [
+     1.2,
+     -8
+    ],
+    [
+     1.2,
+     -4
+    ],
+    [
+     0,
+     -4
+    ]
+   ],
+   "path": "raft perimeter",
+   "evidence": "typical raft with cove; drop 15 cm, lip 4 cm"
+  }
+ ],
+ "exterior": null,
+ "gaps": [
+  {
+   "value": "real room size and where the door is",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view"
+  },
+  {
+   "value": "the 4th wall (behind the camera) and the fridge position when not visible",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "out of frame"
+  },
+  {
+   "value": "appliance models and sizes",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render"
+  },
+  {
+   "value": "worktop and front materials (real product)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  },
+  {
+   "value": "services: sink drain, gas/electric hob, extraction route",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  }
+ ],
+ "to_raise_accuracy": [
+  "kitchen plan with dimensions, door and window",
+  "ceiling height and beams",
+  "chosen appliances (fridge, oven, hob, hood)",
+  "front / worktop samples"
+ ]
+}

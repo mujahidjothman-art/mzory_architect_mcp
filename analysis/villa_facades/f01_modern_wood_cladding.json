@@ -1,0 +1,456 @@
+{
+ "schema": "mzory.design_analysis/0.1-draft",
+ "image": {
+  "project": "villa_facades",
+  "id": "f01_modern_wood_cladding",
+  "file": "design_refs/villa_facades/f01_modern_wood_cladding.jpg",
+  "size_px": [
+   736,
+   946
+  ],
+  "source": "Pinterest / social media (user supplied); render",
+  "space_type": "villa facade (3 storeys, corner plot)"
+ },
+ "tags_legend": {
+  "visible": "[مرئي]",
+  "inferred": "[مستنتج]",
+  "assumed": "[افتراض]"
+ },
+ "scale": {
+  "method": "car and entrance door as references",
+  "reference": {
+   "value": {
+    "element": "sedan car height",
+    "assumed_mm": 1450
+   },
+   "tag": "inferred",
+   "confidence": 0.55,
+   "evidence": "car on the drive in front of the entrance"
+  },
+  "warning": "perspective from a low corner viewpoint: heights more reliable than depths"
+ },
+ "room": null,
+ "style": {
+  "name": {
+   "value": "contemporary luxury villa (stone + wood + black)",
+   "tag": "inferred",
+   "confidence": 0.85,
+   "evidence": "flat roofs, large glazing, warm wood frame, white stone panels"
+  },
+  "style_key": "modern_stone_wood",
+  "concept": {
+   "value": "two interlocking volumes: a wood-framed glass box on a white stone body, a carved roof terrace and a lit planter ledge",
+   "tag": "inferred",
+   "confidence": 0.75,
+   "evidence": "volumes read separately"
+  },
+  "why_it_works": [
+   {
+    "value": "material contrast: warm wood frame vs. cool white stone vs. black glazing bars",
+    "tag": "visible",
+    "confidence": 0.9,
+    "evidence": "three distinct materials"
+   },
+   {
+    "value": "vertical rhythm of tall windows and the wood fin strip balances the horizontal cornice and canopy",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "verticals/horizontals"
+   },
+   {
+    "value": "depth: the roof terrace cut-out and the canopy throw deep shadows",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "dark soffits"
+   },
+   {
+    "value": "evening warm light from soffit downlights makes the wood glow",
+    "tag": "visible",
+    "confidence": 0.85,
+    "evidence": "warm glow"
+   }
+  ]
+ },
+ "palette": [
+  {
+   "role": "primary",
+   "name": "white limestone panels",
+   "hex_sampled": "#E2D8D7",
+   "hex_material": "#ECE6DE",
+   "share_pct": 55,
+   "material": "limestone / porcelain facade panels in a grid",
+   "finish": "honed / matt",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "large grid panels"
+  },
+  {
+   "role": "secondary",
+   "name": "warm wood cladding",
+   "hex_sampled": "#877975",
+   "hex_material": "#9A6B4A",
+   "share_pct": 25,
+   "material": "composite wood (WPC) or thermo-wood boards",
+   "finish": "satin",
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "boards on fascia and frames"
+  },
+  {
+   "role": "secondary",
+   "name": "black aluminium / glass",
+   "hex_sampled": "#130E0A",
+   "hex_material": "#1E1E1E",
+   "share_pct": 15,
+   "material": "powder-coated aluminium, tinted double glazing",
+   "finish": "matt / gloss glass",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "frames and spandrels"
+  },
+  {
+   "role": "accent",
+   "name": "greenery & warm light",
+   "hex_sampled": "#3C2F26",
+   "hex_material": null,
+   "share_pct": 5,
+   "material": "planters, topiary, 2700 K LED",
+   "finish": null,
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "planters on the canopy"
+  }
+ ],
+ "palette_sampled": {
+  "size_px": [
+   736,
+   946
+  ],
+  "colours": [
+   {
+    "hex": "#C6BFC1",
+    "share_pct": 17.5,
+    "luminance": 193
+   },
+   {
+    "hex": "#877975",
+    "share_pct": 16.3,
+    "luminance": 124
+   },
+   {
+    "hex": "#3C2F26",
+    "share_pct": 13.2,
+    "luminance": 49
+   },
+   {
+    "hex": "#130E0A",
+    "share_pct": 12.4,
+    "luminance": 15
+   },
+   {
+    "hex": "#E2D8D7",
+    "share_pct": 11.8,
+    "luminance": 218
+   },
+   {
+    "hex": "#8F929E",
+    "share_pct": 10.8,
+    "luminance": 146
+   },
+   {
+    "hex": "#B6A9A6",
+    "share_pct": 9.3,
+    "luminance": 172
+   },
+   {
+    "hex": "#625D5C",
+    "share_pct": 8.7,
+    "luminance": 94
+   }
+  ]
+ },
+ "palette_note": "hex_sampled = average of real pixels (includes the render light); hex_material = probable material colour in daylight [مستنتج].",
+ "materials": [
+  {
+   "value": {
+    "surface": "main walls",
+    "material": "limestone-look panels ≈600×1200 on anchors"
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "panel joint grid"
+  },
+  {
+   "value": {
+    "surface": "frames / fascia",
+    "material": "wood-look composite boards, horizontal on fascias"
+   },
+   "tag": "inferred",
+   "confidence": 0.6,
+   "evidence": "grain"
+  },
+  {
+   "value": {
+    "surface": "glazing",
+    "material": "black aluminium curtain wall with opaque spandrels at slab level"
+   },
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "black bands"
+  }
+ ],
+ "furniture": [],
+ "construction": {
+  "note": "fabrication is not visible in a render: [مستنتج]/[افتراض]",
+  "items": [
+   {
+    "piece": "building shell",
+    "frame": {
+     "value": "RC frame (columns/beams/slabs) with 200 mm concrete block infill",
+     "tag": "assumed",
+     "confidence": 0.6,
+     "source": "usual practice in Iraq/Gulf"
+    },
+    "cladding": {
+     "value": "stone panels on stainless anchors over insulation; wood composite on aluminium subframe",
+     "tag": "inferred",
+     "confidence": 0.5,
+     "evidence": "joints/texture in the image"
+    },
+    "sequence": [
+     "structure",
+     "block walls",
+     "insulation & render or anchors",
+     "cladding / GRC mouldings",
+     "joints & sealant",
+     "paint"
+    ]
+   }
+  ]
+ },
+ "layout": null,
+ "lighting": null,
+ "ceiling": null,
+ "kitchen": null,
+ "facade": {
+  "composition": {
+   "value": "asymmetric: wood-framed glass volume (left) + stone volume with roof terrace (right); corner entrance under a canopy",
+   "tag": "visible",
+   "confidence": 0.85,
+   "evidence": "visible"
+  },
+  "axes_symmetry": {
+   "value": "no overall symmetry; each volume is symmetric in itself",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "visible"
+  },
+  "storeys": {
+   "value": 3,
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "three window levels"
+  },
+  "storey_height_mm": {
+   "value": 3600,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "≈2.5 car heights per storey"
+  },
+  "proportions": {
+   "value": "glass:solid ≈ 45:55; tall windows ≈ 1:2.5",
+   "tag": "inferred",
+   "confidence": 0.5,
+   "evidence": "measured on the image"
+  },
+  "openings": {
+   "value": "full-height black-framed windows, frameless entrance glazing",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "massing": {
+   "value": "projecting box with deep frame + recessed terrace above the right volume",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  }
+ },
+ "columns_ornament": {
+  "classical_order": null,
+  "ornament": [
+   {
+    "value": "modern: framed boxes, wood fin strip, recessed terrace",
+    "tag": "visible",
+    "confidence": 0.8,
+    "evidence": "visible"
+   }
+  ]
+ },
+ "profiles": [
+  {
+   "name": "parapet coping",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "parapet_coping",
+   "module_mm": null,
+   "height_cm": 14.4,
+   "projection_cm": 7.2,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.8,
+     2.4
+    ],
+    [
+     5.88,
+     2.4
+    ],
+    [
+     5.88,
+     2.76
+    ],
+    [
+     6.48,
+     2.76
+    ],
+    [
+     6.48,
+     2.4
+    ],
+    [
+     7.2,
+     2.4
+    ],
+    [
+     7.2,
+     9.6
+    ],
+    [
+     0.0,
+     14.4
+    ]
+   ],
+   "path": "roof parapets",
+   "evidence": "thin flat parapet line"
+  },
+  {
+   "name": "canopy / slab edge shadow band",
+   "units": "cm",
+   "closed": true,
+   "tag": "inferred",
+   "confidence": 0.5,
+   "origin": "wall face at the bottom of the moulding; x = projection, y = height",
+   "preset": "modern_shadow_band",
+   "module_mm": null,
+   "height_cm": 20.0,
+   "projection_cm": 6.0,
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     8.0
+    ],
+    [
+     2.0,
+     8.0
+    ],
+    [
+     2.0,
+     11.0
+    ],
+    [
+     6.0,
+     11.0
+    ],
+    [
+     6.0,
+     20.0
+    ],
+    [
+     0.0,
+     20.0
+    ]
+   ],
+   "path": "canopy edge",
+   "evidence": "flat lit edge"
+  }
+ ],
+ "exterior": {
+  "entrance": {
+   "value": "corner entrance under a cantilevered canopy with lanterns",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "fence_gate": {
+   "value": "open front with low bollards, no fence",
+   "tag": "visible",
+   "confidence": 0.7,
+   "evidence": "bollards"
+  },
+  "landscape": {
+   "value": "topiary spirals, low hedges, planters on the canopy",
+   "tag": "visible",
+   "confidence": 0.8,
+   "evidence": "visible"
+  },
+  "lighting": {
+   "value": "canopy downlights, uplights at planters, bollards, wall lanterns 2700 K",
+   "tag": "visible",
+   "confidence": 0.75,
+   "evidence": "visible fittings/glow"
+  }
+ },
+ "gaps": [
+  {
+   "value": "real plot, setbacks and building dimensions",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "one view only"
+  },
+  {
+   "value": "the plans behind the facade (room behind each opening)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "side and rear elevations",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "not shown"
+  },
+  {
+   "value": "structural grid and slab depths",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "hidden"
+  },
+  {
+   "value": "exact material products (stone type, panel sizes, paint codes)",
+   "tag": "visible",
+   "confidence": 1.0,
+   "evidence": "render textures"
+  }
+ ],
+ "to_raise_accuracy": [
+  "plot plan with setbacks and the street side",
+  "floor plans (DWG) or at least storey heights",
+  "the material schedule or photos of the samples",
+  "the other elevations"
+ ]
+}

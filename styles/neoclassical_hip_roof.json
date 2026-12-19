@@ -1,0 +1,84 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "neoclassical_hip_roof",
+ "names": [
+  "neoclassical villa with hipped tile roofs (Gulf / Asian neoclassical)"
+ ],
+ "images": [
+  {
+   "project": "villa_facades",
+   "id": "f05_classical_hip_roof_gate"
+  }
+ ],
+ "concepts": [
+  "white symmetric body with a projecting arched portico, grey tiled hips repeated on the gatehouse; enclosed by a white wall with pierced panels"
+ ],
+ "why_it_works": [
+  "balustrades and pilasters add classical rhythm",
+  "repetition of hip roofs on house, portico and gatehouse unifies the composition",
+  "white walls vs. dark roofs give a crisp silhouette"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "white render",
+    "hex_material": "#F2EFEA",
+    "hex_sampled": "#CDCAC4",
+    "share_pct": 60,
+    "material": "smooth render / GRC",
+    "finish": "matt"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "slate grey roof tiles",
+    "hex_material": "#4A4F55",
+    "hex_sampled": "#4F554E",
+    "share_pct": 20,
+    "material": "concrete/clay tiles",
+    "finish": "matt"
+   },
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "black wrought iron",
+    "hex_material": "#2A2A2A",
+    "hex_sampled": "#333630",
+    "share_pct": 5,
+    "material": "wrought iron gates/windows",
+    "finish": "satin"
+   }
+  ],
+  "accent": [
+   {
+    "image": "f05_classical_hip_roof_gate",
+    "name": "green topiary",
+    "hex_material": null,
+    "hex_sampled": "#60685F",
+    "share_pct": 15,
+    "material": "cloud-pruned trees, hedges",
+    "finish": null
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 0,
+  "layers_used": {},
+  "cct_k": {},
+  "target_lux": {},
+  "power_density_w_m2": null,
+  "downlight_equivalent_per_m2": null
+ },
+ "furniture_types": [],
+ "profiles": {
+  "neoclassical_stepped_cornice": 1,
+  "modern_shadow_band": 1
+ },
+ "materials": [
+  "cloud-pruned trees, hedges",
+  "concrete/clay tiles",
+  "smooth render / GRC",
+  "wrought iron gates/windows"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "schema": "mzory.style/0.1-draft",
+ "style_key": "classic_modern_brass",
+ "names": [
+  "classic-modern (Art Deco touches): beige & sage with brass"
+ ],
+ "images": [
+  {
+   "project": "living_rooms",
+   "id": "l02_sage_beige_gold_sofas"
+  }
+ ],
+ "concepts": [
+  "channel-tufted beige sofas with sage scroll arms and brass inlay strips on cream marble; painting with gold frame as focal"
+ ],
+ "why_it_works": [
+  "polished cream marble reflects warm light",
+  "sage repeats in the painting, cushions and chairs",
+  "two-tone upholstery with brass lines gives Deco luxury"
+ ],
+ "palette_by_role": {
+  "primary": [
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "beige velvet / cream marble",
+    "hex_material": "#DCCFBF",
+    "hex_sampled": "#D1BEAB",
+    "share_pct": 60,
+    "material": "velvet, polished marble",
+    "finish": "velvet / polished"
+   }
+  ],
+  "secondary": [
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "sage green velvet",
+    "hex_material": "#8F9A7F",
+    "hex_sampled": "#736852",
+    "share_pct": 25,
+    "material": "velvet",
+    "finish": "velvet"
+   },
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "taupe drapery & fluted panels",
+    "hex_material": "#A89884",
+    "hex_sampled": "#A69179",
+    "share_pct": 10,
+    "material": "linen, fluted MDF",
+    "finish": "matt"
+   }
+  ],
+  "accent": [
+   {
+    "image": "l02_sage_beige_gold_sofas",
+    "name": "polished brass",
+    "hex_material": "#B08D57",
+    "hex_sampled": "#C7B199",
+    "share_pct": 5,
+    "material": "brass inlays and feet",
+    "finish": "polished"
+   }
+  ]
+ },
+ "lighting": {
+  "images_with_lighting": 1,
+  "layers_used": {
+   "general": 1,
+   "accent": 1
+  },
+  "cct_k": {
+   "3000": 1
+  },
+  "target_lux": {
+   "150.0": 1
+  },
+  "power_density_w_m2": {
+   "min": 4.2,
+   "median": 4.2,
+   "max": 4.2,
+   "n": 1
+  },
+  "downlight_equivalent_per_m2": {
+   "min": 0.47,
+   "median": 0.47,
+   "max": 0.47,
+   "n": 1
+  }
+ },
+ "furniture_types": [
+  "3-seat sofa",
+  "loveseat",
+  "scroll-arm armchair"
+ ],
+ "profiles": {
+  "gypsum cove (raft edge)": 1,
+  "reed / flute (one module)": 1
+ },
+ "materials": [
+  "brass inlays and feet",
+  "linen, fluted MDF",
+  "velvet",
+  "velvet, polished marble"
+ ]
+}

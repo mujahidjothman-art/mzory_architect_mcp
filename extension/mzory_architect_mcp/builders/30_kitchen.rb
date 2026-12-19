@@ -892,6 +892,9 @@ module MzoryArchitect
             corner_width: { type: :number, default: 1100, min: 900, desc: 'blind corner base unit width' },
             island: { type: :boolean, default: false },
             island_length: { type: :number, default: 2400 },
+            auto_fit: { type: :boolean, default: true,
+                        desc: 'when a run is longer than its wall, drop the widest non-appliance unit (then the ' \
+                              'first unit) until it fits, with a warning per removed unit; false = raise an error' },
             name: { type: :string, default: 'Kitchen' }
           }.merge(KITCHEN_COMMON)) do |p, ctx|
     l, w = p[:room].map(&:to_f)
@@ -903,12 +906,35 @@ module MzoryArchitect
     void = [{ 'type' => 'void', 'width' => d }, { 'type' => 'filler', 'width' => 50 }]
     corner = { 'type' => 'corner', 'width' => cw }
     widths = ->(list) { Interiors.parse_modules(list).sum { |md| md[:width] } }
+    # auto_fit: shorten a run that is too long for its wall instead of failing. Appliances and the
+    # sink are kept as long as possible; plain drawers / bases go first, widest first.
+    appliances = %w[sink cooktop hob fridge_tower oven_tower dishwasher fridge oven]
+    fit = lambda do |list, extra, limit, label|
+      list = Array(list).dup
+      return list unless p[:auto_fit]
+
+      while !list.empty? && widths.call(list) + extra > limit + 0.5
+        mods = Interiors.parse_modules(list)
+        idx = mods.each_index.reject { |i| appliances.include?(mods[i][:type]) }.max_by { |i| mods[i][:width] } || 0
+        ctx.warn("auto_fit: #{label} did not fit the room - removed #{mods[idx][:type]} #{mods[idx][:width].round} mm")
+        list.delete_at(idx)
+      end
+      list
+    end
+    run_a = p[:run_a]
+    run_b = p[:run_b]
+    if %w[l u].include?(p[:shape])
+      run_a = fit.call(run_a, cw, l, 'run A')
+      run_b = fit.call(run_b, d + 50 + (p[:shape] == 'u' ? cw : 0), w, 'run B')
+    elsif p[:shape] == 'straight'
+      run_a = fit.call(run_a, p[:start_offset], l, 'run A')
+    end
     parent = Geo.group(ctx.entities, name: "#{p[:name]} #{p[:shape].upcase} #{l.round}x#{w.round}", tag: :kitchen)
     runs = {}
     ctx.within(parent.entities) do |sub|
       case p[:shape]
       when 'straight'
-        a = p[:run_a]
+        a = run_a
         runs[:a] = sub.build('kitchen_run', base.merge('modules' => a, 'origin' => [p[:start_offset], 0, 0],
                                                        'name' => 'Run A'))
       when 'galley'
@@ -922,13 +948,13 @@ module MzoryArchitect
         sub.warn("Galley aisle #{aisle.round} mm < 1219 mm (NKBA Guideline 6, two cooks)") if aisle < 1219
         sub.warn("Galley aisle #{aisle.round} mm < 1067 mm (NKBA Guideline 6, one cook)") if aisle < 1067
       else
-        a = p[:run_a] + [corner]
+        a = run_a + [corner]
         la = widths.call(a)
         raise ArgumentError, "run A (#{la.round} mm incl. corner) is longer than the room (#{l.round})" if la > l + 0.5
 
         runs[:a] = sub.build('kitchen_run', base.merge('modules' => a, 'origin' => [l - la, 0, 0],
                                                        'end_panels' => la < l - 1 ? 'start' : 'none', 'name' => 'Run A'))
-        b = void + p[:run_b]
+        b = void + run_b
         lb0 = widths.call(b)
         raise ArgumentError, "run B (#{lb0.round} mm incl. corner void) is longer than the room (#{w.round})" if lb0 > w + 0.5
 
@@ -973,7 +999,7 @@ module MzoryArchitect
         sub.warn("Space behind island seating #{back.round} mm < 915 mm (NKBA Guideline 7/8)") if back < 915
       end
     end
-    tri = KitchenKit.triangle_points(p, l, w, d, cw)
+    tri = KitchenKit.triangle_points(p.merge(run_a: run_a, run_b: run_b), l, w, d, cw)
     if tri
       t = ctx.calc('kitchen_work_triangle', 'sink' => tri[:sink], 'cooktop' => tri[:cooktop], 'fridge' => tri[:fridge])
       ctx.note("Work triangle legs #{t[:result][:legs_mm].values.join(' / ')} mm, total #{t[:result][:total_mm]} mm " \
