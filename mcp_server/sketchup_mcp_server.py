@@ -16,6 +16,7 @@ Environment variables:
     SKETCHUP_MCP_PORT     default 9877 (9876 is taken by other SketchUp MCP bridges)
     SKETCHUP_MCP_TIMEOUT  seconds to wait for SketchUp, default 180
     SKETCHUP_MCP_SKILLS   folder with skills, default ../skills next to this file
+    SKETCHUP_MCP_LIBRARY  folder of the user's own .skp models (library_* tools), optional
 """
 from __future__ import annotations
 
@@ -344,10 +345,11 @@ TOOLS = [
 ]
 
 sys.path.insert(0, HERE)
+import library  # noqa: E402 - standard-library only
 import plugin_tools  # noqa: E402 - standard-library only
 from design_dna import tool_defs as dna_tools  # noqa: E402 - standard-library only
 
-TOOLS[-1:-1] = [dict(tool(t["name"], t["description"], read_only=t["read_only"]), inputSchema=t["schema"]) for t in plugin_tools.TOOLS + dna_tools.TOOLS]
+TOOLS[-1:-1] = [dict(tool(t["name"], t["description"], read_only=t["read_only"]), inputSchema=t["schema"]) for t in plugin_tools.TOOLS + library.TOOLS + dna_tools.TOOLS]
 
 TOOL_TO_COMMAND = {
     "sketchup_status": "ping", "model_info": "model_info", "set_units": "set_units",
@@ -431,6 +433,12 @@ def call_tool(name: str, args: dict) -> dict:
                                                 "تشغيل Claude." % os.path.basename(sys.executable)), "isError": True}
             result, failed = dna.handle(name, args, call_sketchup)
             return {"content": text_content(result), "isError": failed}
+        if name in library.NAMES:
+            try:
+                images, res = library.handle(name, args, call_sketchup)
+            except library.LibraryError as e:
+                return {"content": text_content(str(e)), "isError": True}
+            return {"content": images + text_content(res), "isError": False}
         if name in plugin_tools.NAMES:
             return {"content": text_content(plugin_tools.handle(name, args, call_sketchup)), "isError": False}
         if name == "qc_check":

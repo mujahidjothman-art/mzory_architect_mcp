@@ -23,6 +23,10 @@ building with the extensions installed in the user's SketchUp.
 - `check_layout` searches the widest walking route from every door to every seat, bed and wardrobe.
 - `dna_furniture` builder: 24 furniture types at their real size, with a `mzory` attribute dictionary.
 - `analysis/` (35 reference images, honesty tags), `styles/` (25 styles), nine Design DNA skills.
+- The user's own model library: MCP tools `library_index`, `library_categories`, `library_search` (Arabic, Iraqi and
+  English words), `library_preview` (the thumbnail inside the .skp) and `library_insert` (one component, sized with
+  `fit_mm`, reused definition, unit and heavy-model warnings, newer SketchUp files with `allow_newer`). The index is
+  kept in `~/.mzory_architect/library_index`, never in the library folder. Skill `model-library`.
 
 ### Changed
 - `wall` and `partition` join the walls they touch (`join`, on by default) and plaster free ends.

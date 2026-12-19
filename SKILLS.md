@@ -102,6 +102,7 @@
 | المهارة | الوصف |
 |---|---|
 | ★ `sketchup-plugins` | فهرس كل إضافة: وظيفتها، هل تعمل من الكود، حالة ترخيصها، وأي إضافة تناسب أي شكل |
+| ★ `model-library` | مكتبة موديلاتك الجاهزة على جهازك (مثل قرص D): فهرسة، بحث بالعربي والإنكليزي، صورة مصغّرة، وإدخال بالحجم الحقيقي (`library_*`) |
 | ★ `plugin-gypsum-ceiling-system` | سقوف الجبس بإضافة المستخدم: 45 قالباً |
 | ★ `plugin-fredo6` | Curviloft و JointPushPull و Curvizard و FredoScale وبقية أدوات فريدو |
 | ★ `plugin-bending` | الثني والتقويس: True Bend و Shape Bender |

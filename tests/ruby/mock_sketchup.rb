@@ -499,6 +499,15 @@ module Sketchup
       '22.0.354'
     end
 
+    # writes a 1x1 PNG, like the thumbnail SketchUp keeps inside a .skp
+    def save_thumbnail(skp, png)
+      return false unless File.file?(skp)
+
+      File.binwrite(png, ['89504e470d0a1a0a0000000d4948445200000001000000010806000000' \
+                          '1f15c4890000000d49444154789c6360000002000154a24f5d0000000049454e44ae426082'].pack('H*'))
+      true
+    end
+
     def version_number
       2_200_000_354
     end
@@ -1112,7 +1121,28 @@ module Sketchup
     def purge_unused
       @defs.reject! { |d| d.instances.empty? }
     end
+
+    # test helper: every path given to load, in order
+    def loaded
+      @loaded ||= []
+    end
+
+    # A library file becomes a definition holding a 2000 x 900 x 800 mm box (a sofa-sized stand-in), or the size
+    # MOCK_SKP_SIZES gives for its file name.
+    def load(path, allow_newer: false)
+      raise ArgumentError, "no such file #{path}" unless File.file?(path)
+
+      loaded << [path, allow_newer]
+      w, d, h = (MOCK_SKP_SIZES[File.basename(path)] || [2000, 900, 800]).map { |v| v / 25.4 }
+      defn = add(File.basename(path, '.*'))
+      [0, h].each do |z|
+        defn.entities.add_face(Geom::Point3d.new(0, 0, z), Geom::Point3d.new(w, 0, z), Geom::Point3d.new(w, d, z),
+                               Geom::Point3d.new(0, d, z))
+      end
+      defn
+    end
   end
+  MOCK_SKP_SIZES = {}
 
   class Group < Drawingelement
     attr_accessor :name, :description
