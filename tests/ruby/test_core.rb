@@ -72,6 +72,32 @@ class TestCore < Minitest::Test
     assert_equal '1.0', r[:result]
   end
 
+  def test_run_ruby_blocks_open_pipes_new_files_and_stdin
+    ['open("| calc.exe")', "x = open '|whoami'", 'File.new("C:/a.txt", "w")', 'v = $stdin.read', 'p $0'].each do |code|
+      assert_raises(SecurityError, code) do
+        MzoryArchitect::Dispatcher.handle('command' => 'run_ruby', 'params' => { 'code' => code })
+      end
+    end
+    # names that only contain "open" are still allowed
+    r = MzoryArchitect::Dispatcher.handle('command' => 'run_ruby', 'params' => { 'code' => 'opening = 900; opening + 100' })
+    assert_equal '1000', r[:result]
+  end
+
+  def test_server_always_answers_even_a_request_that_is_not_an_object
+    s = MzoryArchitect::Server.new(0)
+    ['[1, 2]', '"ping"', '42'].each do |line|
+      r = s.process(line)
+      assert_equal false, r[:ok], line
+      assert_match(/JSON object/, r[:error])
+    end
+    assert_equal true, s.process('{"id": 7, "command": "ping"}')[:ok]
+  end
+
+  def test_wrong_numbers_name_the_parameter
+    e = assert_raises(ArgumentError) { build('generic_box', 'rotation' => 'ninety') }
+    assert_match(/generic_box\.rotation/, e.message)
+  end
+
   def test_capture_view_returns_png
     build('generic_box')
     r = MzoryArchitect::Dispatcher.handle('command' => 'capture_view', 'params' => { 'width' => 640, 'height' => 360 })

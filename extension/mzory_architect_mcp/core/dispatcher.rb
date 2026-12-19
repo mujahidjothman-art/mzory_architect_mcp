@@ -530,7 +530,9 @@ module MzoryArchitect
     # guarded Ruby
     # ---------------------------------------------------------------
 
-    BLOCKED = /\b(system|exec|spawn|fork|syscall|popen|Open3|Process|Kernel\.open|IO\.|File\.(delete|unlink|write|rename|open|binwrite|chmod)|FileUtils|Dir\.(delete|rmdir|unlink|chdir)|exit!?|abort|at_exit|require|require_relative|load|eval|instance_eval|class_eval|module_eval|binding|ObjectSpace|Socket|TCPSocket|TCPServer|Net::|URI|open-uri|send_action|quit|Win32|Fiddle|WIN32OLE|ENV|\$stdin|\$0|remove_const|define_method|__send__|public_send|send)\b|`|%x/.freeze
+    # Kernel#open runs a program when the name starts with '|', so a bare `open(` is blocked too
+    # (File.open, IO. and model.open_file style calls are matched or allowed separately).
+    BLOCKED = /\b(system|exec|spawn|fork|syscall|popen|Open3|Process|Kernel\.open|IO\.|File\.(delete|unlink|write|rename|open|new|binwrite|chmod|truncate|symlink|link)|FileUtils|Dir\.(delete|rmdir|unlink|chdir)|exit!?|abort|at_exit|require|require_relative|load|eval|instance_eval|class_eval|module_eval|binding|ObjectSpace|Socket|TCPSocket|TCPServer|Net::|URI|open-uri|send_action|quit|Win32|Fiddle|WIN32OLE|ENV|remove_const|define_method|__send__|public_send|send)\b|\$stdin|\$0\b|(?<![.\w:])open\b|`|%x/.freeze
 
     # A small, clean object to evaluate code in, with handy helpers.
     class RubyBox

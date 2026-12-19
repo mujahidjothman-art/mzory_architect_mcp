@@ -27,7 +27,7 @@ class TestPluginHost < Minitest::Test
     defaults = [2.0.to_l, 12, 'Yes', 'Layer0']
     lists = ['', '', 'Yes|No', '']
     assert_equal defaults, answer { UI.inputbox(labels, defaults, lists, 'Pipe') }
-    r = answer('diameter' => 50.8, 'sides' => '24', 'group' => false) { UI.inputbox(labels, defaults, lists, 'Pipe') }
+    r = answer({ 'diameter' => 50.8, 'sides' => '24', 'group' => false }) { UI.inputbox(labels, defaults, lists, 'Pipe') }
     assert_in_delta 2.0, r[0].to_f, 1e-6, 'millimetres become inches'
     assert_equal [24, 'No', 'Layer0'], r[1..-1]
     given = 0.5.to_l
@@ -37,9 +37,9 @@ class TestPluginHost < Minitest::Test
   end
 
   def test_wrong_answers_say_what_is_allowed
-    e = assert_raises(ArgumentError) { answer('colour' => 1) { UI.inputbox(['Width'], [1.0]) } }
+    e = assert_raises(ArgumentError) { answer({ 'colour' => 1 }) { UI.inputbox(['Width'], [1.0]) } }
     assert_match(/Fields: Width/, e.message)
-    e = assert_raises(ArgumentError) { answer('kind' => 'Blue') { UI.inputbox(['Kind'], ['Red'], ['Red|Green']) } }
+    e = assert_raises(ArgumentError) { answer({ 'kind' => 'Blue' }) { UI.inputbox(['Kind'], ['Red'], ['Red|Green']) } }
     assert_match(/Red \| Green/, e.message)
   end
 

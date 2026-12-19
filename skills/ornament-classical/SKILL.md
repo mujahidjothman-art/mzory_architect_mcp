@@ -1,6 +1,6 @@
 ---
 name: ornament-classical
-description: Classical ornament (Greek / Roman / Renaissance / Beaux-Arts) for facades, porticoes and interiors - order-based (Vignola module) cornices, entablature enrichments (egg-and-dart, bead-and-reel, dentils, guilloche, Greek key, rinceau), acanthus, rosettes, festoons, laurel wreaths, shells, cartouches, keystones, eagle wings and doves, with depth hierarchy and placement rules. Part of the architectural-ornamentation engine. Triggers - classical ornament, Corinthian, Ionic, acanthus, egg and dart, rinceau, festoon, cartouche, keystone, eagle, زخرفة كلاسيكية، كورنثي، أيوني، أكانثوس، بيضة وسهم، إكليل، كارتوش، حجر القفل، نسر. Also: Design DNA from reference images (classical ornament / Design DNA).
+description: "Classical ornament (Greek / Roman / Renaissance / Beaux-Arts) for facades, porticoes and interiors - order-based (Vignola module) cornices, entablature enrichments (egg-and-dart, bead-and-reel, dentils, guilloche, Greek key, rinceau), acanthus, rosettes, festoons, laurel wreaths, shells, cartouches, keystones, eagle wings and doves, with depth hierarchy and placement rules. Part of the architectural-ornamentation engine. Triggers - classical ornament, Corinthian, Ionic, acanthus, egg and dart, rinceau, festoon, cartouche, keystone, eagle, زخرفة كلاسيكية، كورنثي، أيوني، أكانثوس، بيضة وسهم، إكليل، كارتوش، حجر القفل، نسر. Also: Design DNA from reference images (classical ornament / Design DNA)."
 ---
 # Classical ornament (الزخرفة الكلاسيكية)
 
