@@ -30,7 +30,15 @@ jobs:
           status=0
           for t in tests/ruby/test_*.rb; do
             echo "::group::$t"
-            ruby -Itests/ruby "$t" || status=1
+            if ! ruby -Itests/ruby "$t" > out.txt 2>&1; then
+              status=1
+              # put the reason on the pull request itself, not only in the log
+              why=$(grep -A7 -E '^ +[0-9]+\) (Failure|Error):|Error\)$' out.txt | head -40 || true)
+              [ -n "$why" ] || why=$(tail -15 out.txt)
+              why=${why//'%'/'%25'}; why=${why//$'\r'/}; why=${why//$'\n'/'%0A'}
+              echo "::error file=$t,title=$(basename "$t")::$why"
+            fi
+            cat out.txt
             echo "::endgroup::"
           done
           exit $status
